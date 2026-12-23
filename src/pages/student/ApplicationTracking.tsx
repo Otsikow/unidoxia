@@ -167,7 +167,8 @@ const generateApplicationNudges = (
               ? `Deadline missed for ${label}`
               : `Deadline approaching for ${label}`,
           description,
-          actionLabel: app.status === 'draft' ? 'Submit Application' : 'Review Details',
+          // UniDoxia submits applications for students, so they are never asked to.
+          actionLabel: 'Review Details',
           actionHref: `/student/applications/${app.id}`,
           dueDateLabel,
           daysRemaining: daysUntilDeadline,

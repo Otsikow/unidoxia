@@ -303,7 +303,9 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
                 <div className="rounded-lg border p-4 space-y-3">
                   <h3 className="font-semibold text-foreground">Why this program</h3>
                   <p className="text-sm text-muted-foreground">
-                    Review the program details, tuition, and intake schedule carefully before applying. Once you're ready, you can move forward with your application using the action buttons on this page.
+                    {isAgentOrStaff
+                      ? "Review the program details, tuition, and intake schedule carefully before applying. Once you're ready, you can move forward with the application using the action buttons on this page."
+                      : 'Review the program details, tuition, and intake schedule carefully. If this course suits you, let us know and UniDoxia will prepare and submit the application for you.'}
                   </p>
                 </div>
               </div>
@@ -328,7 +330,9 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
                     </div>
                   </div>
                   <div className="text-sm text-slate-200">
-                    Confirm your eligibility, prepare the required documents, and then proceed to submit your application when ready.
+                    {isAgentOrStaff
+                      ? 'Confirm eligibility, prepare the required documents, and then proceed to submit the application when ready.'
+                      : 'Keep your profile and documents up to date. Our admissions team checks your eligibility and applies on your behalf.'}
                   </div>
                 </div>
 
@@ -340,9 +344,9 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
                     }}
                     className="w-full"
                     size="lg"
-                    aria-label={`${isAgentOrStaff ? 'Submit application' : 'Apply now'} for ${course.name}`}
+                    aria-label={`${isAgentOrStaff ? 'Submit application' : 'Apply through UniDoxia'} for ${course.name}`}
                   >
-                    {isAgentOrStaff ? 'Submit Application' : 'Apply Now'}
+                    {isAgentOrStaff ? 'Submit Application' : 'Apply Through UniDoxia'}
                   </Button>
                   <Button
                     variant="outline"
