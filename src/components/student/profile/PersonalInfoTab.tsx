@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -52,10 +52,11 @@ const extractForm = (student: Tables<'students'>) => {
 
 const ErrorsContext = createContext<Record<string, string>>({});
 
-const FieldError = ({ name }: { name: string }) => {
+const FieldError = ({ name, choice = false }: { name: string; choice?: boolean }) => {
   const message = useContext(ErrorsContext)[name];
   if (!message) return null;
-  const text = / must /.test(message) ? `${message.charAt(0).toUpperCase()}${message.slice(1)}.` : `Please enter: ${message}.`;
+  // A dropdown is answered by choosing, so "Please enter" would mislead.
+  const text = choice ? 'Please select an option.' : / must /.test(message) ? `${message.charAt(0).toUpperCase()}${message.slice(1)}.` : `Please enter: ${message}.`;
   return <p id={`${name}-error`} className="text-xs font-medium text-destructive">{text}</p>;
 };
 
@@ -78,7 +79,7 @@ const Choice = ({ form, setForm, name, label, options, optional = false }: { for
       <SelectTrigger aria-label={label}><SelectValue placeholder="Select" /></SelectTrigger>
       <SelectContent>{options.map((option) => <SelectItem key={option} value={option}>{option === 'yes' ? 'Yes' : option === 'no' ? 'No' : option}</SelectItem>)}</SelectContent>
     </Select>
-    <FieldError name={String(name)} />
+    <FieldError name={String(name)} choice />
   </div>
 );
 
@@ -94,6 +95,9 @@ export function PersonalInfoTab({ student, onUpdate, onComplete }: Props) {
   const [page, setPage] = useState(0);
   const pages = ['Personal and passport details', 'Address and background'];
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // The answers the errors were raised against. An error is shown only while its
+  // field still holds that answer, so it goes as soon as the student changes it.
+  const [checkedForm, setCheckedForm] = useState<Form | null>(null);
   const [form, setForm] = useState(() => extractForm(student));
   const [whatsappSameAsMobile, setWhatsappSameAsMobile] = useState(
     () => getWhatsAppFieldState(text(student.contact_phone), student.whatsapp_number).sameAsMobile,
@@ -134,6 +138,7 @@ export function PersonalInfoTab({ student, onUpdate, onComplete }: Props) {
       {},
     );
     setErrors(nextErrors);
+    setCheckedForm(form);
     if (missing.length || (page === 0 && !/^\+[1-9]\d{7,14}$/.test(form.contact_phone.replace(/[\s()-]/g, '')))) {
       toast({ title: 'Please complete the required fields', description: missing.length ? `Still needed: ${missing.join(', ')}.` : 'Enter a mobile number with country code, for example +447123456789.', variant: 'destructive' });
       return;
@@ -159,6 +164,8 @@ export function PersonalInfoTab({ student, onUpdate, onComplete }: Props) {
       await queryClient.invalidateQueries({ queryKey: studentRecordQueryKey(user?.id) });
       toast({ title: 'Details saved', description: 'This section has been saved.' });
       onUpdate();
+      // Errors belong to the step just saved; the next step starts clean.
+      setErrors({});
       if (page < pages.length - 1) { setPage(page + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { onComplete?.(); }
     } catch (error) {
       console.error(error);
@@ -167,8 +174,16 @@ export function PersonalInfoTab({ student, onUpdate, onComplete }: Props) {
     } finally { setLoading(false); }
   };
 
+  const visibleErrors = useMemo(
+    () => Object.fromEntries(Object.entries(errors).filter(([key]) => {
+      const name = key as keyof Form;
+      return !checkedForm || form[name] === checkedForm[name];
+    })),
+    [errors, form, checkedForm],
+  );
+
   const grid = 'grid grid-cols-1 gap-4 md:grid-cols-2';
-  return <ErrorsContext.Provider value={errors}><form onSubmit={submit} className="space-y-6" noValidate>
+  return <ErrorsContext.Provider value={visibleErrors}><form onSubmit={submit} className="space-y-6" noValidate>
     <div className="space-y-2"><div className="flex justify-between text-sm"><span>{pages[page]}</span><span>Step {page + 1} of {onComplete ? 3 : 2}</span></div><progress className="w-full accent-primary" value={page + 1} max={onComplete ? 3 : 2} aria-label="Profile progress" /></div>
     <div hidden={page !== 0}><Card><CardHeader><CardTitle>Registration and personal details</CardTitle><CardDescription>Use your details exactly as they appear on official documents.</CardDescription></CardHeader><CardContent className="space-y-4">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3"><Field form={form} setForm={setForm} name="first_name" label="First name" /><Field form={form} setForm={setForm} name="middle_name" label="Middle name" optional /><Field form={form} setForm={setForm} name="last_name" label="Last name" /></div>
