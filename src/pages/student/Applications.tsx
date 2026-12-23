@@ -10,7 +10,6 @@ import { logError, formatErrorForToast } from '@/lib/errorUtils';
 import { LoadingState } from '@/components/LoadingState';
 import {
   FileText,
-  Plus,
   Calendar,
   GraduationCap,
   MapPin,
@@ -150,7 +149,9 @@ export default function Applications() {
       if (draftsResponse.error) throw draftsResponse.error;
 
       const applicationList = (applicationsResponse.data ?? []) as Application[];
-      const draftList = (draftsResponse.data ?? []) as ApplicationDraft[];
+      // Students no longer fill in application forms themselves (UniDoxia applies
+      // for them), so self-started drafts are not offered for completion.
+      const draftList: ApplicationDraft[] = [];
 
       setApplications(applicationList);
       setDrafts(draftList);
@@ -330,15 +331,12 @@ export default function Applications() {
               My Applications
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Track and manage your university applications
+              Track the applications UniDoxia submits on your behalf
             </p>
           </div>
 
-          <Button asChild className="w-full sm:w-auto">
-            <Link to="/courses?view=programs">
-              <Plus className="mr-2 h-4 w-4" />
-              New Application
-            </Link>
+          <Button asChild variant="outline" className="w-full sm:w-auto">
+            <Link to="/courses?view=programs">Browse Courses</Link>
           </Button>
         </div>
 
@@ -553,14 +551,12 @@ export default function Applications() {
               <FileText className="h-10 w-10 sm:h-12 sm:w-12 mx-auto text-muted-foreground mb-3 sm:mb-4" />
               <h3 className="text-base sm:text-lg font-semibold mb-2">No applications yet</h3>
               <p className="text-xs sm:text-sm text-muted-foreground mb-4 px-4">
-                Start your journey by browsing programs and submitting your first
-                application
+                You do not need to fill in any application forms. Your UniDoxia adviser
+                selects suitable courses with you and submits each application on your
+                behalf. They will appear here as soon as they are submitted.
               </p>
               <Button asChild size="sm" className="sm:size-default">
-                <Link to="/courses?view=programs">
-                  <Plus className="mr-2 h-4 w-4" />
-                  Browse Courses
-                </Link>
+                <Link to="/student/messages">Message your adviser</Link>
               </Button>
             </div>
           ) : (

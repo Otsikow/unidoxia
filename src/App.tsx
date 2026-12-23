@@ -245,6 +245,9 @@ const Applications = lazyWithErrorHandling(() =>
 const NewApplication = lazyWithErrorHandling(() =>
   import("./pages/student/NewApplication")
 );
+const StudentApplicationEntry = lazyWithErrorHandling(() =>
+  import("./pages/student/StudentApplicationEntry")
+);
 const ApplicationTracking = lazyWithErrorHandling(() =>
   import("./pages/student/ApplicationTracking")
 );
@@ -727,7 +730,7 @@ const App = () => {
                           <Route path="universities" element={<UniversityDirectory />} />
                           <Route path="documents" element={<Documents />} />
                           <Route path="applications" element={<Applications />} />
-                          <Route path="applications/new" element={<NewApplication />} />
+                          <Route path="applications/new" element={<StudentApplicationEntry />} />
                           <Route path="new-application" element={<Navigate to="/student/applications/new" replace />} />
                           <Route path="applications/track/:id" element={<ApplicationTracking />} />
                           <Route path="applications/:id" element={<ApplicationDetails />} />
