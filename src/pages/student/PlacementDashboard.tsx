@@ -214,11 +214,12 @@ export default function PlacementDashboard() {
           </div>
         ) : (
           <ol className="grid md:grid-cols-2 gap-x-8">
-            {milestones.map((m, i) => (
+            {/* Keep the student checklist focused on account, profile, education and documents. */}
+            {milestones.slice(0, 4).map((m, i) => (
               <li key={m.label} className="py-4 border-b">
                 <div className="flex gap-3">
                   <span
-                    className="text-sm text-muted-foreground pt-1"
+                    className="shrink-0 whitespace-nowrap text-sm text-muted-foreground pt-1"
                     aria-hidden="true"
                   >
                     0{i + 1}
