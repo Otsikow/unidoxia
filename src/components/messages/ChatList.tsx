@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import type { Conversation } from '@/hooks/useMessages';
 import type { UserPresence } from '@/hooks/usePresence';
 import { useAuth } from '@/hooks/useAuth';
-import { getConversationContact, getConversationDisplayName, getNameFromMetadata } from '@/lib/messaging/conversationDisplay';
+import { getConversationDisplayName, getNameFromMetadata } from '@/lib/messaging/conversationDisplay';
 
 interface ChatListProps {
   conversations: Conversation[];
@@ -133,7 +133,7 @@ export function ChatList({
       if (onlineCount > 0) {
         return {
           label: onlineCount === 1 ? '1 person online' : `${onlineCount} people online`,
-          indicator: 'bg-green-500',
+          indicator: 'bg-success',
         };
       }
 
@@ -156,39 +156,39 @@ export function ChatList({
         if (mostRecent) {
           return {
             label: `Active ${formatDistanceToNow(mostRecent, { addSuffix: true })}`,
-            indicator: 'bg-gray-400',
+            indicator: 'bg-muted-foreground',
           };
         }
       }
 
-      return { label: 'No one online', indicator: 'bg-gray-400' };
+      return { label: 'No one online', indicator: 'bg-muted-foreground' };
     }
 
     const otherParticipant = others[0];
 
     if (isUserOnline && isUserOnline(otherParticipant.user_id)) {
-      return { label: 'Online', indicator: 'bg-green-500' };
+      return { label: 'Online', indicator: 'bg-success' };
     }
 
     const presence = getUserPresence?.(otherParticipant.user_id);
     if (!presence) return null;
 
     if (presence.status === 'away') {
-      return { label: 'Away', indicator: 'bg-amber-500' };
+      return { label: 'Away', indicator: 'bg-warning' };
     }
 
     if (presence.status === 'online') {
-      return { label: 'Online', indicator: 'bg-green-500' };
+      return { label: 'Online', indicator: 'bg-success' };
     }
 
     const lastSeen = presence.last_seen || presence.updated_at;
     if (!lastSeen) {
-      return { label: 'Offline', indicator: 'bg-gray-400' };
+      return { label: 'Offline', indicator: 'bg-muted-foreground' };
     }
 
     return {
       label: `Last seen ${formatDistanceToNow(new Date(lastSeen), { addSuffix: true })}`,
-      indicator: 'bg-gray-400',
+      indicator: 'bg-muted-foreground',
     };
   };
 
@@ -317,18 +317,19 @@ export function ChatList({
   );
 
   return (
-    <div className="flex min-h-0 flex-col h-full bg-background">
+    <div className="flex min-h-0 flex-col h-full bg-card">
       {/* Header */}
       <div className="p-3 sm:p-4 border-b flex-shrink-0">
         <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg sm:text-xl font-semibold">Messages</h2>
+            <h2 className="text-base font-semibold tracking-tight">Conversations</h2>
           {onNewChat && (
             <Button
               variant="ghost"
               size="icon"
                 onClick={onNewChat}
                 title="New Message"
-              className="h-8 w-8 sm:h-9 sm:w-9"
+                aria-label="New message"
+              className="h-11 w-11 rounded-full text-primary hover:bg-primary/10"
             >
               <MessageSquarePlus className="h-4 w-4 sm:h-5 sm:w-5" />
             </Button>
@@ -340,16 +341,17 @@ export function ChatList({
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Search messages..."
+              aria-label="Search messages"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-9 h-9"
+            className="pl-9 h-11 rounded-xl border-transparent bg-muted/60 shadow-none focus-visible:bg-background"
           />
         </div>
       </div>
 
         {/* Messages List */}
       <div role="region" aria-label="Conversations" tabIndex={0} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="divide-y">
+        <div className="p-2 space-y-1">
           {filteredConversations.length === 0 ? (
               <div className="p-6 sm:p-8 text-center text-muted-foreground">
                 <p className="text-sm">No messages yet</p>
@@ -372,7 +374,6 @@ export function ChatList({
                   conversation.metadata && typeof conversation.metadata === 'object'
                     ? (conversation.metadata as { subtitle?: string }).subtitle
                     : undefined;
-                const contactInfo = getConversationContact(conversation, user?.id);
                 const presenceDetails = getPresenceDetails(conversation);
 
                 return (
@@ -380,14 +381,15 @@ export function ChatList({
                     key={conversation.id}
                     onClick={() => onSelectConversation(conversation.id)}
                     className={cn(
-                      'w-full p-3 sm:p-4 flex items-start gap-2 sm:gap-3 hover:bg-accent transition-colors text-left',
-                      isActive && 'bg-accent'
+                      'w-full rounded-xl p-3 flex items-center gap-3 hover:bg-muted/70 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset',
+                      isActive && 'bg-primary/10'
                     )}
+                    aria-current={isActive ? 'true' : undefined}
                   >
                     <div className="relative flex-shrink-0">
-                      <Avatar className="h-10 w-10 sm:h-12 sm:w-12">
+                      <Avatar className="h-12 w-12">
                         <AvatarImage src={avatarUrl || undefined} alt={name} />
-                        <AvatarFallback className="text-xs sm:text-sm">{getInitials(name)}</AvatarFallback>
+                        <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">{getInitials(name)}</AvatarFallback>
                       </Avatar>
                       {presenceDetails && (
                         <span
@@ -412,9 +414,9 @@ export function ChatList({
                       </div>
 
                       <div className="flex flex-col gap-0.5">
-                        {(metadataSubtitle || contactInfo) && (
+                        {metadataSubtitle && (
                           <p className="text-[11px] sm:text-xs text-muted-foreground truncate">
-                            {metadataSubtitle || contactInfo}
+                            {metadataSubtitle}
                           </p>
                         )}
                         <div className="flex items-center justify-between gap-2">
@@ -430,11 +432,6 @@ export function ChatList({
                             </Badge>
                           )}
                         </div>
-                        {presenceDetails && (
-                          <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
-                            {presenceDetails.label}
-                          </p>
-                        )}
                       </div>
                     </div>
                   </button>

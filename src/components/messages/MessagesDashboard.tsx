@@ -507,22 +507,12 @@ export default function MessagesDashboard() {
       {/* Header */}
       <div className="shrink-0 flex flex-wrap items-center justify-between mb-4 gap-3">
         <div className="min-w-0 flex items-center gap-3">
-          <Button
-            variant="outline"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsSidebarOpen(true)}
-            aria-label="Open conversations list"
-          >
-            <MessageSquare className="h-4 w-4" />
-          </Button>
           <div>
-            <h2 className="text-2xl font-bold flex items-center gap-2">
-              <MessageSquare className="h-6 w-6" />
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Messages
             </h2>
             <p className="text-sm text-muted-foreground">
-              Chat with your agents, UniDoxia staff, or universities
+              Your conversations with the UniDoxia team and advisers.
             </p>
           </div>
         </div>
@@ -535,8 +525,8 @@ export default function MessagesDashboard() {
       
       {/* Pending Messages Banner */}
       {pendingCount > 0 && (
-        <div className="shrink-0 mb-4 flex flex-wrap gap-3 items-center justify-between rounded-lg bg-amber-500/10 border border-amber-500/20 p-3">
-          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
+        <div className="shrink-0 mb-4 flex flex-wrap gap-3 items-center justify-between rounded-lg bg-warning/10 border border-warning/20 p-3">
+          <div className="flex items-center gap-2 text-foreground">
             <AlertCircle className="h-4 w-4" />
             <span className="text-sm font-medium">
               {pendingCount} message{pendingCount > 1 ? 's' : ''} pending delivery
@@ -547,7 +537,7 @@ export default function MessagesDashboard() {
             size="sm"
             onClick={handleRetryPending}
             disabled={retryingPending}
-            className="border-amber-500/30 hover:bg-amber-500/10"
+            className="border-warning/30 hover:bg-warning/10"
           >
             {retryingPending ? (
               <>
@@ -565,7 +555,7 @@ export default function MessagesDashboard() {
       )}
 
       {/* Main content */}
-      <div className="relative flex flex-1 gap-3 sm:gap-5 min-h-0 overflow-hidden">
+      <div className="relative flex flex-1 min-h-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm">
         {/* One pane on phones; a bounded two-pane workspace on larger screens. */}
         <div
           className={cn(
@@ -573,7 +563,7 @@ export default function MessagesDashboard() {
             isSidebarOpen ? "flex" : "hidden"
           )}
         >
-          <div className="h-full min-h-0 w-full overflow-hidden rounded-2xl border bg-card/95 shadow-lg">
+          <div className="h-full min-h-0 w-full overflow-hidden md:border-r border-border/70">
             <ChatList
               conversations={conversations}
               currentConversation={currentConversationId}
@@ -586,7 +576,7 @@ export default function MessagesDashboard() {
         </div>
 
         {/* Chat area - shown on desktop always, on mobile only when conversation selected */}
-        <div className="hidden md:flex flex-1 min-h-0 min-w-0 overflow-hidden rounded-2xl border bg-card/90 shadow-xl">
+        <div className="hidden md:flex flex-1 min-h-0 min-w-0 overflow-hidden">
           {!isMobile && chatArea}
         </div>
       </div>

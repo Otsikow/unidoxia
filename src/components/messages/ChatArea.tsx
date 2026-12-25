@@ -13,7 +13,7 @@ import type {
   MessageAttachment,
 } from '@/hooks/useMessages';
 import { useAuth } from '@/hooks/useAuth';
-import { ArrowLeft, Loader2, FileText, AudioLines, Download, Play, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, Loader2, FileText, AudioLines, Download, Play, MessageSquare, Image as ImageIcon } from 'lucide-react';
 import type { UserPresence } from '@/hooks/usePresence';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { getConversationDisplayName } from '@/lib/messaging/conversationDisplay';
@@ -315,8 +315,12 @@ export function ChatArea({
 
   if (!conversation) {
     return (
-      <div className="flex-1 flex items-center justify-center text-muted-foreground">
-        Select a conversation to start messaging
+      <div className="flex-1 flex flex-col items-center justify-center gap-4 p-8 text-center bg-muted/20">
+        <div className="rounded-3xl bg-primary/10 p-5 text-primary"><MessageSquare className="h-8 w-8" strokeWidth={1.5} /></div>
+        <div className="space-y-2">
+          <h3 className="text-lg font-semibold tracking-tight">A little conversation goes a long way</h3>
+          <p className="text-sm text-muted-foreground max-w-xs">Select a conversation to start messaging</p>
+        </div>
       </div>
     );
   }
@@ -325,30 +329,42 @@ export function ChatArea({
   return (
     <div className="flex-1 flex flex-col h-full min-h-0 min-w-0">
       {/* Header */}
-      <div className="shrink-0 p-3 border-b flex items-center gap-3">
+      <div className="shrink-0 px-3 py-3 sm:px-5 border-b border-border/60 bg-card flex items-center gap-3">
         {showBackButton && onBack && (
           <Button
             variant="ghost"
             size="icon"
             onClick={onBack}
             aria-label="Back to conversations"
-            className="md:hidden"
+            className="md:hidden rounded-full text-primary"
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
         )}
-        <h2 className="min-w-0 flex-1 font-semibold truncate">
-          {conversationName}
-        </h2>
+        <Avatar className="h-10 w-10 shrink-0">
+          <AvatarImage src={conversation.avatar_url || conversation.participants?.find(p => p.user_id !== user?.id)?.profile?.avatar_url || undefined} alt={conversationName} />
+          <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">{getInitials(conversationName)}</AvatarFallback>
+        </Avatar>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-semibold truncate tracking-tight">{conversationName}</h2>
+          <p className="text-xs text-muted-foreground">{conversation.is_group ? 'Group conversation' : 'Direct conversation'}</p>
+        </div>
       </div>
 
       {/* Messages */}
       <div
         ref={messageListRef}
         role="region" aria-label="Message history" tabIndex={0}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 sm:px-5 py-5 bg-muted/25"
       >
-        <div className="space-y-2">
+        <div className="space-y-3">
+          {messages.length === 0 && (
+            <div className="mx-auto max-w-xs py-12 text-center space-y-2">
+              <MessageSquare className="mx-auto h-7 w-7 text-muted-foreground" strokeWidth={1.5} />
+              <p className="text-sm font-medium">Start the conversation</p>
+              <p className="text-sm text-muted-foreground">Say hello or share a question with {conversationName}.</p>
+            </div>
+          )}
           {messages.map((message, index) => {
             const prev = index > 0 ? messages[index - 1] : null;
             const isOwn = message.sender_id === user?.id;
@@ -385,10 +401,10 @@ export function ChatArea({
 
                   <div
                     className={cn(
-                      'min-w-0 rounded-2xl px-3 py-3 max-w-[85%] sm:max-w-[70%] sm:px-4',
+                      'min-w-0 rounded-2xl px-4 py-2.5 max-w-[85%] sm:max-w-[70%] text-[15px] leading-relaxed shadow-sm',
                       isOwn
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-muted'
+                        ? 'bg-primary text-primary-foreground rounded-br-md'
+                        : 'bg-card text-card-foreground rounded-bl-md'
                     )}
                   >
                     {/* Message Attachments */}
@@ -409,7 +425,7 @@ export function ChatArea({
 
                     <div
                       className={cn(
-                        'mt-1 text-xs flex flex-col',
+                        'mt-1 text-[10px] flex flex-wrap gap-x-2 justify-end',
                         isOwn
                           ? 'items-end text-primary-foreground/70'
                           : 'text-muted-foreground'

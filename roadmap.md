@@ -1,3 +1,8 @@
+# Messages visual polish
+
+- [x] Streamlined inbox headings, compact conversation rows, unified desktop workspace, contact headers, message bubbles and rounded reply controls using existing design tokens.
+- [x] Passed 18 interaction checks at 320/390/668/1280px with isolated sample messages, including keyboard-sized viewports and attachments; reviewed light/dark screenshots and passed 9 focused tests. Compilation passed. Real delivery and physical-device checks remain unverified; no publishing.
+
 # Mobile messaging
 
 - [x] Reproduced the reply box below the visible phone screen using isolated sample conversations.

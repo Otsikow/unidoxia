@@ -715,7 +715,7 @@ export function MessageInput({
   };
 
   return (
-    <div className="p-3 sm:p-4 md:p-5 border-t bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/90 flex-shrink-0 space-y-3 sm:space-y-4 shadow-inner">
+    <div className="p-3 sm:p-4 border-t border-border/60 bg-card flex-shrink-0 space-y-3">
       {/* Hidden file input */}
       <input
         ref={fileInputRef}
@@ -734,7 +734,7 @@ export function MessageInput({
             <Button
               variant="ghost"
               size="icon"
-              className="flex-shrink-0 h-10 w-10 sm:h-11 sm:w-11 border border-border/70 bg-background/80 shadow-sm"
+              className="flex-shrink-0 h-11 w-11 rounded-full bg-muted/60 text-muted-foreground hover:text-primary"
               disabled={disabled}
               aria-label="Open message actions"
             >
@@ -841,7 +841,7 @@ export function MessageInput({
             placeholder="Type a message..."
             aria-label="Type a message"
             disabled={disabled}
-            className="min-h-[48px] sm:min-h-[56px] max-h-[35vh] resize-none text-[15px] sm:text-base leading-relaxed py-3 sm:py-3.5 px-3 sm:px-4 w-full rounded-2xl border border-border/60 bg-background/90 shadow-sm focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary transition-[height] duration-150"
+            className="min-h-[48px] max-h-[35vh] resize-none text-base leading-relaxed py-3 px-4 w-full rounded-3xl border border-border/60 bg-muted/40 shadow-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary transition-[height] duration-150 motion-reduce:transition-none"
             style={{ minHeight: '48px', overflowY: 'auto' }}
             rows={1}
           />
@@ -852,7 +852,7 @@ export function MessageInput({
           onClick={handleSend}
           disabled={disabled || isUploading || isRecordingAudio || (!message.trim() && attachments.length === 0)}
           size="icon"
-          className="flex-shrink-0 h-10 w-10 sm:h-11 sm:w-11 shadow-sm"
+          className="flex-shrink-0 h-11 w-11 rounded-full shadow-none"
           aria-label="Send message"
         >
           <Send className="h-4 w-4 sm:h-5 sm:w-5" />
