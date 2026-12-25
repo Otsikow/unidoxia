@@ -76,7 +76,7 @@ export function destinationHref(country) {
 
 export const homeTraining = {
   title: "UK knowledge-trained guidance",
-  text: "Eric Arthur has completed the British Council’s UK knowledge agent and counsellor training. View his individual training credential and badge. The award does not confer organisational accreditation or endorsement.",
+  text: "The leadership of UniDoxia has completed the British Council’s UK knowledge agent and counsellor training. View his individual training credential and badge. The award does not confer organisational accreditation or endorsement.",
   href: "/about/eric-arthur",
   label: "View training details",
   logo: "/home/british-council-logo.png",
