@@ -13,7 +13,7 @@ export default function DashboardNotifications() {
       </div>
 
       <div className="flex justify-center">
-        <NotificationCenter />
+        <NotificationCenter showTitle={false} />
       </div>
     </div>
   );

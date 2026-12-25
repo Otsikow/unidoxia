@@ -45,7 +45,7 @@ const About = () => {
             alt="International students from around the world reviewing study options with an education adviser around a laptop."
             width="1600"
             height="900"
-            fetchPriority="high"
+            {...{ fetchpriority: "high" }}
             className="aspect-[16/10] w-full object-cover object-center"
           />
         </figure>

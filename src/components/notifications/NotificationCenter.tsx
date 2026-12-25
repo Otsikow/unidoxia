@@ -117,7 +117,7 @@ const saveSettings = (settings: NotificationSettings) => {
   }
 };
 
-export default function NotificationCenter() {
+export default function NotificationCenter({ showTitle = true }: { showTitle?: boolean }) {
   const { user } = useAuth();
   const { primaryRole } = useUserRoles();
   const { toast } = useToast();
@@ -695,13 +695,15 @@ export default function NotificationCenter() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Bell className="h-5 w-5" />
-          <h2 className="text-2xl font-bold">Notifications</h2>
+          {showTitle && <h2 className="text-2xl font-bold">Notifications</h2>}
           {unreadCount > 0 && <Badge variant="destructive">{unreadCount} new</Badge>}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
           <Button
             variant="ghost"
             size="icon"
+            aria-label={settings.sound ? "Mute notification sounds" : "Enable notification sounds"}
+            aria-pressed={settings.sound}
             onClick={() => handleSettingsChange("sound", !settings.sound)}
             className="h-9 w-9"
           >
@@ -710,6 +712,7 @@ export default function NotificationCenter() {
           <Button
             variant="outline"
             size="icon"
+            aria-label="Refresh notifications"
             onClick={handleRefresh}
             disabled={isRefreshing}
             className="h-9 w-9"
@@ -724,7 +727,7 @@ export default function NotificationCenter() {
           )}
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" size="icon" className="h-9 w-9">
+              <Button variant="outline" size="icon" className="h-9 w-9" aria-label="Notification settings">
                 <Settings className="h-4 w-4" />
               </Button>
             </PopoverTrigger>
@@ -740,8 +743,9 @@ export default function NotificationCenter() {
                 <div className="space-y-3">
                   {(Object.keys(settings) as (keyof NotificationSettings)[]).map((key) => (
                     <div key={key} className="flex items-center justify-between">
-                      <Label className="text-sm">{settingsLabels[key]}</Label>
+                      <Label htmlFor={`notification-setting-${key}`} className="text-sm">{settingsLabels[key]}</Label>
                       <Switch
+                        id={`notification-setting-${key}`}
                         checked={settings[key]}
                         onCheckedChange={(checked) => handleSettingsChange(key, checked)}
                       />
@@ -758,6 +762,7 @@ export default function NotificationCenter() {
             <Button
               variant="outline"
               size="icon"
+              aria-label="Clear all notifications"
               onClick={() => setShowClearDialog(true)}
               className="h-9 w-9 text-destructive hover:text-destructive"
             >
@@ -772,6 +777,7 @@ export default function NotificationCenter() {
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
+            aria-label="Search notifications"
             placeholder="Search notifications..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -782,6 +788,7 @@ export default function NotificationCenter() {
               variant="ghost"
               size="icon"
               className="absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2"
+              aria-label="Clear notification search"
               onClick={() => setSearchQuery("")}
             >
               <X className="h-3 w-3" />
@@ -935,6 +942,7 @@ export default function NotificationCenter() {
                                 <Checkbox
                                   checked={isSelected}
                                   onCheckedChange={() => toggleSelect(n.id)}
+                                  aria-label={`Select notification: ${n.title}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className="mt-1"
                                 />
@@ -948,21 +956,26 @@ export default function NotificationCenter() {
                                         {!n.read && (
                                           <span className="h-2 w-2 rounded-full bg-primary shrink-0" />
                                         )}
-                                        <p className={cn("font-medium truncate", !n.read && "text-primary")}>
+                                        <button
+                                          type="button"
+                                          className={cn("min-w-0 text-left font-medium break-words", !n.read && "text-primary")}
+                                          onClick={(event) => { event.stopPropagation(); handleClick(n); }}
+                                        >
                                           {n.title}
-                                        </p>
+                                        </button>
                                       </div>
                                       <p className="text-sm text-muted-foreground line-clamp-2 mt-0.5">{n.message}</p>
                                       <p className="text-xs text-muted-foreground mt-1">
                                         {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
                                       </p>
                                     </div>
-                                    <div className="flex shrink-0 gap-1 self-start opacity-0 transition-opacity group-hover:opacity-100">
+                                    <div className="flex shrink-0 gap-1 self-start opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100">
                                       {!n.read ? (
                                         <Button
                                           variant="ghost"
                                           size="icon"
                                           className="h-8 w-8"
+                                          aria-label="Mark notification as read"
                                           onClick={(e) => markAsRead(n.id, e)}
                                         >
                                           <Check className="h-4 w-4" />
@@ -972,6 +985,7 @@ export default function NotificationCenter() {
                                           variant="ghost"
                                           size="icon"
                                           className="h-8 w-8"
+                                          aria-label="Mark notification as unread"
                                           onClick={(e) => markAsUnread(n.id, e)}
                                         >
                                           <EyeOff className="h-4 w-4" />
@@ -983,6 +997,7 @@ export default function NotificationCenter() {
                                             variant="ghost"
                                             size="icon"
                                             className="h-8 w-8"
+                                            aria-label="Notification actions"
                                             onClick={(e) => e.stopPropagation()}
                                           >
                                             <MoreHorizontal className="h-4 w-4" />

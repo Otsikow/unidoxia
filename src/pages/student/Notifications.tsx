@@ -11,7 +11,7 @@ export default function Notifications() {
       </div>
 
       <div className="flex justify-center">
-        <NotificationCenter />
+        <NotificationCenter showTitle={false} />
       </div>
     </div>
   );

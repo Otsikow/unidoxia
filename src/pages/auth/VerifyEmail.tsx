@@ -76,7 +76,7 @@ const VerifyEmail = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+    <div className="mobile-page-body flex w-full min-w-0 items-center justify-center py-6 md:py-10">
       <Card className="w-full max-w-md shadow-lg text-center space-y-4">
         <CardHeader className="space-y-3">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">

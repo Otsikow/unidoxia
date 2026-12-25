@@ -53,7 +53,7 @@ export default function LatestFromBlog() {
             <article className="udx-insight" key={post.id}>
               <Link to={`/blog/${post.slug}`} className="udx-insight-link">
                 {post.cover_image_url && (
-                  <img src={articleCover(post.cover_image_url)} srcSet={articleCoverSources(post.cover_image_url)} sizes={articleCoverSizes(index)} alt="" width={1280} height={720} loading="lazy" fetchPriority="low" decoding="async" />
+                  <img src={articleCover(post.cover_image_url)} srcSet={articleCoverSources(post.cover_image_url)} sizes={articleCoverSizes(index)} alt="" width={1280} height={720} loading="lazy" {...{ fetchpriority: "low" }} decoding="async" />
                 )}
                 <div className="udx-insight-copy">
                   <div className="udx-article-meta">

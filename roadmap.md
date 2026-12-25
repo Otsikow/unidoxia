@@ -1,3 +1,10 @@
+# Application-wide UI/UX refinement
+
+- [x] Inventoried 156 route declarations and screened 452 TSX files; passed 377 width checks on 65 public and isolated role-specific screens at 320–2560px.
+- [x] Refined shared forms, menus, modals, account pages, application pagination, dashboard landmarks and notification controls without changing business logic.
+- [x] Passed 109 test files / 686 tests, compilation, production build and lint (0 errors, 65 warnings); checked Chromium, Firefox and WebKit.
+- [x] Delivered the review report with a complete route inventory and actual before/after application-list screenshots; nothing published.
+
 # Mobile layout refinement
 
 - [x] Correct the education Add entry header and protect shared buttons from squeezing or clipping long mobile labels.
@@ -14,5 +21,5 @@
 - [x] Inspect shared spacing and capture public-page baselines.
 - [x] Correct nested mobile gutters while preserving desktop layouts and workflows.
 - [x] Verify all requested widths, interaction regressions and before/after screenshots.
-- [ ] Signed-in student, agent, university and admin visual checks await a completed account with appropriate access; do not modify accounts for QA.
-- [ ] Physical iPhone/Safari and Android device checks require those devices; sandbox checks use Chromium.
+- [ ] Full real-role workflow acceptance awaits representative authorised accounts/fixtures; the requester account returned to the homepage during a read-only admin-access check. Isolated samples passed; do not modify real accounts for QA.
+- [ ] Physical iPhone/Safari, Android and branded Microsoft Edge checks require those devices/browsers; Chromium, Firefox and WebKit engine checks passed.

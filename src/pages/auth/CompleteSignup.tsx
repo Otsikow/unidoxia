@@ -246,19 +246,19 @@ const CompleteSignup = () => {
         <form onSubmit={handleSubmit}>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <Label className="flex items-center gap-2">
+              <Label htmlFor="account-name" className="flex items-center gap-2">
                 <UserCircle className="h-4 w-4" />
                 Name
               </Label>
-              <Input value={fullNameFromAuth} disabled />
+              <Input id="account-name" value={fullNameFromAuth} disabled />
             </div>
 
             <div className="space-y-2">
-              <Label className="flex items-center gap-2">
+              <Label htmlFor="account-email" className="flex items-center gap-2">
                 <Mail className="h-4 w-4" />
                 Email
               </Label>
-              <Input value={emailFromAuth} disabled />
+              <Input id="account-email" value={emailFromAuth} disabled />
             </div>
 
             {needsWhatsapp && (

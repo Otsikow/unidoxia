@@ -72,7 +72,7 @@ const ResetPassword = () => {
 
   if (initializingSession) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+      <div className="mobile-page-body flex w-full min-w-0 items-center justify-center py-6 md:py-10">
         <Card className="w-full max-w-md shadow-lg">
           <CardHeader className="space-y-1 text-center">
             <div className="flex justify-center mb-4">
@@ -133,7 +133,7 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+    <div className="mobile-page-body flex w-full min-w-0 items-center justify-center py-6 md:py-10">
       <Card className="w-full max-w-md shadow-lg">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
@@ -160,6 +160,7 @@ const ResetPassword = () => {
               <div className="relative">
                 <Input
                   id="password"
+                  className="pr-12"
                   type={showPassword ? 'text' : 'password'}
                   placeholder="••••••••"
                   value={password}
@@ -169,8 +170,10 @@ const ResetPassword = () => {
                 />
                 <button
                   type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -181,6 +184,7 @@ const ResetPassword = () => {
               <div className="relative">
                 <Input
                   id="confirmPassword"
+                  className="pr-12"
                   type={showConfirm ? 'text' : 'password'}
                   placeholder="••••••••"
                   value={confirmPassword}
@@ -190,8 +194,10 @@ const ResetPassword = () => {
                 />
                 <button
                   type="button"
+                  aria-label={showConfirm ? "Hide confirmed password" : "Show confirmed password"}
+                  aria-pressed={showConfirm}
                   onClick={() => setShowConfirm(!showConfirm)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                  className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground"
                 >
                   {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>

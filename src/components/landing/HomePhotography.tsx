@@ -14,7 +14,7 @@ export function HomePhotography({ image, alt, widths = [640, 1100], sizes = "(ma
     <picture className={`udx-editorial-photo ${className}`}>
       <source type="image/avif" srcSet={sources("avif")} sizes={sizes} />
       <img src={`/home/${image}-${largest}.webp`} srcSet={sources("webp")} sizes={sizes}
-        width={largest} height={Math.round(largest / ratio)} alt={alt} loading="lazy" decoding="async" fetchPriority="low" />
+        width={largest} height={Math.round(largest / ratio)} alt={alt} loading="lazy" decoding="async" {...{ fetchpriority: "low" }} />
     </picture>
   );
 }

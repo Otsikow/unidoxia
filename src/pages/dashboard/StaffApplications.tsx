@@ -83,11 +83,11 @@ export default function StaffApplications({ embedded = false }: { embedded?: boo
     setParams(next);
   };
 
-  return <Layout><div className="space-y-6 p-4 sm:p-6">
+  return <Layout><div className="mobile-page-body min-w-0 w-full space-y-6 p-4 sm:p-6">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><h1 className="text-2xl font-bold">Applications</h1>
         <p className="text-muted-foreground">Find a student, check what is needed, and take the next step.</p></div>
-      <div className="flex gap-2"><Button variant="outline" onClick={() => void query.refetch()} disabled={query.isFetching} aria-label="Refresh applications"><RefreshCw className="h-4 w-4" /></Button>
+      <div className="flex flex-wrap gap-2"><Button variant="outline" onClick={() => void query.refetch()} disabled={query.isFetching} aria-label="Refresh applications"><RefreshCw className="h-4 w-4" /></Button>
         <Button onClick={() => setChoosingStudent(true)}><Plus className="mr-2 h-4 w-4" />New application</Button></div>
     </div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -122,7 +122,7 @@ export default function StaffApplications({ embedded = false }: { embedded?: boo
         <div className="rounded-md bg-muted p-3 text-sm"><p className="mb-1 font-medium">Next step</p><QueueNextStep row={row} userId={user?.id} /></div>
         <Button className="w-full" variant="outline" onClick={() => selectApplication(row.id)} aria-label={`Open application for ${row.student?.legal_name || row.app_number || 'student'}`}>Open application</Button>
       </article>)}</div>{filtered.length === 0 && <p className="p-8 text-center text-muted-foreground">{rows.length ? filter === 'attention' && !search ? 'No applications need attention. Choose Active applications to see work in progress.' : 'No applications match. Clear your search or change the stage.' : 'No applications yet. Choose a student to start.'}</p>}
-      <div className="flex items-center justify-between gap-3 border-t p-4"><p className="text-sm text-muted-foreground">{filtered.length} applications · Page {currentPage + 1} of {maxPage + 1}</p><div className="flex gap-2"><Button variant="outline" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</Button><Button variant="outline" disabled={currentPage >= maxPage} onClick={() => setPage(currentPage + 1)}>Next</Button></div></div>
+      <div className="flex flex-col items-start gap-3 border-t p-4 md:flex-row md:items-center md:justify-between"><p className="text-sm text-muted-foreground">{filtered.length} applications · Page {currentPage + 1} of {maxPage + 1}</p><div className="flex max-w-full flex-wrap gap-2"><Button variant="outline" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</Button><Button variant="outline" disabled={currentPage >= maxPage} onClick={() => setPage(currentPage + 1)}>Next</Button></div></div>
       </CardContent></Card>}
     <ChooseApplicationStudent open={choosingStudent} onClose={() => setChoosingStudent(false)} />
     <StaffApplicationWorkspace applicationId={applicationId} onClose={() => selectApplication(null)} onSaved={() => void query.refetch()} />

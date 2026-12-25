@@ -94,7 +94,7 @@ export default function Index() {
                 alt="Two students studying with a laptop and notebook beneath a tree on a university campus"
                 width={1671}
                 height={941}
-                fetchPriority="high"
+                {...{ fetchpriority: "high" }}
               />
             </figure>
           </div>
@@ -169,7 +169,7 @@ export default function Index() {
                     height={640}
                     alt={alt}
                     loading="lazy"
-                    fetchPriority="low"
+                    {...{ fetchpriority: "low" }}
                     decoding="async"
                   />
                   <span className="udx-destination-name">{name}<ArrowUpRight size={19} aria-hidden="true" /></span>

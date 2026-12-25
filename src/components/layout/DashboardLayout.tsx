@@ -57,11 +57,11 @@ function RoleDashboardLayout({ children, showToolbarBackButton }: DashboardLayou
         <SidebarInset className="min-w-0 bg-transparent">
           <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
             <SidebarToolbar showBackButton={showToolbarBackButton} />
-            <main className="min-w-0 flex-1 animate-fade-in overflow-y-auto">
+            <div className="min-w-0 flex-1 animate-fade-in overflow-y-auto">
               <div className="page-shell py-4 sm:py-6 lg:py-8">
                 {children}
               </div>
-            </main>
+            </div>
             <AppFooter />
           </div>
         </SidebarInset>

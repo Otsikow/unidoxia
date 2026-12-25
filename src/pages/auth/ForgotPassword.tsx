@@ -49,7 +49,7 @@ const ForgotPassword = () => {
   };
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+      <div className="mobile-page-body flex w-full min-w-0 items-center justify-center py-6 md:py-10">
         <Card className="w-full max-w-md shadow-lg">
           <CardHeader className="space-y-1 text-center">
             <div className="flex justify-center mb-4">

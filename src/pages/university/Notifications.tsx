@@ -13,7 +13,7 @@ export default function UniversityNotifications() {
       </div>
 
       <div className="flex justify-center">
-        <NotificationCenter />
+        <NotificationCenter showTitle={false} />
       </div>
     </div>
   );
