@@ -7,7 +7,7 @@ export default function EricArthur() {
     <article className="mx-auto max-w-5xl px-2 py-6 sm:px-6">
       <SEO title={counsellorCredential.title} description={counsellorCredential.description} canonicalPath={counsellorCredential.path} />
       <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Individual professional training</p>
-      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Eric Arthur</h1>
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Eric Arthur, CEO</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted-foreground">UK knowledge-trained leadership at UniDoxia</p>
       <div className="mt-10 grid gap-10 md:grid-cols-[280px_1fr] md:items-start">
         <div className="bg-white p-8">
