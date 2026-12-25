@@ -325,6 +325,7 @@ export function ProgramSearchView({ variant = "page", showBackButton = true }: P
   const showSEO = variant === "page";
   const shouldShowBackButton = variant === "page" && showBackButton;
   const containerClasses = cn(
+    variant === "page" && "mobile-page-body",
     "p-4 md:p-8",
     variant === "page"
       ? "min-h-screen bg-background"

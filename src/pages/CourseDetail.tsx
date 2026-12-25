@@ -252,7 +252,7 @@ export default function CourseDetail() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 md:py-10">
+    <main className="mobile-page-body mx-auto w-full max-w-6xl space-y-8 px-4 py-8 md:py-10">
       <SEO
         title={seo.title}
         description={seo.description}

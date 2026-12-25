@@ -325,7 +325,7 @@ const ScholarshipsPage = () => {
       />
       
       <div className="min-h-screen bg-background">
-        <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+        <div className="mobile-page-body mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
           <div className="mb-8 max-w-3xl">
             <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">Find Scholarships</h1>
             <p className="text-muted-foreground">

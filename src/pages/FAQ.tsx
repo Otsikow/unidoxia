@@ -41,7 +41,7 @@ const FAQ = () => {
                   <AccordionItem
                     key={`${sectionIndex}-${index}`}
                     value={`item-${sectionIndex}-${index}`}
-                    className="border rounded-lg px-6 bg-card"
+                    className="border rounded-lg px-4 md:px-6 bg-card"
                   >
                     <AccordionTrigger className="py-6 text-left">
                       <span className="font-semibold text-base">{faq.question}</span>

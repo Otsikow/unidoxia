@@ -55,6 +55,8 @@
 }
 .udx-home :where(h1, h2, h3) { text-wrap: balance; }
 .udx-wrap { width: min(1200px, calc(100% - clamp(32px, 8.4vw, 128px))); margin-inline: auto; }
+@media (max-width: 767px) { .udx-wrap { width: calc(100% - 32px); } }
+@media (max-width: 374px) { .udx-wrap { width: calc(100% - 24px); } }
 
 .udx-header { border-bottom: 1px solid var(--udx-line); background: var(--udx-paper); }
 .udx-header-inner { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }

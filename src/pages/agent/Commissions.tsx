@@ -7,7 +7,7 @@ import AgentAnalyticsDashboard from "@/components/agent/AgentAnalyticsDashboard"
 export default function AgentCommissionsPage() {
   return (
     <DashboardLayout showToolbarBackButton={false}>
-      <div className="p-4 md:p-8 space-y-6">
+      <div className="mobile-page-body p-4 md:p-8 space-y-6">
         <BackButton variant="ghost" size="sm" fallback="/dashboard" />
 
         <div className="space-y-1.5">

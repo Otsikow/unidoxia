@@ -633,7 +633,7 @@ const StudentDashboard = () => {
   }
 
   return (
-    <div className="p-3 sm:p-4 md:p-6 lg:p-8 space-y-4 sm:space-y-6 md:space-y-8 max-w-[1600px] mx-auto">
+    <div className="mobile-page-body p-3 sm:p-4 md:p-6 lg:p-8 space-y-4 sm:space-y-6 md:space-y-8 max-w-[1600px] mx-auto">
         {/* Greeting */}
         <div className="dashboard-hero p-4 sm:p-6 md:p-7 flex flex-col gap-3 sm:gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3 sm:gap-4">

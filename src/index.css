@@ -238,6 +238,35 @@ All colors MUST be HSL.
     @apply mx-auto flex w-full max-w-screen-xl min-w-0 flex-col px-4 sm:px-6 lg:px-8;
   }
 
+  /* The outer shell owns phone gutters. Nested page wrappers must not add
+     another gutter; card internals and intentional reading widths stay intact. */
+  @media (max-width: 767px) {
+    .udx-public .page-shell,
+    .app-canvas .page-shell,
+    .app-canvas .dashboard-page-shell,
+    .university-workspace .dashboard-page-shell {
+      padding-inline: 16px;
+      min-width: 0;
+    }
+
+    .page-shell .container,
+    .dashboard-page-shell .container,
+    .page-shell .mobile-page-body,
+    .dashboard-page-shell .mobile-page-body {
+      padding-inline: 0;
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 374px) {
+    .udx-public .page-shell,
+    .app-canvas .page-shell,
+    .app-canvas .dashboard-page-shell,
+    .university-workspace .dashboard-page-shell {
+      padding-inline: 12px;
+    }
+  }
+
   .app-canvas {
     background:
       radial-gradient(circle at 8% 0%, hsl(var(--primary) / 0.055), transparent 32rem),

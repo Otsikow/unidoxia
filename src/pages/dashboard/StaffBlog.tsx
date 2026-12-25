@@ -4,7 +4,7 @@ import BlogAdmin from "@/pages/admin/BlogAdmin";
 export default function StaffBlog() {
   return (
     <DashboardLayout>
-      <div className="p-4 md:p-8">
+      <div className="mobile-page-body p-4 md:p-8">
         <BlogAdmin />
       </div>
     </DashboardLayout>

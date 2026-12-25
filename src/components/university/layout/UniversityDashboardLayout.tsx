@@ -947,7 +947,7 @@ export const UniversityDashboardLayout = ({
         lastUpdated,
       }}
     >
-      <div className="flex min-h-screen">
+      <div className="university-workspace flex min-h-screen">
         <UniversitySidebar
           className="hidden lg:flex"
           collapsed={sidebarCollapsed}
@@ -964,7 +964,7 @@ export const UniversityDashboardLayout = ({
           </SheetContent>
         </Sheet>
 
-        <div className="flex flex-col flex-1">
+        <div className="flex min-w-0 flex-col flex-1">
           <UniversityHeader
             onRefresh={() => void refetch()}
             refreshing={isFetching}
@@ -972,7 +972,7 @@ export const UniversityDashboardLayout = ({
             onToggleSidebar={() => setSidebarCollapsed((prev) => !prev)}
             sidebarCollapsed={sidebarCollapsed}
           />
-          <main className="flex-1 p-6">{children}</main>
+          <main className="dashboard-page-shell min-w-0 flex-1 p-6">{children}</main>
         </div>
       </div>
     </UniversityDashboardContext.Provider>

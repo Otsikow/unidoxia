@@ -333,7 +333,7 @@ const DocumentRequestsPage = () => {
 
   return (
     <DashboardLayout>
-      <div className="p-6 md:p-8 space-y-6">
+      <div className="mobile-page-body p-6 md:p-8 space-y-6">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Document Requests</h1>
           <p className="text-muted-foreground mt-2 max-w-3xl">

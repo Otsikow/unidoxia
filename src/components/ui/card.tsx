@@ -23,7 +23,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex shrink-0 flex-col space-y-1.5 p-4 sm:p-6", className)}
+    className={cn("flex min-w-0 shrink-0 flex-col space-y-1.5 p-4 md:p-6", className)}
     {...props}
   />
 ));
@@ -62,7 +62,7 @@ const CardContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex-1 p-4 pt-0 sm:p-6 sm:pt-0", className)}
+    className={cn("min-w-0 flex-1 p-4 pt-0 md:p-6 md:pt-0", className)}
     {...props}
   />
 ));
@@ -74,7 +74,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex shrink-0 items-center p-4 pt-0 sm:p-6 sm:pt-0", className)}
+    className={cn("flex min-w-0 shrink-0 items-center p-4 pt-0 md:p-6 md:pt-0", className)}
     {...props}
   />
 ));

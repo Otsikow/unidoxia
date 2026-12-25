@@ -187,7 +187,7 @@ export default function ProfileSettings() {
 
   if (!profile || !user) {
     return (
-      <div className="mx-auto flex w-full max-w-5xl justify-center px-4 py-16">
+      <div className="mobile-page-body mx-auto flex w-full max-w-5xl justify-center px-4 py-16">
         <EmptyState
           icon={<User />}
           title="Not Authenticated"
@@ -199,14 +199,14 @@ export default function ProfileSettings() {
 
   if (roleDataLoading) {
     return (
-      <div className="mx-auto flex w-full max-w-5xl justify-center px-4 py-16">
+      <div className="mobile-page-body mx-auto flex w-full max-w-5xl justify-center px-4 py-16">
         <LoadingState message="Loading profile data..." />
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+    <div className="mobile-page-body mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Header Section */}
         <div className="mb-8 space-y-3">
           <BackButton

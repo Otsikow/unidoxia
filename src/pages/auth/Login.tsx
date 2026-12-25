@@ -156,7 +156,7 @@ const Login = () => {
 
     if (isRedirecting) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+        <div className="mobile-page-body min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
           <div className="flex flex-col items-center gap-3 text-center">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
             <p className="text-sm text-muted-foreground">You are already signed in. Redirecting to your dashboard...</p>
@@ -166,7 +166,7 @@ const Login = () => {
     }
 
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
+      <div className="mobile-page-body min-h-screen flex items-center justify-center bg-gradient-subtle px-4">
         <SEO
           title="Sign in to UniDoxia.com"
           description="Sign in to UniDoxia.com to manage applications, connect with agents, and track your progress."

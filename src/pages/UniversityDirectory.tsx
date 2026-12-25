@@ -408,10 +408,10 @@ export default function UniversityDirectory() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background pb-12">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
+        <div className="mobile-page-body mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
           <Skeleton className="h-10 w-32" />
           <div className="space-y-4">
-            <Skeleton className="h-12 w-96" />
+            <Skeleton className="h-12 w-96 max-w-full" />
             <Skeleton className="h-6 w-64" />
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -438,7 +438,7 @@ export default function UniversityDirectory() {
         description="Browse universities and colleges welcoming international students, with locations, courses and profile details in one directory."
         keywords="university directory, listed universities, college listings, international universities, student recruitment directory, university finder"
       />
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
+      <div className="mobile-page-body mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">

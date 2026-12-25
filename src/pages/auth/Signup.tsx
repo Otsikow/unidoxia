@@ -707,7 +707,7 @@ const Signup = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-accent/5 px-4 py-8">
+    <div className="mobile-page-body min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-background to-accent/5 px-4 py-8">
       <SEO
         title="Sign Up - UniDoxia"
         description="Create an account with UniDoxia to begin your study abroad journey. Join as a student, agent, or university partner."
@@ -758,7 +758,7 @@ const Signup = () => {
         </CardHeader>
 
         <form onSubmit={handleSubmit}>
-          <CardContent className="space-y-6 px-4 sm:px-8">
+          <CardContent className="space-y-6 px-4 md:px-8">
             {step === 1 && (
               <div className="space-y-6">
                 <Label className="text-lg font-semibold flex items-center gap-2">
@@ -766,7 +766,7 @@ const Signup = () => {
                   Select Account Type
                 </Label>
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {ROLE_OPTIONS.map((r) => {
                     const RoleIcon = ROLE_ICONS[r];
                     const selected = role === r;
@@ -777,7 +777,7 @@ const Signup = () => {
                         onClick={() => setRole(r)}
                         aria-pressed={selected}
                         className={cn(
-                          "group relative w-full rounded-2xl border-2 p-5 sm:p-6 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                          "group relative w-full min-w-0 rounded-2xl border-2 p-4 md:p-6 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
                           selected
                             ? "border-primary bg-primary/5 shadow-md"
                             : "border-border bg-card hover:border-primary/50 hover:shadow-lg",
@@ -794,7 +794,7 @@ const Signup = () => {
                           <Check className="h-3.5 w-3.5" />
                         </span>
 
-                        <div className="flex items-start gap-4">
+                        <div className="flex min-w-0 items-start gap-3 md:gap-4">
                           <span
                             className={cn(
                               "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors",
@@ -806,9 +806,9 @@ const Signup = () => {
                             <RoleIcon className="h-6 w-6" />
                           </span>
 
-                          <div className="flex-1 space-y-1.5 pr-6">
-                            <h3 className="font-semibold text-lg leading-tight">
-                              {getRoleLabel(r)}
+                          <div className="min-w-0 flex-1 space-y-1.5 md:pr-6">
+                            <h3 className="pr-6 font-semibold text-lg leading-tight md:pr-0">
+                              {r === "partner" ? <>University/<wbr />Partner</> : getRoleLabel(r)}
                             </h3>
                             <p className="text-sm text-muted-foreground leading-relaxed">
                               {getRoleDescription(r)}
@@ -1140,7 +1140,7 @@ const Signup = () => {
             )}
           </CardContent>
 
-          <CardFooter className="flex flex-col space-y-4 px-4 pb-8 sm:px-8">
+          <CardFooter className="flex flex-col space-y-4 px-4 pb-8 md:px-8">
             <div className="flex gap-3 w-full">
               {step > 1 && (
                 <Button type="button" variant="outline" onClick={handleBack} disabled={loading}>

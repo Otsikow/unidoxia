@@ -661,7 +661,7 @@ const AdminLayout = ({ children }: { children?: ReactNode } = {}) => {
           <div className="flex items-center gap-2"><ThemeToggle /><NotificationBell notificationsUrl="/admin/notifications" maxItems={7} /></div>
         </header>
         <main className="flex-1 bg-transparent">
-          <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 md:px-6 md:py-6 lg:px-8 lg:py-8">
+          <div className="dashboard-page-shell mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 md:px-6 md:py-6 lg:px-8 lg:py-8">
             {children ?? <Outlet />}
           </div>
         </main>

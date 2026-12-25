@@ -115,7 +115,7 @@ export default function StudentDetailsPage() {
 
   return (
     <DashboardLayout>
-      <div className="p-4 md:p-8 space-y-6">
+      <div className="mobile-page-body p-4 md:p-8 space-y-6">
         <div className="space-y-1">
           <p className="text-sm text-muted-foreground uppercase tracking-wide">Lead file</p>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">

@@ -117,7 +117,7 @@ export default function AgentDashboard() {
 
   return (
     <DashboardLayout showToolbarBackButton={false}>
-      <div className="p-3 sm:p-4 md:p-6 lg:p-8">
+      <div className="mobile-page-body p-3 sm:p-4 md:p-6 lg:p-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:gap-6">
           {/* Header */}
           <div className="flex items-center gap-2 sm:gap-4">

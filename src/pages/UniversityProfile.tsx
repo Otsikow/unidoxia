@@ -353,7 +353,7 @@ export default function UniversityProfile() {
   return (
     <div className="min-h-screen bg-background">
       <SEO title={seo.title} description={seo.description} canonicalPath={seo.path} jsonLd={seo.jsonLd} />
-      <div className="mx-auto max-w-7xl px-4 py-5 md:px-8 md:py-6">
+      <div className="mobile-page-body mx-auto max-w-7xl px-4 py-5 md:px-8 md:py-6">
         <BackButton
           fallback="/universities"
           label={(location.state as any)?.marketplaceBack?.label || "Back to universities"}
@@ -362,9 +362,9 @@ export default function UniversityProfile() {
           className="-ml-2 h-10 rounded-xl px-3 font-semibold text-foreground hover:bg-muted"
         />
       </div>
-      <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-4 pb-4 text-sm md:px-8"><Link className="text-primary underline" to="/">Home</Link> / <Link className="text-primary underline" to="/universities">Universities</Link> / <span aria-current="page">{university.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="mobile-page-body mx-auto max-w-7xl px-4 pb-4 text-sm md:px-8"><Link className="text-primary underline" to="/">Home</Link> / <Link className="text-primary underline" to="/universities">Universities</Link> / <span aria-current="page">{university.name}</span></nav>
       {/* Hero Section */}
-      <div className="mx-auto max-w-7xl px-4 md:px-8">
+      <div className="mobile-page-body mx-auto max-w-7xl px-4 md:px-8">
         <div className="relative min-h-[24rem] overflow-hidden rounded-2xl border border-border/60 shadow-lg md:h-[28rem] md:rounded-3xl">
           <img src={heroImage} alt={university.name} className="h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/25" />
@@ -431,7 +431,7 @@ export default function UniversityProfile() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 py-7 md:px-8 md:py-10">
+      <div className="mobile-page-body mx-auto max-w-7xl px-4 py-7 md:px-8 md:py-10">
         {university.listing_status !== "claimed" && (
           <div className="mb-7 flex flex-col gap-5 rounded-2xl border border-border/60 bg-muted/35 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex min-w-0 flex-1 items-start gap-4">
