@@ -162,7 +162,7 @@ export function ChatArea({
           key={attachment.id}
           className={cn(
             baseClasses,
-            'flex flex-col gap-2 p-3 min-w-[200px] max-w-[280px]'
+            'flex flex-col gap-2 p-3 min-w-0 w-[200px] max-w-full'
           )}
         >
           <div className={cn(
@@ -197,7 +197,7 @@ export function ChatArea({
         rel="noopener noreferrer"
         className={cn(
           baseClasses,
-          'flex items-center gap-3 p-3 min-w-[180px] max-w-[280px] hover:opacity-80 transition-opacity cursor-pointer'
+          'flex items-center gap-3 p-3 min-w-0 w-[180px] max-w-full hover:opacity-80 transition-opacity cursor-pointer'
         )}
       >
         <div className={cn(
@@ -323,7 +323,7 @@ export function ChatArea({
 
   /* ---------------- Render ---------------- */
   return (
-    <div className="flex-1 flex flex-col h-full min-h-0">
+    <div className="flex-1 flex flex-col h-full min-h-0 min-w-0">
       {/* Header */}
       <div className="shrink-0 p-3 border-b flex items-center gap-3">
         {showBackButton && onBack && (
@@ -337,7 +337,7 @@ export function ChatArea({
             <ArrowLeft className="h-5 w-5" />
           </Button>
         )}
-        <h2 className="font-semibold truncate">
+        <h2 className="min-w-0 flex-1 font-semibold truncate">
           {conversationName}
         </h2>
       </div>
@@ -385,7 +385,7 @@ export function ChatArea({
 
                   <div
                     className={cn(
-                      'rounded-2xl px-4 py-3 max-w-[70%]',
+                      'min-w-0 rounded-2xl px-3 py-3 max-w-[85%] sm:max-w-[70%] sm:px-4',
                       isOwn
                         ? 'bg-primary text-primary-foreground'
                         : 'bg-muted'
@@ -402,7 +402,7 @@ export function ChatArea({
 
                     {/* Message Text Content */}
                     {message.content && message.content.trim() && (
-                      <p className="whitespace-pre-wrap">
+                      <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                         {message.content}
                       </p>
                     )}

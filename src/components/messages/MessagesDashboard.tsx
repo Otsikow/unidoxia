@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { MessagingViewport } from "./MessagingViewport";
 import { ChatList } from "./ChatList";
 import { ChatArea } from "./ChatArea";
 import { MessagingUnavailable } from "./MessagingUnavailable";
@@ -61,6 +64,7 @@ const getInitials = (name: string) =>
     .slice(0, 2);
 
 export default function MessagesDashboard() {
+  const isMobile = useIsMobile();
   const { profile, loading: authLoading } = useAuth();
   const { toast } = useToast();
   const { getUserPresence, isUserOnline } = usePresence();
@@ -160,9 +164,7 @@ export default function MessagesDashboard() {
     (conversationId: string) => {
       setCurrentConversation(conversationId);
 
-      if (typeof window !== 'undefined' && window.innerWidth < 1280) {
-        setIsSidebarOpen(false);
-      }
+      setIsSidebarOpen(false);
     },
     [setCurrentConversation]
   );
@@ -196,9 +198,7 @@ export default function MessagesDashboard() {
       return;
     }
 
-    if (typeof window !== 'undefined' && window.innerWidth < 1280) {
-      setIsSidebarOpen(false);
-    }
+    setIsSidebarOpen(false);
   }, [currentConversationId]);
 
   const fetchContacts = useCallback(
@@ -487,15 +487,30 @@ export default function MessagesDashboard() {
     );
   }
 
+  const chatArea = <ChatArea
+    conversation={currentConversation}
+    messages={messages}
+    typingUsers={typingUsers}
+    loading={isLoading}
+    onSendMessage={handleSendMessage}
+    onStartTyping={handleStartTyping}
+    onStopTyping={handleStopTyping}
+    getUserPresence={getUserPresence}
+    isUserOnline={isUserOnline}
+    onBack={handleBack}
+    showBackButton={isMobile}
+    onMarkConversationRead={currentConversation?.id ? () => markConversationAsRead(currentConversation.id) : undefined}
+  />;
+
   return (
-    <div className="flex flex-col min-h-[calc(100vh-5rem)] bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/90">
+    <MessagingViewport>
       {/* Header */}
-      <div className="flex items-center justify-between mb-4 gap-3">
-        <div className="flex items-center gap-3">
+      <div className="shrink-0 flex flex-wrap items-center justify-between mb-4 gap-3">
+        <div className="min-w-0 flex items-center gap-3">
           <Button
             variant="outline"
             size="icon"
-            className="lg:hidden"
+            className="md:hidden"
             onClick={() => setIsSidebarOpen(true)}
             aria-label="Open conversations list"
           >
@@ -520,7 +535,7 @@ export default function MessagesDashboard() {
       
       {/* Pending Messages Banner */}
       {pendingCount > 0 && (
-        <div className="mb-4 flex items-center justify-between rounded-lg bg-amber-500/10 border border-amber-500/20 p-3">
+        <div className="shrink-0 mb-4 flex flex-wrap gap-3 items-center justify-between rounded-lg bg-amber-500/10 border border-amber-500/20 p-3">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
             <AlertCircle className="h-4 w-4" />
             <span className="text-sm font-medium">
@@ -551,22 +566,14 @@ export default function MessagesDashboard() {
 
       {/* Main content */}
       <div className="relative flex flex-1 gap-3 sm:gap-5 min-h-0 overflow-hidden">
-        {isSidebarOpen && (
-          <div
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm lg:hidden z-20"
-            onClick={() => setIsSidebarOpen(false)}
-            aria-hidden
-          />
-        )}
-
-        {/* Chat list - overlays on tablet/mobile, fixed width on desktop */}
+        {/* One pane on phones; a bounded two-pane workspace on larger screens. */}
         <div
           className={cn(
-            "z-30 transition-[transform,opacity] duration-200 lg:relative lg:translate-x-0 lg:opacity-100 lg:flex",
-            isSidebarOpen ? "fixed inset-y-0 left-0 right-0 px-4 lg:px-0 flex" : "hidden lg:flex"
+            "min-h-0 min-w-0 w-full md:w-[280px] lg:w-[300px] xl:w-[320px] shrink-0 md:flex",
+            isSidebarOpen ? "flex" : "hidden"
           )}
         >
-          <div className="h-full w-full max-w-[360px] lg:w-[300px] xl:w-[320px] flex-shrink-0 overflow-hidden rounded-2xl border bg-card/95 shadow-lg">
+          <div className="h-full min-h-0 w-full overflow-hidden rounded-2xl border bg-card/95 shadow-lg">
             <ChatList
               conversations={conversations}
               currentConversation={currentConversationId}
@@ -579,30 +586,14 @@ export default function MessagesDashboard() {
         </div>
 
         {/* Chat area - shown on desktop always, on mobile only when conversation selected */}
-        <div className={cn(
-          "flex-1 overflow-hidden rounded-2xl border bg-card/90 shadow-xl min-w-0 flex",
-          currentConversationId ? "flex" : "hidden lg:flex"
-        )}>
-          <ChatArea
-            conversation={currentConversation}
-            messages={messages}
-            typingUsers={typingUsers}
-            loading={isLoading}
-            onSendMessage={handleSendMessage}
-            onStartTyping={handleStartTyping}
-            onStopTyping={handleStopTyping}
-            getUserPresence={getUserPresence}
-            isUserOnline={isUserOnline}
-            onBack={handleBack}
-            showBackButton={!!currentConversationId}
-            onMarkConversationRead={
-              currentConversation?.id
-                ? () => markConversationAsRead(currentConversation.id)
-                : undefined
-            }
-          />
+        <div className="hidden md:flex flex-1 min-h-0 min-w-0 overflow-hidden rounded-2xl border bg-card/90 shadow-xl">
+          {!isMobile && chatArea}
         </div>
       </div>
+      {isMobile && currentConversationId && !isSidebarOpen && createPortal(
+        <MessagingViewport fullscreen>{chatArea}</MessagingViewport>,
+        document.body,
+      )}
 
       {/* New Chat Dialog */}
       <Dialog open={showNewChatDialog} onOpenChange={handleNewChatDialogChange}>
@@ -869,6 +860,6 @@ export default function MessagesDashboard() {
           </div>
         </DialogContent>
       </Dialog>
-    </div>
+    </MessagingViewport>
   );
 }

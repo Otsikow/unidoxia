@@ -1,3 +1,9 @@
+# Mobile messaging
+
+- [x] Reproduced the reply box below the visible phone screen using isolated sample conversations.
+- [x] Bound the shared inbox height and show selected phone conversations independently of dashboard prompts; retain back navigation and desktop panes.
+- [x] Passed 18 browser checks at 320/390/668/1280px for reply visibility, back/reopen, simulated keyboard-sized screens, intercepted sending and attachment-menu access; 15 focused tests passed, including shared inbox access for five roles and history scrolling. Compilation passed. Physical-phone keyboards and real delivery remain unverified; no real messages or publishing.
+
 # Student course browsing and staff-led applications
 
 - [x] Hide My Applications and Payments in student navigation, including customised menu orders.

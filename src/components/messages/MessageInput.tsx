@@ -242,8 +242,8 @@ export function MessageInput({
     const textarea = textareaRef.current;
     if (!textarea) return;
 
-    const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 0;
-    const maxHeight = viewportHeight ? Math.max(200, Math.floor(viewportHeight * 0.35)) : 260;
+    const viewportHeight = typeof window !== 'undefined' ? (window.visualViewport?.height ?? window.innerHeight) : 0;
+    const maxHeight = viewportHeight ? Math.max(48, Math.min(200, Math.floor(viewportHeight * 0.3))) : 200;
     const minHeight = 48;
 
     textarea.style.height = 'auto';
@@ -357,7 +357,11 @@ export function MessageInput({
   useEffect(() => {
     const handleResize = () => adjustTextareaHeight();
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.visualViewport?.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.visualViewport?.removeEventListener('resize', handleResize);
+    };
   }, [adjustTextareaHeight]);
 
   const handleSend = () => {
@@ -723,7 +727,7 @@ export function MessageInput({
         onChange={(event) => handleAttachmentSelection(event.target.files)}
       />
 
-      <div className="flex flex-wrap items-end gap-2 sm:gap-3 md:flex-nowrap">
+      <div className="flex min-w-0 items-end gap-2 sm:gap-3">
         {/* Actions Popover - single "+" button */}
         <Popover open={isActionsOpen} onOpenChange={setIsActionsOpen}>
           <PopoverTrigger asChild>
@@ -835,9 +839,10 @@ export function MessageInput({
             onKeyDown={handleKeyDown}
             onBlur={handleBlur}
             placeholder="Type a message..."
+            aria-label="Type a message"
             disabled={disabled}
             className="min-h-[48px] sm:min-h-[56px] max-h-[35vh] resize-none text-[15px] sm:text-base leading-relaxed py-3 sm:py-3.5 px-3 sm:px-4 w-full rounded-2xl border border-border/60 bg-background/90 shadow-sm focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:border-primary transition-[height] duration-150"
-            style={{ minHeight: '48px', maxHeight: '35vh', overflow: 'hidden' }}
+            style={{ minHeight: '48px', overflowY: 'auto' }}
             rows={1}
           />
         </div>

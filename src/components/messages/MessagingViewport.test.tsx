@@ -7,6 +7,24 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 describe("messaging available height", () => {
+  it("keeps a fullscreen conversation within the visible screen when the keyboard changes its height", () => {
+    const viewport = new EventTarget();
+    Object.defineProperties(viewport, {
+      height: { value: 700, writable: true },
+      offsetTop: { value: 0, writable: true },
+    });
+    vi.stubGlobal("visualViewport", viewport);
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({ top: 900 } as DOMRect);
+    render(<MessagingViewport fullscreen><span>Mobile chat</span></MessagingViewport>);
+    const container = screen.getByText("Mobile chat").parentElement!;
+    expect(container).toHaveStyle({ height: "700px", top: "0px" });
+    act(() => {
+      Object.defineProperty(viewport, "height", { value: 320 });
+      Object.defineProperty(viewport, "offsetTop", { value: 80 });
+      viewport.dispatchEvent(new Event("resize"));
+    });
+    expect(container).toHaveStyle({ height: "320px", top: "80px" });
+  });
   it("measures below its real header and updates when the viewport resizes", () => {
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
       top: 120,

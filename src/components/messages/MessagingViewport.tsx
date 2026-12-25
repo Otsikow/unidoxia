@@ -7,7 +7,7 @@ import {
 } from "react";
 
 /** Fit below the actual dashboard header, including browser zoom and keyboard changes. */
-export function MessagingViewport({ children }: { children: ReactNode }) {
+export function MessagingViewport({ children, fullscreen = false }: { children: ReactNode; fullscreen?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState<number | undefined>();
   const [screen, setScreen] = useState({
@@ -35,7 +35,7 @@ export function MessagingViewport({ children }: { children: ReactNode }) {
           : 0,
       );
       setHeight(
-        Math.max(
+        fullscreen ? Math.floor(screenHeight) : Math.max(
           220,
           Math.floor(
             bottom -
@@ -57,20 +57,23 @@ export function MessagingViewport({ children }: { children: ReactNode }) {
       window.visualViewport?.removeEventListener("resize", measure);
       window.visualViewport?.removeEventListener("scroll", measure);
     };
-  }, []);
+  }, [fullscreen]);
   return (
     <div
       ref={ref}
       style={
         {
           height,
+          top: fullscreen ? screen.top : undefined,
           "--messaging-screen-height": screen.height
             ? `${screen.height}px`
             : undefined,
           "--messaging-screen-top": `${screen.top}px`,
         } as CSSProperties
       }
-      className="flex h-[calc(100dvh-9rem)] min-h-0 min-w-0 flex-col overflow-hidden bg-background"
+      className={fullscreen
+        ? "fixed inset-x-0 z-50 flex h-dvh min-h-0 min-w-0 flex-col overflow-hidden bg-background pb-[env(safe-area-inset-bottom)]"
+        : "flex h-[calc(100dvh-9rem)] min-h-0 min-w-0 flex-col overflow-hidden bg-background"}
     >
       {children}
     </div>
