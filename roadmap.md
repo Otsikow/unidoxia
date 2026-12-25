@@ -1,5 +1,9 @@
 # Mobile layout refinement
 
+- [x] Correct the education Add entry header and protect shared buttons from squeezing or clipping long mobile labels.
+- [x] Passed 165 button/width checks across 17 public pages and 10 isolated dashboards; exercised education add/edit dialogs with long sample entries, without saving.
+- [x] Ran 17 focused regression tests and confirmed compilation for the button changes.
+
 - [x] Correct task-page nested gutters, task action wrapping and shared card/tab/table sizing.
 - [x] Exercise task cards, profile tabs/dialogs and 10 dashboard screens with isolated browser responses: 46 width checks passed.
 - [x] Recheck 17 public pages across seven widths (320–1280px): 119 checks passed without horizontal overflow.

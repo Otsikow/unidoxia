@@ -171,14 +171,14 @@ const AdminAgents = () => {
       <BackButton variant="ghost" size="sm" fallback="/admin" />
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Agent Management</h1>
           <p className="text-sm text-muted-foreground mt-0.5">
             Manage partner agents, monitor performance, commissions, compliance, and communication.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={handleExport}>
             <Download className="h-4 w-4 mr-1.5" />
             Export

@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[0.75rem] text-sm font-semibold ring-offset-background transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap max-md:max-w-full max-md:whitespace-normal max-md:break-words rounded-[0.75rem] text-sm font-semibold ring-offset-background transition-[background-color,border-color,color,box-shadow,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 active:scale-[0.98] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -17,9 +17,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-8 rounded-[0.625rem] px-3 text-xs",
-        lg: "h-12 rounded-[0.875rem] px-6 md:px-8",
+        default: "h-10 px-4 py-2 max-md:h-auto max-md:min-h-10",
+        sm: "h-8 rounded-[0.625rem] px-3 text-xs max-md:h-auto max-md:min-h-8 max-md:py-1.5",
+        lg: "h-12 rounded-[0.875rem] px-6 md:px-8 max-md:h-auto max-md:min-h-12 max-md:py-3",
         icon: "h-10 w-10",
       },
     },

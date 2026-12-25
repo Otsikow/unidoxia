@@ -565,7 +565,7 @@ export default function AgentDashboardOverview() {
                     >
                       {item.due}
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                   </div>
                 </button>
               ))
@@ -733,28 +733,28 @@ export default function AgentDashboardOverview() {
               onClick={() => navigate("/dashboard/resources")}
               className="flex w-full items-center gap-3 rounded-xl border border-border/70 p-3 text-left transition-colors hover:bg-muted/50"
             >
-              <span className="rounded-lg bg-primary/10 p-2 text-primary">
+              <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
                 <BookOpen className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">Partner resources</span>
-                <span className="block truncate text-xs text-muted-foreground">Training, documents and recruitment tools</span>
+                <span className="block break-words text-xs text-muted-foreground md:truncate">Training, documents and recruitment tools</span>
               </span>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
             <button
               type="button"
               onClick={() => navigate("/help")}
               className="flex w-full items-center gap-3 rounded-xl border border-border/70 p-3 text-left transition-colors hover:bg-muted/50"
             >
-              <span className="rounded-lg bg-primary/10 p-2 text-primary">
+              <span className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary">
                 <Headphones className="h-4 w-4" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-medium">UniDoxia support</span>
-                <span className="block truncate text-xs text-muted-foreground">Answers, tickets and direct assistance</span>
+                <span className="block break-words text-xs text-muted-foreground md:truncate">Answers, tickets and direct assistance</span>
               </span>
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
             </button>
             <div className="rounded-xl bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
               Keep student records and application updates inside UniDoxia so your team has one reliable audit trail.
