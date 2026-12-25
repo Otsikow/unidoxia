@@ -1297,12 +1297,12 @@ const AdminUsers = () => {
                   onClick={() => handleSelectUser(u)}
                   className="w-full text-left rounded border p-3 hover:bg-muted/50"
                 >
-                  <div className="flex justify-between">
-                    <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1 break-words">
                       <p className="font-medium">{u.full_name}</p>
-                      <p className="text-xs text-muted-foreground">{u.email}</p>
+                      <p className="break-all text-xs text-muted-foreground">{u.email}</p>
                     </div>
-                    <Badge variant={u.active ? "outline" : "destructive"}>
+                    <Badge className="shrink-0" variant={u.active ? "outline" : "destructive"}>
                       {u.active ? "Active" : "Inactive"}
                     </Badge>
                   </div>

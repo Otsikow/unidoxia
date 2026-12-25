@@ -584,14 +584,14 @@ const UniversityDocumentRequestsPage = () => {
                 >
                   <div className={withUniversitySurfaceTint("overflow-hidden rounded-xl bg-muted/40")}>
                     <CollapsibleTrigger asChild>
-                      <button className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-muted/60">
-                        <div className="flex items-center gap-3">
+                      <button className="flex w-full flex-col items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/60 md:flex-row md:items-center md:justify-between">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
                           {expandedStudents.has(group.studentId) ? (
-                            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+                            <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
                           ) : (
-                            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+                            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
                           )}
-                          <span className="font-medium text-foreground">{group.studentName}</span>
+                          <span className="min-w-0 break-words font-medium text-foreground">{group.studentName}</span>
                           <Badge variant="outline" className="ml-2 border-border text-muted-foreground">
                             {group.requests.length} document{group.requests.length !== 1 ? "s" : ""}
                           </Badge>

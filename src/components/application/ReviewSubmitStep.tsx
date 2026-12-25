@@ -492,7 +492,7 @@ export default function ReviewSubmitStep({
       {/* Navigation Buttons */}
       <Card>
         <CardContent className="pt-6">
-          <div className="flex justify-between">
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <Button variant="outline" onClick={onBack} disabled={submitting || savingAuthorisation}>
               Back
             </Button>
@@ -500,7 +500,7 @@ export default function ReviewSubmitStep({
               onClick={handleSubmit}
               disabled={!agreedToTerms || (submitterIsStudent && !authorisedSharing) || submitting || savingAuthorisation || hasBlockingIssues}
               size="lg"
-              className="min-w-[200px]"
+              className="w-full md:w-auto md:min-w-[200px]"
             >
               {submitting || savingAuthorisation ? (
                 <>

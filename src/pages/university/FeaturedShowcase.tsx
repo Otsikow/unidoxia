@@ -393,9 +393,9 @@ const FeaturedShowcase = () => {
                     onClick={() => setSelectedPlanId(plan.id)}
                     className={planClassName}
                   >
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className="flex items-center gap-2">
+                    <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h3 className="text-lg font-semibold text-foreground">{plan.label}</h3>
                           {isActivePlan ? (
                             <Badge className="border-emerald-500/40 bg-emerald-500/15 text-emerald-700">
@@ -405,7 +405,7 @@ const FeaturedShowcase = () => {
                         </div>
                         <p className="text-sm text-muted-foreground">{plan.description}</p>
                       </div>
-                      <div className="text-right">
+                      <div className="shrink-0 md:text-right">
                         <div className="text-lg font-semibold text-primary">
                           {formatCurrency(plan.amountCents, plan.currency)}
                         </div>

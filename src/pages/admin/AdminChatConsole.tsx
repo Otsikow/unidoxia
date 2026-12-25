@@ -243,7 +243,7 @@ const AdminChatConsole = () => {
                   <Button
                     key={option}
                     variant={audience === option ? "default" : "outline"}
-                    className="justify-start gap-2"
+                    className="h-auto min-h-10 justify-start gap-2 whitespace-normal"
                     onClick={() => setAudience(option)}
                   >
                     <Target className="h-4 w-4" />
@@ -369,9 +369,9 @@ const AdminChatConsole = () => {
                           <AvatarImage src={entry.avatar_url || undefined} alt={entry.full_name} />
                           <AvatarFallback>{entry.full_name.slice(0, 2).toUpperCase()}</AvatarFallback>
                         </Avatar>
-                        <div className="flex-1">
+                        <div className="min-w-0 flex-1 break-words">
                           <p className="font-semibold">{entry.full_name}</p>
-                          <p className="text-xs text-muted-foreground">{entry.email}</p>
+                          <p className="break-all text-xs text-muted-foreground">{entry.email}</p>
                         </div>
                         <Badge variant={selectedIds.has(entry.id) ? "default" : "outline"}>
                           {selectedIds.has(entry.id) ? "Added" : "Add"}

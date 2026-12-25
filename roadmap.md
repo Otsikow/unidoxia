@@ -2,6 +2,8 @@
 
 - [x] Correct the education Add entry header and protect shared buttons from squeezing or clipping long mobile labels.
 - [x] Passed 165 button/width checks across 17 public pages and 10 isolated dashboards; exercised education add/edit dialogs with long sample entries, without saving.
+- [x] Reviewed button implementations across 269 source locations, including custom controls; corrected matching staff application, contact, university document/showcase and top-bar layouts.
+- [x] Passed 16 additional width/button checks for admin users/messaging and university documents/showcase (181 checks across 31 screens total).
 - [x] Ran 17 focused regression tests and confirmed compilation for the button changes.
 
 - [x] Correct task-page nested gutters, task action wrapping and shared card/tab/table sizing.

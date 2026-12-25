@@ -426,16 +426,16 @@ const DocumentsPage = () => {
                       type="button"
                       className={cn(
                         withUniversitySurfaceTint(
-                          "flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition hover:-translate-y-0.5",
+                          "flex w-full flex-col items-start gap-3 rounded-xl border px-4 py-3 text-left transition hover:-translate-y-0.5 md:flex-row md:items-center md:justify-between",
                         ),
                         "border-border/70",
                       )}
                     >
-                      <div className="flex flex-1 items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                           {group.studentName.charAt(0).toUpperCase()}
                         </div>
-                        <div className="space-y-1">
+                        <div className="min-w-0 flex-1 break-words space-y-1">
                           <p className="text-sm font-semibold text-foreground">
                             {group.studentName}
                           </p>

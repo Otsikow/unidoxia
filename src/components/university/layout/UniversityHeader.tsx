@@ -140,8 +140,8 @@ export const UniversityHeader = ({
   };
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:px-8">
-      <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-20 flex min-h-16 flex-wrap items-center justify-between gap-2 border-b border-border bg-background/80 px-4 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:h-16 lg:flex-nowrap lg:px-8 lg:py-0">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 lg:gap-3">
         <Button
           variant="ghost"
           size="icon"
@@ -183,15 +183,15 @@ export const UniversityHeader = ({
             label="Back"
           />
         ) : null}
-        <div>
+        <div className="min-w-0 max-w-full">
           <p className="text-xs uppercase tracking-[0.4rem] text-muted-foreground">
             UniDoxia
           </p>
-          <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+          <h2 className="break-words text-lg font-semibold text-foreground">{title}</h2>
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex w-full flex-wrap items-center justify-end gap-2 lg:w-auto lg:gap-3">
         <Button
           variant="ghost"
           size="icon"
