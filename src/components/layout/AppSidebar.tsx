@@ -55,10 +55,8 @@ const menuItems = {
   student: [
     { title: "Dashboard", url: "/dashboard", icon: Home },
     { title: "My Profile", url: "/student/profile", icon: UserCircle },
-    { title: "My Applications", url: "/student/applications", icon: FileText },
     { title: "Documents", url: "/student/documents", icon: Upload },
     { title: "Messages", url: "/student/messages", icon: MessageSquare },
-    { title: "Payments", url: "/student/payments", icon: DollarSign },
     { title: "Notifications", url: "/student/notifications", icon: Bell },
     { title: "University directory (optional)", url: "/student/universities", icon: Building2 },
     { title: "Course search (optional)", url: "/courses", icon: Search },

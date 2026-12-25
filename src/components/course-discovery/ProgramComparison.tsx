@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { favourableFinancialFields, isPubliclyCurrent, type ComparisonOption } from "@/lib/universityComparison";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ProgramComparisonProps {
   options: ComparisonOption[];
@@ -21,6 +22,8 @@ const date = (value?: string | null) => value
   : "Not verified";
 
 export function ProgramComparison({ options, open, onOpenChange, onRemove }: ProgramComparisonProps) {
+  const { profile } = useAuth();
+  const isAgentOrStaff = profile?.role === 'agent' || profile?.role === 'staff' || profile?.role === 'admin';
   const favourable = favourableFinancialFields(options);
   const rows: Array<{ label: string; render: (option: ComparisonOption) => React.ReactNode }> = [
     { label: "Location", render: (o) => [o.city, o.country].filter(Boolean).join(", ") },
@@ -65,7 +68,7 @@ export function ProgramComparison({ options, open, onOpenChange, onRemove }: Pro
               <div className="p-3" />
               {options.map((option) => (
                 <div key={`actions-${option.programId}`} className="space-y-2 border-l p-3">
-                  <Button asChild className="w-full"><Link to={`/student/applications/new?program=${option.programId}&source=comparison`}>Apply with UniDoxia</Link></Button>
+                  <Button asChild className="w-full"><Link to={isAgentOrStaff ? `/dashboard/applications/new?program=${option.programId}&source=comparison` : profile?.role === 'student' ? '/student/messages' : '/free-consultation'}>{isAgentOrStaff ? 'Submit Application' : 'Ask an adviser about this course'}</Link></Button>
                   <Button asChild variant="outline" className="w-full"><Link to={`/contact?program=${option.programId}&source=comparison`}>Check My Eligibility</Link></Button>
                   {option.sourceUrl && <Button asChild variant="ghost" size="sm" className="w-full"><a href={option.sourceUrl} target="_blank" rel="noreferrer">Official source <ExternalLink className="ml-2 h-3.5 w-3.5" /></a></Button>}
                 </div>

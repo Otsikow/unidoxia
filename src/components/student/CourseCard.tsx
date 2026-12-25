@@ -64,8 +64,8 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
 
   // Determine if the Instant Submission badge should be shown
   const showInstantSubmission =
-    course.instant_submission === true ||
-    course.is_unidoxia_partner === true;
+    isAgentOrStaff && (course.instant_submission === true ||
+    course.is_unidoxia_partner === true);
 
   const handleCardNavigation = () => {
     logCourseDiscoveryEvent('university_viewed', { university_id: course.university_id, source: 'course_card' });
@@ -83,6 +83,7 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
 
   const handleApplyNow = (e?: MouseEvent<HTMLButtonElement>) => {
     e?.stopPropagation();
+    if (!isAgentOrStaff) return;
     logCourseDiscoveryEvent('application_started', { university_id: course.university_id, programme_id: course.id, source: 'course_card' });
     if (course.applyUrl) {
       navigate(course.applyUrl);
@@ -94,7 +95,7 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
       params.set('studentId', studentIdFromUrl);
     }
     // Use the appropriate application route based on user role
-    const baseUrl = isAgentOrStaff ? '/dashboard/applications/new' : '/student/applications/new';
+    const baseUrl = '/dashboard/applications/new';
     navigate(`${baseUrl}?${params.toString()}`);
   };
 
@@ -337,17 +338,26 @@ export function CourseCard({ course, comparisonSelected, comparisonDisabled, onC
                 </div>
 
                 <div className="space-y-3">
-                  <Button
+                  {isAgentOrStaff ? <Button
                     onClick={() => {
                       handleApplyNow();
                       setIsDetailsOpen(false);
                     }}
                     className="w-full"
                     size="lg"
-                    aria-label={`${isAgentOrStaff ? 'Submit application' : 'Apply through UniDoxia'} for ${course.name}`}
+                    aria-label={`Submit application for ${course.name}`}
                   >
-                    {isAgentOrStaff ? 'Submit Application' : 'Apply Through UniDoxia'}
-                  </Button>
+                    Submit Application
+                  </Button> : <Button
+                    onClick={() => {
+                      setIsDetailsOpen(false);
+                      navigate(profile?.role === 'student' ? '/student/messages' : '/free-consultation');
+                    }}
+                    className="w-full"
+                    size="lg"
+                  >
+                    Ask an adviser about this course
+                  </Button>}
                   <Button
                     variant="outline"
                     onClick={() => {

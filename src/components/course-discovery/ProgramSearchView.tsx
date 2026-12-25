@@ -256,17 +256,6 @@ export function ProgramSearchView({ variant = "page", showBackButton = true }: P
   const [currentCoursePage, setCurrentCoursePage] = useState(1);
   const [totalCourses, setTotalCourses] = useState(0);
   
-  // Check if user is an agent/staff/admin to determine the correct apply URL
-  const isAgentOrStaff = profile?.role === 'agent' || profile?.role === 'staff' || profile?.role === 'admin';
-  
-  // Get the correct apply URL based on user role
-  const getApplyUrl = (programId: string) => {
-    if (isAgentOrStaff) {
-      return `/dashboard/applications/new?program=${programId}`;
-    }
-    return `/student/applications/new?program=${programId}`;
-  };
-
   const toggleComparison = useCallback(async (course: Course) => {
     const alreadySelected = comparisonOptions.some((option) => option.programId === course.id);
     if (alreadySelected) {

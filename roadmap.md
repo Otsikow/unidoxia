@@ -1,3 +1,9 @@
+# Student course browsing and staff-led applications
+
+- [x] Hide My Applications and Payments in student navigation, including customised menu orders.
+- [x] Remove student application actions from course cards, details, comparisons and university dialogs; retain adviser contact, browsing and staff application tools.
+- [x] Passed 9 desktop/mobile/tablet browser checks with isolated student responses, 33 focused tests and compilation. Real-account and physical-device checks remain unverified; no publishing or live-data changes.
+
 # Application-wide UI/UX refinement
 
 - [x] Inventoried 156 route declarations and screened 452 TSX files; passed 377 width checks on 65 public and isolated role-specific screens at 320–2560px.

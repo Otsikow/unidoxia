@@ -22,6 +22,8 @@ describe('who completes the application form', () => {
     open();
     expect(await screen.findByRole('heading', { name: 'We handle your applications for you' })).toBeInTheDocument();
     expect(screen.queryByText('Application form')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /view my applications/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Browse courses' })).toHaveAttribute('href', '/courses');
   });
 
   it('does not show the form when the role is unknown', () => {

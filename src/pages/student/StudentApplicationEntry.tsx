@@ -30,7 +30,7 @@ const STEPS = [
   {
     icon: ClipboardCheck,
     title: 'Follow your progress',
-    detail: 'Each application appears in My Applications as soon as we submit it.',
+    detail: 'Your adviser keeps you updated through Messages and lets you know when anything is needed.',
   },
 ];
 
@@ -93,7 +93,7 @@ export function ApplicationsHandledForYou() {
           <Link to="/student/documents">Upload documents</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link to="/student/applications">View my applications</Link>
+          <Link to="/courses">Browse courses</Link>
         </Button>
         {!hasCourse && (
           <Button asChild variant="ghost">

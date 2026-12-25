@@ -13,6 +13,7 @@ import { LoadingState } from "@/components/LoadingState";
 import { logAnalyticsEvent } from "@/lib/analytics";
 import { navigationStateFromCurrentPage, type MarketplaceNavigationState } from "@/lib/marketplacePresentation";
 import { buildCourseSections, INTAKE_FALLBACK, REQUIREMENTS_FALLBACK } from "@/lib/courseDetailSections";
+import { useAuth } from "@/hooks/useAuth";
 
 const monthName = (month: number) => new Intl.DateTimeFormat("en-GB", { month: "long" }).format(new Date(2000, month - 1, 1));
 
@@ -31,6 +32,8 @@ export default function CourseDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
+  const { profile } = useAuth();
+  const isAgentOrStaff = profile?.role === 'agent' || profile?.role === 'staff' || profile?.role === 'admin';
   const [course, setCourse] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
@@ -132,11 +135,14 @@ export default function CourseDetail() {
           </div>
         </dl>
         <div className="space-y-2">
-          <Button className="w-full" asChild>
-            <Link to={`/student/applications/new?program=${course.id}`}>Apply Through UniDoxia</Link>
-          </Button>
-          <Button variant="outline" className="w-full" asChild>
-            <Link to="/free-consultation">Ask About This Course</Link>
+          {isAgentOrStaff && <Button className="w-full" asChild>
+            <Link to={`/dashboard/applications/new?program=${course.id}`}>Submit Application</Link>
+          </Button>}
+          {!isAgentOrStaff && <p className="text-sm text-muted-foreground">
+            Browse courses for inspiration. UniDoxia selects suitable courses and handles applications for you.
+          </p>}
+          <Button variant={isAgentOrStaff ? "outline" : "default"} className="w-full" asChild>
+            <Link to={profile?.role === 'student' ? '/student/messages' : '/free-consultation'}>Ask About This Course</Link>
           </Button>
         </div>
       </CardContent>

@@ -213,7 +213,7 @@ export default function UniversityProfile() {
       // Agents need to select a student first, so redirect to dashboard applications
       return `/dashboard/applications/new?program=${programId}`;
     }
-    return `/student/applications/new?program=${programId}`;
+    return profile?.role === 'student' ? '/student/messages' : '/free-consultation';
   };
   
   // Read initial tab from URL params (supports: about, programs, requirements, scholarships)
@@ -764,10 +764,10 @@ export default function UniversityProfile() {
                       <CardTitle className="line-clamp-3 min-h-[4.5rem] text-xl leading-6 transition-colors group-hover:text-primary">
                         <Link to={`/courses/${program.id}`} onClick={event => event.stopPropagation()}>{program.name}</Link>
                       </CardTitle>
-                      <CardDescription className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-2 text-xs text-muted-foreground sm:text-sm">
                         <Badge className="rounded-full px-3" variant="secondary">{program.level}</Badge>
                         <Badge className="rounded-full px-3" variant="outline">{program.discipline}</Badge>
-                      </CardDescription>
+                      </div>
                     </CardHeader>
                     <CardContent className={`${profileCardContentPadding} flex flex-1 flex-col gap-4`}>
                       {program.description && (
@@ -920,7 +920,7 @@ export default function UniversityProfile() {
                             Close
                           </Button>
                           <Button asChild className="w-full sm:w-auto">
-                            <Link to={guidanceOnly ? `/contact?subject=${encodeURIComponent(`Application guidance: ${selectedProgram.name} at ${university.name}`)}` : getApplyUrl(selectedProgram.id)}>{guidanceOnly ? "Get application guidance" : "Apply"}</Link>
+                            <Link to={isAgentOrStaff && guidanceOnly ? `/contact?subject=${encodeURIComponent(`Application guidance: ${selectedProgram.name} at ${university.name}`)}` : getApplyUrl(selectedProgram.id)}>{isAgentOrStaff ? (guidanceOnly ? "Get application guidance" : "Apply") : "Ask an adviser about this course"}</Link>
                           </Button>
                         </DialogFooter>
                       </>

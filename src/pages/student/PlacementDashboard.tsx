@@ -164,10 +164,10 @@ export default function PlacementDashboard() {
       label: "Applications and admissions progress",
       done: applications.some((a) => a.status === "enrolled"),
       active: applications.length > 0,
-      href: "/student/applications",
+      href: "/student/messages",
       detail: applications.length
-        ? `${applications.length} application record(s). Check each application for its current status.`
-        : "After you choose suitable options, your adviser can help prepare your applications.",
+        ? "Your adviser keeps you updated on applications and admissions through Messages."
+        : "UniDoxia selects suitable courses and prepares and submits applications on your behalf.",
     },
   ];
   return (
@@ -182,7 +182,7 @@ export default function PlacementDashboard() {
         <p className="max-w-3xl text-muted-foreground">
           Tell us about your ambitions and qualifications. UniDoxia researches
           suitable courses, university costs and potential scholarships. You
-          decide which options to pursue.
+          can browse courses for inspiration; our team selects courses and handles applications for you.
         </p>
         <p className="font-medium" role="status">
           {c
