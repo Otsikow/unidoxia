@@ -83,7 +83,7 @@ export function StaffTaskAutomationPanel() {
               {highlightedTasks.map((task) => (
                 <div key={task.id} className="rounded-xl border bg-muted/30 p-4">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
                       <p className="text-sm font-semibold">{task.title}</p>
                       <p className="text-xs text-muted-foreground">Assigned to {task.assignee}</p>
                     </div>

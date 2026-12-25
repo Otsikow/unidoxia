@@ -9,7 +9,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "flex h-full w-full max-w-full min-w-0 flex-col self-start rounded-[var(--radius)] border border-border/70 bg-card/95 text-card-foreground shadow-card transition-[border-color,box-shadow] duration-200 ease-out hover:border-border hover:shadow-md",
+      "udx-card flex h-full w-full max-w-full min-w-0 flex-col self-start rounded-[var(--radius)] border border-border/70 bg-card/95 text-card-foreground shadow-card transition-[border-color,box-shadow] duration-200 ease-out hover:border-border hover:shadow-md",
       className,
     )}
     {...props}
@@ -23,7 +23,7 @@ const CardHeader = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex min-w-0 shrink-0 flex-col space-y-1.5 p-4 md:p-6", className)}
+    className={cn("udx-card-header flex min-w-0 shrink-0 flex-col space-y-1.5 p-4 md:p-6", className)}
     {...props}
   />
 ));
@@ -62,7 +62,7 @@ const CardContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("min-w-0 flex-1 p-4 pt-0 md:p-6 md:pt-0", className)}
+    className={cn("udx-card-content min-w-0 flex-1 p-4 pt-0 md:p-6 md:pt-0", className)}
     {...props}
   />
 ));
@@ -74,7 +74,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex min-w-0 shrink-0 items-center p-4 pt-0 md:p-6 md:pt-0", className)}
+    className={cn("udx-card-footer flex min-w-0 shrink-0 items-center p-4 pt-0 md:p-6 md:pt-0", className)}
     {...props}
   />
 ));

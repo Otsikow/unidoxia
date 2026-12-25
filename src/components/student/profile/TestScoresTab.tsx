@@ -396,7 +396,7 @@ export function TestScoresTab({ studentId, onUpdate }: TestScoresTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 className="text-2xl font-bold">English test</h2>
           <p className="text-muted-foreground">Optional. Add IELTS, TOEFL, PTE or Duolingo results.</p>
@@ -432,7 +432,7 @@ export function TestScoresTab({ studentId, onUpdate }: TestScoresTabProps) {
                   </Select>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   {!isEnglishProficiencyLetter ? (
                     <>
                       <div className="space-y-2">
@@ -506,7 +506,7 @@ export function TestScoresTab({ studentId, onUpdate }: TestScoresTabProps) {
                 {showSubscores && (
                   <div className="space-y-3 pt-4 border-t">
                     <Label>Band Scores (Optional)</Label>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div className="space-y-2">
                         <Label htmlFor="listening" className="text-sm font-normal">Listening</Label>
                         <Input
@@ -627,7 +627,7 @@ export function TestScoresTab({ studentId, onUpdate }: TestScoresTabProps) {
                     {score.subscores_json && (() => {
                       const subscores = score.subscores_json as { listening?: number; reading?: number; writing?: number; speaking?: number };
                       return (
-                        <div className="grid grid-cols-4 gap-4 text-sm">
+                        <div className="grid grid-cols-2 gap-4 text-sm md:grid-cols-4">
                           {subscores.listening && (
                             <div>
                               <span className="text-muted-foreground">Listening:</span>

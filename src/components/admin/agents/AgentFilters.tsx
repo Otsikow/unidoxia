@@ -22,8 +22,8 @@ export default function AgentFiltersBar({ filters, onChange, countries }: Props)
   const isDefault = JSON.stringify(filters) === JSON.stringify(DEFAULT_FILTERS);
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <div className="relative flex-1 min-w-[220px]">
+    <div className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+      <div className="relative w-full min-w-0 flex-1 md:min-w-[220px]">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           placeholder="Search name, email, country, or ID…"
@@ -34,7 +34,7 @@ export default function AgentFiltersBar({ filters, onChange, countries }: Props)
       </div>
 
       <Select value={filters.status} onValueChange={(v) => update({ status: v as any })}>
-        <SelectTrigger className="w-[140px] h-9">
+        <SelectTrigger className="w-full md:w-[140px] h-9">
           <SelectValue placeholder="Status" />
         </SelectTrigger>
         <SelectContent>
@@ -47,7 +47,7 @@ export default function AgentFiltersBar({ filters, onChange, countries }: Props)
       </Select>
 
       <Select value={filters.performance} onValueChange={(v) => update({ performance: v as any })}>
-        <SelectTrigger className="w-[150px] h-9">
+        <SelectTrigger className="w-full md:w-[150px] h-9">
           <SelectValue placeholder="Performance" />
         </SelectTrigger>
         <SelectContent>
@@ -60,7 +60,7 @@ export default function AgentFiltersBar({ filters, onChange, countries }: Props)
       </Select>
 
       <Select value={filters.compliance} onValueChange={(v) => update({ compliance: v as any })}>
-        <SelectTrigger className="w-[150px] h-9">
+        <SelectTrigger className="w-full md:w-[150px] h-9">
           <SelectValue placeholder="Compliance" />
         </SelectTrigger>
         <SelectContent>
@@ -74,7 +74,7 @@ export default function AgentFiltersBar({ filters, onChange, countries }: Props)
 
       {countries.length > 0 && (
         <Select value={filters.country || "all"} onValueChange={(v) => update({ country: v === "all" ? "" : v })}>
-          <SelectTrigger className="w-[140px] h-9">
+          <SelectTrigger className="w-full md:w-[140px] h-9">
             <SelectValue placeholder="Country" />
           </SelectTrigger>
           <SelectContent>

@@ -123,13 +123,13 @@ export function StaffTasksBoard() {
   return (
     <Card id="task-list" role="region" ref={boardRef} tabIndex={-1} aria-label="Task results" className="rounded-2xl scroll-mt-24 focus:outline-none">
       <CardHeader className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div>
+        <div className="min-w-0">
           <CardTitle className="flex items-center gap-2 text-lg">
             <CheckSquare className="h-5 w-5 text-primary" /> Tasks & Workflows
           </CardTitle>
           <CardDescription>{TASK_VIEWS[view]} · Stay on top of deadlines with Zoe-assisted triage.</CardDescription>
         </div>
-        <div className="flex w-full flex-col gap-3 md:w-auto">
+        <div className="flex min-w-0 w-full flex-col gap-3 md:w-auto">
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-end">
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
               <Select value={view} onValueChange={(value) => changeFilters({ taskView: value, taskStatus: "all", taskPriority: "all" })}>
@@ -193,7 +193,7 @@ export function StaffTasksBoard() {
             </Button>
           </Alert>
         ) : null}
-        <div className="grid gap-3">
+        <div className="grid min-w-0 grid-cols-1 gap-3">
           {(isLoading || isFetching) && rows.length === 0 && (
             <div className="space-y-3 rounded-xl border bg-background p-4">
               {Array.from({ length: 4 }).map((_, index) => (
@@ -219,10 +219,10 @@ export function StaffTasksBoard() {
             const priorityClass = priorityBadges[task.priority ?? "medium"] ?? priorityBadges.medium;
             const isTaskUpdating = mutation.isPending && updatingTaskId === task.id;
             return (
-              <div key={task.id} className="rounded-xl border bg-background p-4 shadow-sm">
+              <div key={task.id} className="min-w-0 rounded-xl border bg-background p-4 shadow-sm">
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <div className="flex items-center gap-3">
+                  <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                    <div className="flex flex-wrap items-center gap-3">
                       <Badge variant={statusDetail.variant}>{statusDetail.label}</Badge>
                       <Badge className={priorityClass}>Priority {task.priority ?? "medium"}</Badge>
                     </div>
@@ -237,7 +237,7 @@ export function StaffTasksBoard() {
                       {task.applicationId && <Link className="text-primary underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" to={`${location.pathname.startsWith("/admin") ? "/admin/applications" : "/dashboard/applications"}?application=${encodeURIComponent(task.applicationId)}`}>Open application #{task.applicationId.slice(0, 8)}</Link>}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2 md:justify-end">
                     {Object.entries(statusLabels)
                       .filter(([value]) => value !== task.status)
                       .map(([value, detail]) => (

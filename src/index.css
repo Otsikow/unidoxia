@@ -256,6 +256,48 @@ All colors MUST be HSL.
       padding-inline: 0;
       min-width: 0;
     }
+
+    .page-shell > *,
+    .dashboard-page-shell > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .page-shell > .mobile-page-body,
+    .dashboard-page-shell > .mobile-page-body {
+      width: 100%;
+    }
+
+    /* Auto grid tracks and flex children must shrink to the phone, rather
+       than sizing the entire page around one long card or control row. */
+    :is(.page-shell, .dashboard-page-shell) :is(.grid, .flex) > :not(svg) {
+      min-width: 0;
+    }
+
+    .udx-card {
+      overflow-wrap: anywhere;
+    }
+
+    .udx-card-header,
+    .udx-card-content,
+    .udx-card-footer {
+      max-width: 100%;
+    }
+
+    .udx-card-footer {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .udx-tabs-list {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .udx-tabs-list [role="tab"] {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
   }
 
   @media (max-width: 374px) {

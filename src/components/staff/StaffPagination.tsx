@@ -21,7 +21,7 @@ export function StaffPagination({ page, total, pageSize = 25, onChange }: StaffP
 
   return (
     <Pagination className="justify-end">
-      <PaginationContent>
+      <PaginationContent className="max-w-full flex-wrap justify-end">
         <PaginationItem>
           <PaginationPrevious onClick={() => goTo(page - 1)} aria-disabled={page <= 1} />
         </PaginationItem>

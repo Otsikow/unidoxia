@@ -54,7 +54,7 @@ export function AdminPlacementQueue() {
   return (
     <section
       aria-labelledby="placement-queue-title"
-      className="border rounded-lg p-4 space-y-3"
+      className="min-w-0 border rounded-lg p-4 space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="placement-queue-title" className="text-lg font-semibold">
@@ -69,7 +69,7 @@ export function AdminPlacementQueue() {
           Refresh placement reviews
         </Button>
       </div>
-      <div>
+      <div className="flex min-w-0 flex-col gap-2 md:block">
         <label
           className="text-sm font-medium mr-3"
           htmlFor="placement-queue-view"
@@ -78,7 +78,7 @@ export function AdminPlacementQueue() {
         </label>
         <select
           id="placement-queue-view"
-          className="border rounded-md bg-background p-2"
+          className="w-full min-w-0 max-w-full border rounded-md bg-background p-2 md:w-auto"
           value={view}
           onChange={(e) => {
             setView(e.target.value);

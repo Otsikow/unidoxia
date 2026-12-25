@@ -50,7 +50,7 @@ export const TablePagination = ({
         <span className="font-medium text-foreground">{end}</span> of{" "}
         <span className="font-medium text-foreground">{totalItems}</span> {itemLabel}
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex max-w-full flex-wrap items-center gap-1">
         <Button
           variant="outline"
           size="sm"
@@ -61,7 +61,7 @@ export const TablePagination = ({
           <ChevronLeft className="h-4 w-4" />
           <span className="hidden sm:inline ml-1">Previous</span>
         </Button>
-        <div className="flex items-center gap-1 mx-1">
+        <div className="flex max-w-full flex-wrap items-center gap-1 mx-1">
           {pages.map((p, idx) =>
             p === "..." ? (
               <span

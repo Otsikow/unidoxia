@@ -121,7 +121,7 @@ export default function AgentDashboard() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:gap-6">
           {/* Header */}
           <div className="flex items-center gap-2 sm:gap-4">
-            <BackButton variant="ghost" size="sm" fallback="/dashboard" className="shrink-0 h-8 w-8 sm:h-9 sm:w-9" />
+            <BackButton variant="ghost" size="sm" fallback="/dashboard" className="shrink-0 h-8 sm:h-9" />
             <div className="min-w-0 flex-1">
               <h1 className="text-lg font-semibold tracking-tight sm:text-xl md:text-2xl">
                 Agent Dashboard

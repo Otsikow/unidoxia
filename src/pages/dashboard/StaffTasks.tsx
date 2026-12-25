@@ -12,8 +12,8 @@ export default function StaffTasks() {
   return (
     <DashboardLayout>
       <StaffTaskComposerProvider>
-        <div className="space-y-6 p-4 sm:p-6 lg:p-8">
-          <div className="grid gap-6">
+        <div className="mobile-page-body min-w-0 w-full space-y-6 p-4 sm:p-6 lg:p-8">
+          <div className="grid min-w-0 grid-cols-1 gap-6">
             <StaffTaskOverview />
             <StaffTaskAutomationPanel />
             <Suspense fallback={<Skeleton className="h-96 w-full rounded-2xl" />}>
