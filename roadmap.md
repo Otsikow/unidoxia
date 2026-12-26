@@ -1,3 +1,11 @@
+# Study-gap history saving
+
+- [x] Rule: after entering a study-gap period, students must have a clear, reachable save action and know whether it saved.
+- [x] Replace ambiguous “Add to history” with a primary mobile-width “Save history entry” action; show saving and saved feedback, prevent pending duplicate writes, retain the draft after failed saves.
+- [x] Audit student Profile Education and registration Education/history: both use the corrected shared form. The no-gap answer saves immediately; secondary education and degree dialogs already have explicit save actions. Admin registration details are read-only and display saved history. Profile completeness and registration completion use saved history; the repository's coursefinder_profile_missing function validates stored history rather than saving drafts. No background job saves this history, and no permissions or live records were changed.
+- [x] Passed four browser save/reload checks at 320, 390, 695 and 1280px with isolated sample responses, 104 focused tests and compilation.
+- [ ] Real-account and physical-phone acceptance remain unverified; no publishing.
+
 # Unread message shortcut
 
 - [x] Replace the non-interactive Messages unread indicator with a keyboard-accessible control opening the first unread conversation in inbox order; preserve other unread threads and existing read behaviour.

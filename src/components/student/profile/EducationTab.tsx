@@ -47,6 +47,8 @@ export function EducationTab({ student, onUpdate }: Props) {
   const [degree, setDegree] = useState(emptyDegree);
   const [work, setWork] = useState<Work[]>(Array.isArray(student.work_experience) ? student.work_experience as unknown as Work[] : []);
   const [workDraft, setWorkDraft] = useState(emptyWork);
+  const [savingHistory, setSavingHistory] = useState(false);
+  const [historySaved, setHistorySaved] = useState(false);
   const [noGap, setNoGap] = useState(student.no_gap_since_study === true);
   const [secondary, setSecondary] = useState({
     country_of_education: text(student.country_of_education), highest_education_level: text(student.highest_education_level), secondary_board: text(student.secondary_board), secondary_qualification: text(student.secondary_qualification), secondary_school_name: text(student.secondary_school_name), secondary_school_country: text(student.secondary_school_country), secondary_school_state: text(student.secondary_school_state), secondary_school_city: text(student.secondary_school_city), secondary_start_month: student.secondary_start_month?.toString() || '', secondary_start_year: student.secondary_start_year?.toString() || '', secondary_end_month: student.secondary_end_month?.toString() || '', secondary_end_year: student.secondary_end_year?.toString() || '', secondary_language_of_instruction: text(student.secondary_language_of_instruction), secondary_grades_band: text(student.secondary_grades_band), secondary_final_grade: text(student.secondary_final_grade), waec_scratch_card_pin: text(student.waec_scratch_card_pin), waec_scratch_card_serial: text(student.waec_scratch_card_serial),
@@ -111,18 +113,33 @@ export function EducationTab({ student, onUpdate }: Props) {
 
   const saveWork = async (next: Work[]) => {
     const previous = work;
-    setWork(next);
-    const { error } = await supabase.from('students').update({ work_experience: next as unknown as Json }).eq('id', student.id);
-    if (error) { setWork(previous); toast({ title: 'Unable to save your history', description: error.message, variant: 'destructive' }); return false; }
-    await refresh();
-    return true;
+    setSavingHistory(true);
+    setHistorySaved(false);
+    try {
+      const { error } = await supabase.from('students').update({ work_experience: next as unknown as Json }).eq('id', student.id);
+      if (error) throw error;
+      setWork(next);
+      await refresh();
+      return true;
+    } catch (error) {
+      setWork(previous);
+      toast({ title: 'Unable to save your history', description: error instanceof Error ? error.message : 'Please try again. Your entry has not been cleared.', variant: 'destructive' });
+      return false;
+    } finally {
+      setSavingHistory(false);
+    }
   };
 
   const addWork = async () => {
+    if (savingHistory) return;
+    setHistorySaved(false);
     const entry = { ...workDraft, end_date: workDraft.is_current ? '' : workDraft.end_date };
     const problems = issueMessages(gapHistoryEntrySchema.safeParse(entry));
     if (problems.length) { toast({ title: 'Check this history entry', description: `Still needed: ${problems.join(', ')}.`, variant: 'destructive' }); return; }
-    if (await saveWork([...work, entry])) setWorkDraft(emptyWork);
+    if (await saveWork([...work, entry])) {
+      setWorkDraft(emptyWork);
+      setHistorySaved(true);
+    }
   };
 
   const lastStudyEnd = useMemo(() => getLastStudyEndMonthIndex(secondary, degrees), [secondary, degrees]);
@@ -157,8 +174,8 @@ export function EducationTab({ student, onUpdate }: Props) {
 
     <Card><CardHeader><div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:justify-between"><div className="min-w-0 flex-1"><CardTitle>Education history: college and university</CardTitle><CardDescription>Add each diploma or degree you have studied for. Every field is required for each entry.</CardDescription></div><Button type="button" onClick={() => openDegree()} className="w-full md:w-auto"><Plus className="h-4 w-4" />Add entry</Button></div></CardHeader><CardContent className="space-y-3">{degrees.length === 0 ? <p className="text-sm text-muted-foreground">No college or university entries added yet.</p> : degrees.map((record) => <div key={record.id} className="flex flex-col gap-3 rounded-lg border p-4 md:flex-row md:items-center md:justify-between"><div className="min-w-0 flex-1 break-words"><p className="font-medium">{record.degree_title}</p><p className="text-sm text-muted-foreground">{record.institution_name}, {record.city}, {record.country}</p><p className="text-sm text-muted-foreground">{record.start_date?.slice(0, 7)} to {record.end_date?.slice(0, 7) || 'present'}{record.final_grade ? `, ${record.final_grade}` : ''}</p></div><div className="flex shrink-0 gap-2"><Button type="button" size="icon" variant="outline" onClick={() => openDegree(record)} aria-label="Edit degree"><Pencil className="h-4 w-4" /></Button><Button type="button" size="icon" variant="outline" onClick={() => void removeDegree(record)} aria-label="Remove degree"><Trash2 className="h-4 w-4" /></Button></div></div>)}</CardContent></Card>
 
-    <Card><CardHeader><CardTitle>Gap or work history since your last study *</CardTitle><CardDescription>Tell us what you have done since you finished studying, for example jobs, national service, volunteering, caring for family or time out. Add one entry for each period.</CardDescription></CardHeader><CardContent className="space-y-4">
-      {work.map((role, index) => <div key={`${role.employer}-${index}`} className="flex items-start justify-between gap-3 rounded-lg border p-3"><div className="min-w-0 flex-1 break-words"><p className="font-medium">{role.job_title ? `${role.job_title}, ${role.employer}` : role.employer}</p><p className="text-sm text-muted-foreground">{role.start_date} to {role.end_date || 'present'}</p></div><Button type="button" size="icon" variant="ghost" aria-label="Remove entry" onClick={() => void saveWork(work.filter((_, itemIndex) => itemIndex !== index))}><Trash2 className="h-4 w-4" /></Button></div>)}
+    <Card><CardHeader><CardTitle>Gap or work history since your last study *</CardTitle><CardDescription>Tell us what you have done since you finished studying, for example jobs, national service, volunteering, caring for family or time out. Fill in each period, then select Save history entry.</CardDescription></CardHeader><CardContent className="space-y-4">
+      {work.map((role, index) => <div key={`${role.employer}-${index}`} className="flex items-start justify-between gap-3 rounded-lg border p-3"><div className="min-w-0 flex-1 break-words"><p className="font-medium">{role.job_title ? `${role.job_title}, ${role.employer}` : role.employer}</p><p className="text-sm text-muted-foreground">{role.start_date} to {role.end_date || 'present'}</p></div><Button type="button" size="icon" variant="ghost" aria-label="Remove entry" disabled={savingHistory} onClick={() => void saveWork(work.filter((_, itemIndex) => itemIndex !== index))}><Trash2 className="h-4 w-4" /></Button></div>)}
       {!noGap && <><div className={grid}>
         <div className="space-y-2"><Label htmlFor="work-employer">Activity or employer *</Label><Input id="work-employer" value={workDraft.employer} placeholder="For example National Service" onChange={(event) => setWorkDraft((current) => ({ ...current, employer: event.target.value }))} /></div>
         <div className="space-y-2"><Label htmlFor="work-job_title">Role or what you did (optional)</Label><Input id="work-job_title" value={workDraft.job_title} onChange={(event) => setWorkDraft((current) => ({ ...current, job_title: event.target.value }))} /></div>
@@ -167,7 +184,8 @@ export function EducationTab({ student, onUpdate }: Props) {
         <div className="space-y-2"><Label htmlFor="work-city">City (optional)</Label><Input id="work-city" value={workDraft.city} onChange={(event) => setWorkDraft((current) => ({ ...current, city: event.target.value }))} /></div>
         <div className="space-y-2"><Label htmlFor="work-country">Country (optional)</Label><Input id="work-country" value={workDraft.country} onChange={(event) => setWorkDraft((current) => ({ ...current, country: event.target.value }))} /></div>
         <div className="space-y-2 md:col-span-2"><Label htmlFor="work-description">Description (optional)</Label><Textarea id="work-description" value={workDraft.description} onChange={(event) => setWorkDraft((current) => ({ ...current, description: event.target.value }))} /></div>
-      </div><Button type="button" variant="outline" onClick={() => void addWork()}><Plus className="mr-2 h-4 w-4" />Add to history</Button></>}
+      </div><div className="space-y-2"><Button type="button" className="w-full md:w-auto" disabled={savingHistory} aria-busy={savingHistory} onClick={() => void addWork()}>{savingHistory && <Loader2 className="h-4 w-4 animate-spin" />}{savingHistory ? 'Saving history…' : 'Save history entry'}</Button><p className="text-xs text-muted-foreground">This saves the entry to your profile. You can then add another period.</p></div></>}
+      {historySaved && <p role="status" className="text-sm font-medium text-primary">History entry saved. You can add another period if needed.</p>}
       <div className="space-y-1 rounded-lg border border-dashed p-3">
         <div className="flex items-center gap-2"><Checkbox id="no-gap" checked={noGap} disabled={!noGap && !noGapAllowed} onCheckedChange={(checked) => void saveNoGap(checked === true)} /><Label htmlFor="no-gap" className="font-normal">I have had no gap since my last study</Label></div>
         {noGapStale

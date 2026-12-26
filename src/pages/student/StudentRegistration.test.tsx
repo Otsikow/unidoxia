@@ -121,7 +121,7 @@ describe('student registration', () => {
     fireEvent.change(screen.getByLabelText(/Activity or employer/), { target: { value: 'National Service' } });
     fireEvent.change(screen.getByLabelText('From *'), { target: { value: '2019-08-01' } });
     await click(screen.getByRole('checkbox', { name: 'I am still doing this' }));
-    await click(screen.getByRole('button', { name: 'Add to history' }));
+    await click(screen.getByRole('button', { name: 'Save history entry' }));
     await waitFor(() => expect(finish).toBeEnabled());
 
     state.failFinish = true;
