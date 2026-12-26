@@ -1,3 +1,4 @@
+import { mergeMessages } from "@/lib/messaging/messageState";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useAuth } from "./useAuth";
@@ -32,8 +33,7 @@ import {
 
 const MAX_RETRY_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 1000;
-const MESSAGE_CACHE_KEY = "unidoxia_pending_messages";
-const CONVERSATION_CACHE_KEY = "unidoxia_conversations_cache";
+
 
 /* ======================================================
    Utilities
@@ -159,7 +159,7 @@ export function useMessages() {
   const [error, setError] = useState<string | null>(null);
 
   // Failed drafts stay in this account's mounted session, never shared browser storage.
-  const pendingRef = useRef<Array<{ id: string; conversationId: string; content: string; attachments?: MessageAttachment[]; timestamp: string }>>([]);
+  const pendingRef = useRef<Array<{ id: string; conversationId: string; content: string; attachments?: MessageAttachment[]; timestamp: string; messageType?: string; metadata?: Record<string, unknown> | null }>>([]);
   const storePendingMessage = (message: typeof pendingRef.current[number]) => { pendingRef.current.push(message); };
   const removePendingMessage = (id: string) => { pendingRef.current = pendingRef.current.filter(m => m.id !== id); };
   const getPendingMessages = () => pendingRef.current;
@@ -362,9 +362,11 @@ export function useMessages() {
   const fetchMessagesForConversation = useCallback(async (conversationId: string): Promise<Message[]> => {
     if (!conversationId || !user?.id) return [];
 
-    const { data, error } = await supabase
-      .from("conversation_messages")
-      .select(`
+    const rows: any[] = [];
+    let offset = 0;
+    while (true) {
+      const { data, error, count } = await supabase.from("conversation_messages")
+        .select(`
         id,
         conversation_id,
         sender_id,
@@ -377,17 +379,18 @@ export function useMessages() {
         deleted_at,
         created_at,
         sender:profiles!conversation_messages_sender_profile_fkey(id, full_name, avatar_url)
-      `)
-      .eq("conversation_id", conversationId)
-      .is("deleted_at", null)
-      .order("created_at", { ascending: true });
-
-    if (error) {
-      console.error("Failed to fetch messages:", error);
-      throw error;
+      `, { count: "exact" })
+        .eq("conversation_id", conversationId).is("deleted_at", null)
+        .order("created_at", { ascending: true }).order("id", { ascending: true })
+        .range(offset, offset + 199);
+      if (error) throw error;
+      rows.push(...(data ?? []));
+      offset += data?.length ?? 0;
+      // Continue through a lower API row cap as well as standard 200-row pages.
+      if (!data?.length || (count != null && offset >= count)) break;
     }
 
-    const mapped: Message[] = (data ?? []).map((m: any) => ({
+    const mapped: Message[] = rows.map((m: any) => ({
       id: m.id,
       conversation_id: m.conversation_id,
       sender_id: m.sender_id,
@@ -526,9 +529,10 @@ export function useMessages() {
     setLoadingMessages(true);
     try {
       const msgs = await fetchMessagesForConversation(id);
-      messagesRef.current = { ...messagesRef.current, [id]: msgs };
-      setMessagesById((prev) => ({ ...prev, [id]: msgs }));
-      setMessages(msgs);
+      const combined = mergeMessages(msgs, (messagesRef.current[id] ?? []).filter(m => m.delivery_state === "sending" || m.delivery_state === "failed"));
+      messagesRef.current = { ...messagesRef.current, [id]: combined };
+      setMessagesById((prev) => ({ ...prev, [id]: combined }));
+      setCurrentConversationState(current => { if (current === id) setMessages(combined); return current; });
     } catch (err) {
       console.error("Failed to load messages:", err);
     } finally {
@@ -563,6 +567,7 @@ export function useMessages() {
             event: "INSERT",
             schema: "public",
             table: "conversation_messages",
+            filter: `conversation_id=eq.${currentConversation ?? "00000000-0000-0000-0000-000000000000"}`,
           },
           async (payload) => {
             if (!active) return;
@@ -627,7 +632,7 @@ export function useMessages() {
                   return next;
                 }
 
-                return [...existingMessages, message];
+                return mergeMessages(existingMessages, [message]);
               };
 
               setMessagesById((prev) => {
@@ -655,6 +660,22 @@ export function useMessages() {
             }
           }
         )
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications", filter: `user_id=eq.${user.id}` }, async () => {
+          const fresh = await fetchConversationsFromDb();
+          if (!active) return;
+          conversationsRef.current = fresh; setConversations(fresh);
+          if (currentConversation) {
+            const saved = await fetchMessagesForConversation(currentConversation);
+            if (!active) return;
+            messagesRef.current[currentConversation] = mergeMessages(messagesRef.current[currentConversation] ?? [], saved);
+            setMessagesById(prev => ({...prev,[currentConversation]:messagesRef.current[currentConversation]}));
+            setMessages(messagesRef.current[currentConversation]);
+          }
+        })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_participants", filter: `conversation_id=eq.${currentConversation ?? "00000000-0000-0000-0000-000000000000"}` }, async () => {
+          const fresh = await fetchConversationsFromDb();
+          if (active) { conversationsRef.current = fresh; setConversations(fresh); }
+        })
         .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_participants", filter: `user_id=eq.${user.id}` }, async () => {
           const fresh = await fetchConversationsFromDb();
           if (active) { conversationsRef.current = fresh; setConversations(fresh); }
@@ -664,8 +685,18 @@ export function useMessages() {
           if (active) { conversationsRef.current = fresh; setConversations(fresh); }
         })
         .subscribe((status) => {
-          if (status === "SUBSCRIBED") void fetchConversationsFromDb().then(fresh => {
-            if (active) { conversationsRef.current = fresh; setConversations(fresh); }
+          if (status === "SUBSCRIBED") void fetchConversationsFromDb().then(async fresh => {
+            if (!active) return;
+            conversationsRef.current = fresh; setConversations(fresh);
+            setCurrentConversationState(id => {
+              if (id) void fetchMessagesForConversation(id).then(saved => {
+                if (!active) return;
+                messagesRef.current[id] = mergeMessages(saved, (messagesRef.current[id] ?? []).filter(m => m.delivery_state === "sending" || m.delivery_state === "failed"));
+                setMessagesById(prev => ({ ...prev, [id]: messagesRef.current[id] }));
+                setMessages(messagesRef.current[id]);
+              }).catch(() => {});
+              return id;
+            });
           }).catch(() => {});
         });
     } catch (error) {
@@ -678,7 +709,7 @@ export function useMessages() {
       active = false;
       removeOwnedChannel();
     };
-  }, [user?.id, usingMockMessaging, fetchConversationsFromDb]);
+  }, [user?.id, usingMockMessaging, fetchConversationsFromDb, fetchMessagesForConversation, currentConversation]);
 
   /* ======================================================
      Bootstrap (with cache fallback and pending message retry)
@@ -812,6 +843,8 @@ export function useMessages() {
         content: content ?? "",
         attachments,
         timestamp: createdAt,
+        messageType: payload.messageType,
+        metadata: payload.metadata,
       };
       storePendingMessage(pendingMessage);
 
@@ -847,6 +880,7 @@ export function useMessages() {
                 content,
                 attachments: attachments as unknown as any[],
                 message_type: payload.messageType ?? "text",
+                metadata: payload.metadata as any,
               },
             ])
             .select();
@@ -915,7 +949,7 @@ export function useMessages() {
   ======================================================= */
 
   const getOrCreateConversation = useCallback(
-    async (otherUserId: string) => {
+    async (otherUserId: string, openConversation = true) => {
       if (!otherUserId || otherUserId === currentUserId) {
         toast({
           title: "Invalid recipient",
@@ -935,7 +969,7 @@ export function useMessages() {
       );
 
       if (existing) {
-        await setCurrentConversation(existing.id);
+        if (openConversation) await setCurrentConversation(existing.id);
         return existing.id;
       }
 
@@ -967,7 +1001,7 @@ export function useMessages() {
           conversationsRef.current = convs;
           setConversations(convs);
           cacheConversations(convs);
-          await setCurrentConversation(conversationId);
+          if (openConversation) await setCurrentConversation(conversationId);
           return conversationId;
         } catch (error: any) {
           console.error("get_or_create_conversation failed after retries:", error);
@@ -1051,7 +1085,7 @@ export function useMessages() {
         conversationsRef.current = next;
         return next;
       });
-      await setCurrentConversation(id);
+      if (openConversation) await setCurrentConversation(id);
       return id;
     },
     [
@@ -1105,11 +1139,16 @@ export function useMessages() {
           sender_id: currentUserId,
           content: pending.content,
           attachments: (pending.attachments ?? []) as unknown as Record<string, never>[],
-          message_type: "text",
+          message_type: pending.messageType ?? "text",
+          metadata: pending.metadata as any,
         }]);
         
         if (!error || error.code === "23505") {
           removePendingMessage(pending.id);
+          const saved = await fetchMessagesForConversation(pending.conversationId);
+          messagesRef.current[pending.conversationId] = saved;
+          setMessagesById(prev => ({...prev, [pending.conversationId]: saved}));
+          setCurrentConversationState(id => { if (id === pending.conversationId) setMessages(saved); return id; });
           success++;
         } else {
           failed++;
@@ -1125,7 +1164,7 @@ export function useMessages() {
     }
     
     return { success, failed };
-  }, [currentUserId, fetchConversations, usingMockMessaging]);
+  }, [currentUserId, fetchConversations, fetchMessagesForConversation, usingMockMessaging]);
 
   /**
    * Get count of pending messages
@@ -1137,23 +1176,24 @@ export function useMessages() {
   const markConversationAsRead = useCallback(async (conversationId: string) => {
     if (!user?.id || !conversationId) return;
     
-    const { error: readError } = await supabase
-      .from("conversation_participants")
-      .update({ last_read_at: new Date().toISOString() })
-      .eq("conversation_id", conversationId)
-      .eq("user_id", user.id);
-    if (readError) throw readError;
+    const { error: readError } = await supabase.rpc("mark_conversation_read", { conversation_uuid: conversationId });
+    if (readError) {
+      toast({ title: "Read status not saved", description: "Please reopen this conversation to try again.", variant: "destructive" });
+      return;
+    }
+    const { error: notificationError } = await supabase.from("notifications").update({ read: true }).eq("user_id", user.id).eq("read", false).eq("metadata->>conversation_id", conversationId);
+    if (notificationError) console.warn("Message notification read status not saved.");
     const fresh = await fetchConversationsFromDb();
     conversationsRef.current = fresh;
     setConversations(fresh);
-  }, [user?.id, fetchConversationsFromDb]);
+  }, [user?.id, fetchConversationsFromDb, toast]);
 
   const markConversationAsUnread = useCallback(async (conversationId: string) => {
     if (!user?.id) return;
     const { error } = await supabase.from("conversation_participants").update({ last_read_at: null }).eq("conversation_id", conversationId).eq("user_id", user.id);
-    if (error) throw error;
+    if (error) { toast({ title: "Unread status not saved", description: "Please try again.", variant: "destructive" }); return; }
     await fetchConversations();
-  }, [user?.id, fetchConversations]);
+  }, [user?.id, fetchConversations, toast]);
 
   const removeConversation = useCallback(async (_conversationId: string) => {
     // TODO: Implement conversation removal

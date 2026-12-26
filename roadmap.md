@@ -1,10 +1,12 @@
 # Reliable messaging and unread notifications
 
-- [ ] Correct administrator inbox entry, missing new-conversation refresh, previews, exact unread counts and read-state synchronisation.
-- [ ] Make sends idempotent and preserve failed replies; add manual unread and direct notification links.
-- [ ] Add durable message notifications and notification publication only after shared-live-service approval.
-- [ ] Run focused regression tests and authorised two-account live checks; confirm which Eric Arthur student account is authorised.
-- [ ] Real mobile keyboards remain a physical-device check; no frontend publishing.
+- [x] Correct administrator Messages entry; keep the communication centre available separately. Add previews, per-person unread counts, manual unread and navigation badges across student/agent/staff/admin/university layouts.
+- [x] Scope subscriptions, refresh new conversations and reconnect history, preserve every historical thread, paginate long histories, distinguish sending/saved/failed messages and retry using stable message IDs.
+- [x] Apply approved durable notification trigger/publication, caller-scoped inbox summaries, existing-thread reuse and private legacy unread helper; no RLS policies were widened or changed.
+- [x] Actual student phone send/admin authenticated receive, immediate reply/student UI receive, real saved notifications, exact unread summaries, reload persistence, same-ID duplicate prevention, existing-thread reuse and anonymous/authenticated non-participant denial passed.
+- [x] Pass 31 focused tests and 18 desktop/mobile interaction checks with isolated samples; compilation passed. Test messages were sent only between the authorised Eric Arthur accounts and retained with existing history.
+- [ ] Full administrator interface acceptance awaits completion of its existing “One More Step” referral-source requirement. No account data was changed to bypass it; Eric will check the remaining interface acceptance.
+- [ ] Physical-device keyboards, sign-out/sign-in acceptance and real-role UI checks beyond the authorised student account remain manual verification. No frontend publishing or new paid service.
 
 # Messages visual polish
 

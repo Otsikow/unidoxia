@@ -257,8 +257,7 @@ export function useNotifications() {
             void fetchUnreadCount();
             if (!newNotification.read && !duplicate) {
 
-              const toastContent = buildToastContent(newNotification);
-              toast(toastContent);
+              // The shared header bell owns arrival alerts; list consumers must not duplicate them.
             }
           } else if (payload.eventType === 'UPDATE') {
             const raw = payload.new as any;

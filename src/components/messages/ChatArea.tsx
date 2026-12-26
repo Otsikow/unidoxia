@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -80,12 +80,19 @@ export function ChatArea({
     container.scrollTo({ top: container.scrollHeight, behavior: 'smooth' });
   }, [conversation?.id, loading, messages, typingUsers]);
 
+  const [visibilityRevision, setVisibilityRevision] = useState(0);
+  useEffect(() => {
+    const refresh = () => setVisibilityRevision(value => value + 1);
+    document.addEventListener('visibilitychange', refresh);
+    return () => document.removeEventListener('visibilitychange', refresh);
+  }, []);
+
   /* ---------------- Read Receipts ---------------- */
   useEffect(() => {
     if (!conversation?.id) return;
     if (!isReadAnchorVisible || document.visibilityState !== "visible") return;
     onMarkConversationRead?.(conversation.id);
-  }, [conversation?.id, isReadAnchorVisible, messages[messages.length - 1]?.id]);
+  }, [conversation?.id, isReadAnchorVisible, messages[messages.length - 1]?.id, visibilityRevision]);
 
   /* ---------------- Helpers ---------------- */
   const getInitials = (name: string) =>
@@ -265,7 +272,7 @@ export function ChatArea({
 
   const getMessageReceiptDetails = (message: Message) => {
     if (!conversation?.participants || !user?.id) return null;
-    if (message.sender_id !== user.id) return null;
+    if (message.sender_id !== user.id || message.delivery_state === 'sending' || message.delivery_state === 'failed') return null;
 
     const others = conversation.participants.filter(
       (p) => p.user_id !== user.id

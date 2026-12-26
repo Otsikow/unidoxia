@@ -1,3 +1,4 @@
+import { ToastAction } from "@/components/ui/toast";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
@@ -149,6 +150,11 @@ export function NotificationBell({
             seenIds.current.add(newNotification.id);
             void fetchUnreadCount();
             if (!newNotification.read && !duplicate) {
+              toast({
+                title: newNotification.title,
+                description: newNotification.message,
+                action: newNotification.action_url ? <ToastAction altText="Open conversation" onClick={() => navigate(getSafeAuthRedirect(newNotification.action_url, notificationsUrl))}>Open</ToastAction> : undefined,
+              });
               // Play notification sound
               playNotificationSound();
               // Trigger bell animation

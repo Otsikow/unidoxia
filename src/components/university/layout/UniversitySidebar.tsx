@@ -1,3 +1,5 @@
+import { useMessageUnreadCount } from "@/hooks/useMessageUnreadCount";
+import { Badge } from "@/components/ui/badge";
 import { NavLink } from "react-router-dom";
 import {
   BarChart3,
@@ -71,6 +73,7 @@ export const UniversitySidebar = ({
   className,
   collapsed = false,
 }: UniversitySidebarProps) => {
+  const unreadCount = useMessageUnreadCount();
   return (
     <aside
       className={cn(
@@ -145,6 +148,7 @@ export const UniversitySidebar = ({
                         >
                           {item.label}
                         </span>
+                        {item.label === "Messages" && unreadCount > 0 && <Badge aria-label={`${unreadCount} unread messages`} className="shrink-0 rounded-full">{unreadCount > 99 ? "99+" : unreadCount}</Badge>}
                       </>
                     )}
                   </NavLink>

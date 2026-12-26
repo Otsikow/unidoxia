@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -413,7 +413,7 @@ export default function MessagesDashboard() {
     void fetchConversations();
   }, [fetchConversations]);
 
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const requestedConversation = params.get("conversation");
   useEffect(() => {
     if (!isLoading && requestedConversation && conversations.some(c => c.id === requestedConversation)) {
@@ -422,9 +422,11 @@ export default function MessagesDashboard() {
     }
   }, [isLoading, requestedConversation, setCurrentConversation, conversations.length]);
 
-  // Auto-populate conversations with available contacts on mount
+  // Populate once per signed-in profile; background refresh must not reopen a dismissed chat.
+  const populatedProfile = useRef<string | null>(null);
   useEffect(() => {
-    if (isLoading || !profile?.id) return;
+    if (isLoading || !profile?.id || populatedProfile.current === profile.id) return;
+    populatedProfile.current = profile.id;
     
     const autoPopulateConversations = async () => {
       try {
@@ -435,7 +437,7 @@ export default function MessagesDashboard() {
         // Create conversations with each contact (will return existing if already exists)
         for (const contact of contacts) {
           try {
-            await getOrCreateConversation(contact.id);
+            await getOrCreateConversation(contact.id, false);
           } catch (err) {
             // Silently ignore individual failures - some contacts might not be allowed
             console.debug('Could not create conversation with:', contact.full_name, err);
@@ -577,7 +579,10 @@ export default function MessagesDashboard() {
           <div className="h-full min-h-0 w-full overflow-hidden md:border-r border-border/70">
             <ChatList
               conversations={conversations}
-              onMarkUnread={async id => { await markConversationAsUnread(id); setCurrentConversation(null); setIsSidebarOpen(true); }}
+              onMarkUnread={async id => {
+                setParams(previous => { const next = new URLSearchParams(previous); next.delete("conversation"); return next; }, { replace: true });
+                setCurrentConversation(null); setIsSidebarOpen(true); await markConversationAsUnread(id);
+              }}
               currentConversation={currentConversationId}
               onSelectConversation={handleSelectConversation}
               onNewChat={handleNewChat}

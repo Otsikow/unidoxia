@@ -64,6 +64,20 @@
       "when": 1798243156042,
       "tag": "0008_reliable_conversation_notifications",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798243809719,
+      "tag": "0009_reuse_existing_direct_conversations",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798243927361,
+      "tag": "0010_private_unread_count",
+      "breakpoints": true
     }
   ]
 }
