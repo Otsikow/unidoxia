@@ -11,6 +11,7 @@ import {
 
 import { useQuery, useQueryClient, type QueryObserverResult } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { getDocumentRequestUrl } from "@/lib/documentUpload";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -519,19 +520,18 @@ export const fetchUniversityDashboardData = async (
     }
 
     // Process Document Requests
-    documentRequests = rawDocRequests.map(req => {
+    documentRequests = await Promise.all(rawDocRequests.map(async req => {
       const student = req.student_id ? studentMap.get(req.student_id) : undefined;
       const studentName = student?.preferred_name 
         || student?.legal_name 
         || student?.profile_name 
         || "Unknown Student";
 
-      let documentUrl = null;
-      if (req.storage_path) {
-        // Generate a public URL for the document if storage_path exists
-        const { data } = supabase.storage.from('student-documents').getPublicUrl(req.storage_path);
-        documentUrl = data.publicUrl;
-      }
+      // Student documents are private, so open them through a link that only
+      // people allowed to see the file can obtain.
+      const documentUrl = req.storage_path
+        ? await getDocumentRequestUrl(req.storage_path, req.student_id ?? null, null)
+        : null;
 
       return {
         id: req.id,
@@ -542,7 +542,7 @@ export const fetchUniversityDashboardData = async (
         requestedAt: req.requested_at || req.created_at,
         documentUrl
       };
-    });
+    }));
 
     /* ---------- METRICS ---------- */
 
