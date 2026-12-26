@@ -1,3 +1,4 @@
+import { useMessageUnreadCount } from "@/hooks/useMessageUnreadCount";
 import {
   Home,
   Users,
@@ -111,6 +112,7 @@ export function AppSidebar() {
   const { profile, signOut } = useAuth();
   const { primaryRole, loading: rolesLoading } = useUserRoles();
   const { unreadCount } = useNotifications();
+  const messageUnreadCount = useMessageUnreadCount();
   const navigate = useNavigate();
   const location = useLocation();
   const [isCustomizing, setIsCustomizing] = useState(false);
@@ -309,12 +311,12 @@ export function AppSidebar() {
                                 isActive ? "text-primary" : "group-hover:text-primary",
                               )}
                             />
-                            {item.title === "Notifications" && unreadCount > 0 && (
+                            {((item.title === "Notifications" && unreadCount > 0) || (item.title === "Messages" && messageUnreadCount > 0)) && (
                               <Badge
                                 variant="destructive"
                                 className="absolute -top-2 -right-2 h-4 w-4 p-0 flex items-center justify-center text-[10px] animate-pulse"
                               >
-                                {unreadCount > 9 ? "9+" : unreadCount}
+                                {(item.title === "Messages" ? messageUnreadCount : unreadCount) > 99 ? "99+" : (item.title === "Messages" ? messageUnreadCount : unreadCount)}
                               </Badge>
                             )}
                           </div>
@@ -323,12 +325,12 @@ export function AppSidebar() {
                               <span className="truncate text-sm font-medium text-sidebar-foreground">
                                 {item.title}
                               </span>
-                              {item.title === "Notifications" && unreadCount > 0 && (
+                              {((item.title === "Notifications" && unreadCount > 0) || (item.title === "Messages" && messageUnreadCount > 0)) && (
                                 <Badge
                                   variant="destructive"
                                   className="ml-auto h-5 w-5 flex items-center justify-center text-[10px] animate-pulse"
                                 >
-                                  {unreadCount > 9 ? "9+" : unreadCount}
+                                  {(item.title === "Messages" ? messageUnreadCount : unreadCount) > 99 ? "99+" : (item.title === "Messages" ? messageUnreadCount : unreadCount)}
                                 </Badge>
                               )}
                             </>

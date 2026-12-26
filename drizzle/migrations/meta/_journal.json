@@ -57,6 +57,13 @@
       "when": 1798024123222,
       "tag": "0007_neutral_application_partner_wording",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798243156042,
+      "tag": "0008_reliable_conversation_notifications",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,11 @@
+# Reliable messaging and unread notifications
+
+- [ ] Correct administrator inbox entry, missing new-conversation refresh, previews, exact unread counts and read-state synchronisation.
+- [ ] Make sends idempotent and preserve failed replies; add manual unread and direct notification links.
+- [ ] Add durable message notifications and notification publication only after shared-live-service approval.
+- [ ] Run focused regression tests and authorised two-account live checks; confirm which Eric Arthur student account is authorised.
+- [ ] Real mobile keyboards remain a physical-device check; no frontend publishing.
+
 # Messages visual polish
 
 - [x] Streamlined inbox headings, compact conversation rows, unified desktop workspace, contact headers, message bubbles and rounded reply controls using existing design tokens.

@@ -1,3 +1,4 @@
+import { useMessageUnreadCount } from "@/hooks/useMessageUnreadCount";
 "use client";
 
 import { type ComponentType, type SVGProps, type ReactNode, useState, useCallback, useEffect } from "react";
@@ -399,6 +400,7 @@ const getInitialCollapsedGroups = (): Record<string, boolean> => {
 
 const AdminLayout = ({ children }: { children?: ReactNode } = {}) => {
   const { profile, signOut } = useAuth();
+  const messageUnreadCount = useMessageUnreadCount();
   const { t } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
@@ -563,6 +565,7 @@ const AdminLayout = ({ children }: { children?: ReactNode } = {}) => {
                       >
                         <div className={cn("flex items-center gap-2 sm:gap-3", isCollapsed && showCollapseButton && "justify-center")}> 
                           <Icon className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+                          {item.to === '/admin/messages' && messageUnreadCount > 0 && <Badge aria-label={`${messageUnreadCount} unread messages`} className="shrink-0 rounded-full">{messageUnreadCount > 99 ? '99+' : messageUnreadCount}</Badge>}
                           {(!isCollapsed || !showCollapseButton) && (
                             <div className="flex min-w-0 flex-col">
                               <span className="text-sm font-medium truncate">

@@ -16,6 +16,7 @@ interface ChatListProps {
   currentConversation: string | null;
   onSelectConversation: (conversationId: string) => void;
   onNewChat?: () => void;
+  onMarkUnread?: (id: string) => void;
   getUserPresence?: (userId: string) => UserPresence | null;
   isUserOnline?: (userId: string) => boolean;
 }
@@ -29,6 +30,7 @@ export function ChatList({
   currentConversation,
   onSelectConversation,
   onNewChat,
+  onMarkUnread,
   getUserPresence,
   isUserOnline,
 }: ChatListProps) {
@@ -377,8 +379,8 @@ export function ChatList({
                 const presenceDetails = getPresenceDetails(conversation);
 
                 return (
+                  <div key={conversation.id}>
                   <button
-                    key={conversation.id}
                     onClick={() => onSelectConversation(conversation.id)}
                     className={cn(
                       'w-full rounded-xl p-3 flex items-center gap-3 hover:bg-muted/70 transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset',
@@ -405,7 +407,7 @@ export function ChatList({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
-                        <h3 className="font-semibold text-sm sm:text-base truncate">{name}</h3>
+                        <h3 className={cn("text-sm sm:text-base truncate", (conversation.unreadCount || 0) > 0 ? "font-bold" : "font-medium")}>{name}</h3>
                         {conversation.lastMessage && (
                           <span className="text-[10px] sm:text-xs text-muted-foreground flex-shrink-0 ml-2">
                             {formatMessageTime(conversation.lastMessage.created_at)}
@@ -428,13 +430,15 @@ export function ChatList({
                               variant="default"
                               className="flex-shrink-0 rounded-full px-1.5 sm:px-2 min-w-[18px] sm:min-w-[20px] h-4 sm:h-5 flex items-center justify-center text-[10px] sm:text-xs"
                             >
-                              {conversation.unreadCount}
+                              <span className="mr-1 h-1.5 w-1.5 rounded-full bg-primary-foreground" aria-hidden />{conversation.unreadCount}
                             </Badge>
                           )}
                         </div>
                       </div>
                     </div>
                   </button>
+                  {onMarkUnread && <button className="ml-16 mb-2 text-xs text-muted-foreground hover:text-primary" onClick={() => onMarkUnread(conversation.id)} aria-label={`Mark ${name} as unread`}>Mark as unread</button>}
+                  </div>
                 );
               })
             )}

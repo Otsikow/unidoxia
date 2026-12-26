@@ -44,27 +44,7 @@ const createId = (prefix: string) =>
     ? crypto.randomUUID()
     : `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-const isLikelyDuplicateMessage = (existing: Message, incoming: Message) => {
-  if (existing.id === incoming.id) return true;
-
-  const sameSender = existing.sender_id === incoming.sender_id;
-  const contentMatch = (existing.content || "").trim() === (incoming.content || "").trim();
-  const typeMatch = (existing.message_type ?? "text") === (incoming.message_type ?? "text");
-  const attachmentsMatch = (existing.attachments?.length ?? 0) === (incoming.attachments?.length ?? 0);
-
-  const existingCreated = new Date(existing.created_at).getTime();
-  const incomingCreated = new Date(incoming.created_at).getTime();
-  const timeDiff = Math.abs(existingCreated - incomingCreated);
-
-  return (
-    sameSender &&
-    contentMatch &&
-    typeMatch &&
-    attachmentsMatch &&
-    Number.isFinite(timeDiff) &&
-    timeDiff < 10_000
-  );
-};
+const isLikelyDuplicateMessage = (existing: Message, incoming: Message) => existing.id === incoming.id;
 
 /**
  * Retry a function with exponential backoff
@@ -91,89 +71,6 @@ const retryWithBackoff = async <T,>(
   }
   
   throw lastError;
-};
-
-/**
- * Store pending messages in localStorage for recovery
- */
-const storePendingMessage = (message: {
-  id: string;
-  conversationId: string;
-  content: string;
-  attachments?: MessageAttachment[];
-  timestamp: string;
-}) => {
-  try {
-    const pending = JSON.parse(localStorage.getItem(MESSAGE_CACHE_KEY) || "[]");
-    // Use the provided id instead of creating a new one
-    pending.push(message);
-    localStorage.setItem(MESSAGE_CACHE_KEY, JSON.stringify(pending));
-  } catch {
-    // Silently fail if localStorage is not available
-  }
-};
-
-/**
- * Remove a pending message after successful send
- */
-const removePendingMessage = (messageId: string) => {
-  try {
-    const pending = JSON.parse(localStorage.getItem(MESSAGE_CACHE_KEY) || "[]");
-    const filtered = pending.filter((m: { id: string }) => m.id !== messageId);
-    localStorage.setItem(MESSAGE_CACHE_KEY, JSON.stringify(filtered));
-  } catch {
-    // Silently fail
-  }
-};
-
-/**
- * Get all pending messages for recovery
- */
-const getPendingMessages = (): Array<{
-  id: string;
-  conversationId: string;
-  content: string;
-  attachments?: MessageAttachment[];
-  timestamp: string;
-}> => {
-  try {
-    return JSON.parse(localStorage.getItem(MESSAGE_CACHE_KEY) || "[]");
-  } catch {
-    return [];
-  }
-};
-
-/**
- * Cache conversations for offline access
- */
-const cacheConversations = (conversations: Conversation[]) => {
-  try {
-    localStorage.setItem(CONVERSATION_CACHE_KEY, JSON.stringify({
-      data: conversations,
-      timestamp: new Date().toISOString(),
-    }));
-  } catch {
-    // Silently fail
-  }
-};
-
-/**
- * Get cached conversations
- */
-const getCachedConversations = (): Conversation[] => {
-  try {
-    const cached = JSON.parse(localStorage.getItem(CONVERSATION_CACHE_KEY) || "{}");
-    // Only use cache if less than 5 minutes old
-    if (cached.data && cached.timestamp) {
-      const age = Date.now() - new Date(cached.timestamp).getTime();
-      if (age < 5 * 60 * 1000) {
-        return cached.data;
-      }
-    }
-    return [];
-  } catch {
-    return [];
-  }
 };
 
 /**
@@ -260,6 +157,15 @@ export function useMessages() {
   const [loading, setLoading] = useState(true);
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Failed drafts stay in this account's mounted session, never shared browser storage.
+  const pendingRef = useRef<Array<{ id: string; conversationId: string; content: string; attachments?: MessageAttachment[]; timestamp: string }>>([]);
+  const storePendingMessage = (message: typeof pendingRef.current[number]) => { pendingRef.current.push(message); };
+  const removePendingMessage = (id: string) => { pendingRef.current = pendingRef.current.filter(m => m.id !== id); };
+  const getPendingMessages = () => pendingRef.current;
+  const cacheConversations = (_conversations: Conversation[]) => {};
+  const getCachedConversations = (): Conversation[] => [];
+  useEffect(() => { pendingRef.current = []; }, [user?.id]);
 
   const conversationsRef = useRef<Conversation[]>([]);
   const messagesRef = useRef<Record<string, Message[]>>({});
@@ -478,7 +384,7 @@ export function useMessages() {
 
     if (error) {
       console.error("Failed to fetch messages:", error);
-      return [];
+      throw error;
     }
 
     const mapped: Message[] = (data ?? []).map((m: any) => ({
@@ -515,7 +421,8 @@ export function useMessages() {
       .select("conversation_id,last_read_at")
       .eq("user_id", user.id);
 
-    if (membershipError || !memberships?.length) return [];
+    if (membershipError) throw membershipError;
+    if (!memberships?.length) return [];
 
     const ids = memberships.map((m) => m.conversation_id);
 
@@ -581,10 +488,16 @@ export function useMessages() {
       participantsByConv.set((p as any).conversation_id, arr);
     }
 
+    const { data: summaries, error: summaryError } = await supabase.rpc("messaging_inbox_summaries");
+    if (summaryError) throw summaryError;
+    const summaryMap = new Map((summaries ?? []).map(row => [row.conversation_id, row]));
+
     const mapped: Conversation[] = (baseConvs ?? []).map((c: any) => ({
       ...c,
       title: c.title ?? null,
       participants: participantsByConv.get(c.id) ?? [],
+      lastMessage: summaryMap.get(c.id)?.last_message as unknown as Message | undefined,
+      unreadCount: Number(summaryMap.get(c.id)?.unread_count ?? 0),
     }));
 
     return sortConversations(mapped);
@@ -664,7 +577,13 @@ export function useMessages() {
                 (c) => c.id === newMessage.conversation_id
               );
 
-              if (!isParticipant) return;
+              if (!isParticipant) {
+                const fresh = await fetchConversationsFromDb();
+                if (!active) return;
+                conversationsRef.current = fresh;
+                setConversations(fresh);
+                if (!fresh.some(c => c.id === newMessage.conversation_id)) return;
+              }
 
               // Fetch sender info for the message
               const { data: senderRows, error: senderError } = await supabase
@@ -739,7 +658,19 @@ export function useMessages() {
             }
           }
         )
-        .subscribe();
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "conversation_participants", filter: `user_id=eq.${user.id}` }, async () => {
+          const fresh = await fetchConversationsFromDb();
+          if (active) { conversationsRef.current = fresh; setConversations(fresh); }
+        })
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "conversation_participants", filter: `user_id=eq.${user.id}` }, async () => {
+          const fresh = await fetchConversationsFromDb();
+          if (active) { conversationsRef.current = fresh; setConversations(fresh); }
+        })
+        .subscribe((status) => {
+          if (status === "SUBSCRIBED") void fetchConversationsFromDb().then(fresh => {
+            if (active) { conversationsRef.current = fresh; setConversations(fresh); }
+          }).catch(() => {});
+        });
     } catch (error) {
       active = false;
       removeOwnedChannel();
@@ -828,49 +759,7 @@ export function useMessages() {
           }
         }
 
-        // Clear stale pending messages from previous buggy sessions 
-        // (messages stored with mismatched IDs that can never be removed)
-        const pendingMessages = getPendingMessages();
-        const staleThreshold = 5 * 60 * 1000; // 5 minutes
-        const now = Date.now();
-        const freshPending = pendingMessages.filter((m) => {
-          const age = now - new Date(m.timestamp).getTime();
-          return age < staleThreshold;
-        });
-        
-        // If there were stale messages, clean them up
-        if (freshPending.length < pendingMessages.length) {
-          try {
-            localStorage.setItem(MESSAGE_CACHE_KEY, JSON.stringify(freshPending));
-          } catch {
-            // Silently fail
-          }
-        }
-        
-        if (freshPending.length > 0) {
-          console.log(`Found ${freshPending.length} pending messages to retry`);
-          // We'll retry them in background without blocking the UI
-          setTimeout(async () => {
-            for (const pending of freshPending) {
-              try {
-                const { error } = await supabase.from("conversation_messages").insert([{
-                  conversation_id: pending.conversationId,
-                  sender_id: currentUserId,
-                  content: pending.content,
-                  attachments: (pending.attachments ?? []) as unknown as Record<string, never>[],
-                  message_type: "text",
-                }]);
-                
-                if (!error) {
-                  removePendingMessage(pending.id);
-                  console.log(`Successfully sent pending message ${pending.id}`);
-                }
-              } catch (e) {
-                console.warn(`Failed to retry pending message ${pending.id}:`, e);
-              }
-            }
-          }, 2000);
-        }
+
       } catch (err) {
         console.error("Messaging bootstrap failed:", err);
         setError("Unable to load messages.");
@@ -911,6 +800,7 @@ export function useMessages() {
         edited_at: null,
         deleted_at: null,
         created_at: createdAt,
+        delivery_state: "sending",
         sender: {
           id: resolvedProfile.id,
           full_name: resolvedProfile.full_name,
@@ -954,6 +844,7 @@ export function useMessages() {
             .from("conversation_messages")
             .insert([
               {
+                id: optimisticId,
                 conversation_id: conversationId,
                 sender_id: currentUserId,
                 content,
@@ -964,6 +855,11 @@ export function useMessages() {
             .select();
 
           if (error) {
+            if (error.code === "23505") {
+              const saved = await supabase.from("conversation_messages").select("*").eq("id", optimisticId).single();
+              if (saved.error) throw saved.error;
+              return saved.data;
+            }
             throw error;
           }
 
@@ -977,13 +873,13 @@ export function useMessages() {
         if (inserted) {
           setMessagesById((prev) => {
             const updated = (prev[conversationId] ?? []).map((m) =>
-              m.id === optimistic.id ? { ...optimistic, id: inserted.id } : m
+              m.id === optimistic.id ? { ...optimistic, ...inserted, delivery_state: "sent" as const } : m
             );
             messagesRef.current = { ...prev, [conversationId]: updated };
             return messagesRef.current;
           });
           setMessages((prev) =>
-            prev.map((m) => (m.id === optimistic.id ? { ...optimistic, id: inserted.id } : m))
+            prev.map((m) => (m.id === optimistic.id ? { ...optimistic, ...inserted, delivery_state: "sent" as const } : m))
           );
         }
 
@@ -1005,11 +901,11 @@ export function useMessages() {
         
         // Remove optimistic message on failure
         setMessagesById((prev) => {
-          const filtered = (prev[conversationId] ?? []).filter((m) => m.id !== optimistic.id);
+          const filtered = (prev[conversationId] ?? []).map(m => m.id === optimistic.id ? { ...m, delivery_state: "failed" as const } : m);
           messagesRef.current = { ...prev, [conversationId]: filtered };
           return messagesRef.current;
         });
-        setMessages((prev) => prev.filter((m) => m.id !== optimistic.id));
+        setMessages((prev) => prev.map(m => m.id === optimistic.id ? { ...m, delivery_state: "failed" as const } : m));
         
         // Note: We keep the message in pending storage for potential retry later
       }
@@ -1207,6 +1103,7 @@ export function useMessages() {
     for (const pending of pendingMessages) {
       try {
         const { error } = await supabase.from("conversation_messages").insert([{
+          id: pending.id,
           conversation_id: pending.conversationId,
           sender_id: currentUserId,
           content: pending.content,
@@ -1214,7 +1111,7 @@ export function useMessages() {
           message_type: "text",
         }]);
         
-        if (!error) {
+        if (!error || error.code === "23505") {
           removePendingMessage(pending.id);
           success++;
         } else {
@@ -1243,12 +1140,23 @@ export function useMessages() {
   const markConversationAsRead = useCallback(async (conversationId: string) => {
     if (!user?.id || !conversationId) return;
     
-    await supabase
+    const { error: readError } = await supabase
       .from("conversation_participants")
       .update({ last_read_at: new Date().toISOString() })
       .eq("conversation_id", conversationId)
       .eq("user_id", user.id);
-  }, [user?.id]);
+    if (readError) throw readError;
+    const fresh = await fetchConversationsFromDb();
+    conversationsRef.current = fresh;
+    setConversations(fresh);
+  }, [user?.id, fetchConversationsFromDb]);
+
+  const markConversationAsUnread = useCallback(async (conversationId: string) => {
+    if (!user?.id) return;
+    const { error } = await supabase.from("conversation_participants").update({ last_read_at: null }).eq("conversation_id", conversationId).eq("user_id", user.id);
+    if (error) throw error;
+    await fetchConversations();
+  }, [user?.id, fetchConversations]);
 
   const removeConversation = useCallback(async (_conversationId: string) => {
     // TODO: Implement conversation removal
@@ -1269,6 +1177,7 @@ export function useMessages() {
     stopTyping,
     fetchConversations,
     markConversationAsRead,
+    markConversationAsUnread,
     removeConversation,
     // Recovery functions
     retryPendingMessages,

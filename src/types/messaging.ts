@@ -31,6 +31,7 @@ export interface ConversationParticipant {
 }
 
 export interface Message {
+  delivery_state?: "sending" | "sent" | "failed";
   id: string;
   conversation_id: string;
   sender_id: string;

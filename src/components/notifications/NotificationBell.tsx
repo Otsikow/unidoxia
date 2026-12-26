@@ -66,6 +66,7 @@ export function NotificationBell({
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const seenIds = useRef(new Set<string>());
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Trigger bell animation
@@ -99,8 +100,9 @@ export function NotificationBell({
         metadata: (n.metadata as Record<string, unknown>) || {},
       }));
 
+      mapped.forEach(n => seenIds.current.add(n.id));
       setNotifications(mapped);
-      setUnreadCount(mapped.filter((n) => !n.read).length);
+      void fetchUnreadCount();
     } catch (error) {
       console.error("Error fetching notifications:", error);
     } finally {
@@ -109,12 +111,13 @@ export function NotificationBell({
   }, [user?.id, maxItems]);
 
   useEffect(() => {
+    seenIds.current.clear();
     fetchNotifications();
 
     if (!user?.id) return;
 
     const channel = supabase
-      .channel(`notification-bell-${user.id}`)
+      .channel(`notification-bell-${user.id}-${crypto.randomUUID()}`)
       .on(
         "postgres_changes",
         {
@@ -142,8 +145,10 @@ export function NotificationBell({
               ...prev.filter((n) => n.id !== newNotification.id).slice(0, maxItems + 9),
             ]);
 
-            if (!newNotification.read) {
-              setUnreadCount((prev) => prev + 1);
+            const duplicate = seenIds.current.has(newNotification.id);
+            seenIds.current.add(newNotification.id);
+            void fetchUnreadCount();
+            if (!newNotification.read && !duplicate) {
               // Play notification sound
               playNotificationSound();
               // Trigger bell animation
@@ -168,7 +173,7 @@ export function NotificationBell({
           }
         }
       )
-      .subscribe();
+      .subscribe(status => { if (status === "SUBSCRIBED") { void fetchNotifications(); void fetchUnreadCount(); } });
 
     return () => {
       supabase.removeChannel(channel);
@@ -179,14 +184,14 @@ export function NotificationBell({
   const fetchUnreadCount = async () => {
     if (!user?.id) return;
     try {
-      const { data, error } = await supabase
+      const { count, error } = await supabase
         .from("notifications")
-        .select("id")
+        .select("id", { count: "exact", head: true })
         .eq("user_id", user.id)
         .eq("read", false);
 
       if (error) throw error;
-      setUnreadCount(data?.length || 0);
+      setUnreadCount(count || 0);
     } catch (error) {
       console.error("Error fetching unread count:", error);
     }
@@ -241,7 +246,7 @@ export function NotificationBell({
       setNotifications((prev) =>
         prev.map((n) => (n.id === id ? { ...n, read: true } : n))
       );
-      setUnreadCount((prev) => Math.max(0, prev - 1));
+      void fetchUnreadCount();
     } catch {
       toast({
         title: "Error",
@@ -287,7 +292,7 @@ export function NotificationBell({
 
       setNotifications((prev) => prev.filter((n) => n.id !== id));
       if (wasUnread) {
-        setUnreadCount((prev) => Math.max(0, prev - 1));
+        void fetchUnreadCount();
       }
     } catch {
       toast({

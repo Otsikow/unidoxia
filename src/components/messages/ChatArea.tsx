@@ -83,9 +83,9 @@ export function ChatArea({
   /* ---------------- Read Receipts ---------------- */
   useEffect(() => {
     if (!conversation?.id) return;
-    if (!isReadAnchorVisible) return;
+    if (!isReadAnchorVisible || document.visibilityState !== "visible") return;
     onMarkConversationRead?.(conversation.id);
-  }, [conversation?.id, isReadAnchorVisible, onMarkConversationRead]);
+  }, [conversation?.id, isReadAnchorVisible, messages[messages.length - 1]?.id]);
 
   /* ---------------- Helpers ---------------- */
   const getInitials = (name: string) =>
@@ -434,6 +434,7 @@ export function ChatArea({
                       <span>
                         {formatMessageTime(message.created_at)}
                       </span>
+                      {isOwn && !receipt && <span>{message.delivery_state === "failed" ? "Failed — retry from inbox" : message.delivery_state === "sending" ? "Sending…" : "Sent"}</span>}
                       {receipt && (
                         <span
                           className={cn(

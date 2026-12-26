@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { MessagingViewport } from "./MessagingViewport";
@@ -83,6 +84,7 @@ export default function MessagesDashboard() {
     getOrCreateConversation,
     fetchConversations,
     markConversationAsRead,
+    markConversationAsUnread,
     retryPendingMessages,
     getPendingMessageCount,
   } = useMessages();
@@ -411,6 +413,15 @@ export default function MessagesDashboard() {
     void fetchConversations();
   }, [fetchConversations]);
 
+  const [params] = useSearchParams();
+  const requestedConversation = params.get("conversation");
+  useEffect(() => {
+    if (!isLoading && requestedConversation && conversations.some(c => c.id === requestedConversation)) {
+      void setCurrentConversation(requestedConversation);
+      setIsSidebarOpen(false);
+    }
+  }, [isLoading, requestedConversation, setCurrentConversation, conversations.length]);
+
   // Auto-populate conversations with available contacts on mount
   useEffect(() => {
     if (isLoading || !profile?.id) return;
@@ -566,6 +577,7 @@ export default function MessagesDashboard() {
           <div className="h-full min-h-0 w-full overflow-hidden md:border-r border-border/70">
             <ChatList
               conversations={conversations}
+              onMarkUnread={async id => { await markConversationAsUnread(id); setCurrentConversation(null); setIsSidebarOpen(true); }}
               currentConversation={currentConversationId}
               onSelectConversation={handleSelectConversation}
               onNewChat={handleNewChat}

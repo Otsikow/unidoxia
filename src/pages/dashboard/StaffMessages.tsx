@@ -613,11 +613,11 @@ export default function StaffMessages() {
   const { profile } = useAuth();
   const [params, setParams] = useSearchParams();
   const isAdmin = profile?.role === "admin";
-  const team = params.get("mode") === "team";
+  const team = params.get("mode") !== "centre";
   const setTeamMode = (enabled: boolean) => {
     const next = new URLSearchParams(params);
     if (enabled) next.set("mode", "team");
-    else next.delete("mode");
+    else next.set("mode", "centre");
     setParams(next);
   };
   if (isAdmin && !team)
@@ -629,7 +629,7 @@ export default function StaffMessages() {
           Student communication centre
         </Button>
       )}
-      <TeamMessages />
+      <DashboardLayout><MessagesDashboard /></DashboardLayout>
     </>
   );
 }

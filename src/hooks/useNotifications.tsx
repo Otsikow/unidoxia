@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
@@ -63,6 +63,7 @@ export function useNotifications() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { user } = useAuth();
+  const seenIds = useRef(new Set<string>());
   const { toast } = useToast();
 
   // Fetch notifications
@@ -101,7 +102,8 @@ export function useNotifications() {
       }));
 
       setNotifications(transformed);
-      setUnreadCount(transformed.filter(n => !n.read).length);
+      void fetchUnreadCount();
+      transformed.forEach(n => seenIds.current.add(n.id));
     } catch (err) {
       console.error('Error fetching notifications:', err);
       setError(err instanceof Error ? err.message : 'Failed to fetch notifications');
@@ -115,15 +117,15 @@ export function useNotifications() {
     if (!user?.id) return;
 
     try {
-      const { data, error: countError } = await supabase
+      const { count, error: countError } = await supabase
         .from('notifications')
-        .select('id, read')
+        .select('id', { count: 'exact', head: true })
         .eq('user_id', user.id)
         .eq('read', false);
 
       if (countError) throw countError;
 
-      setUnreadCount(data?.length || 0);
+      setUnreadCount(count || 0);
     } catch (err) {
       console.error('Error fetching unread count:', err);
     }
@@ -140,7 +142,7 @@ export function useNotifications() {
       if (updateError) throw updateError;
 
       setNotifications(prev => prev.map(n => (n.id === notificationId ? { ...n, read: true } : n)));
-      setUnreadCount(prev => Math.max(0, prev - 1));
+      void fetchUnreadCount();
 
       toast({
         title: 'Notification marked as read',
@@ -219,11 +221,13 @@ export function useNotifications() {
   useEffect(() => {
     if (!user?.id) return;
 
+    seenIds.current.clear();
     fetchNotifications();
+    fetchUnreadCount();
 
     // Set up real-time subscription
     const channel = supabase
-      .channel('notifications')
+      .channel(`notifications-${user.id}-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         {
@@ -234,6 +238,8 @@ export function useNotifications() {
         },
         (payload) => {
           if (payload.eventType === 'INSERT') {
+            const duplicate = seenIds.current.has((payload.new as any).id);
+            seenIds.current.add((payload.new as any).id);
             const raw = payload.new as any;
             const newNotification: Notification = {
               id: raw.id,
@@ -248,8 +254,8 @@ export function useNotifications() {
               created_at: raw.created_at,
             };
             setNotifications(prev => [newNotification, ...prev.filter(n => n.id !== newNotification.id)]);
-            if (!newNotification.read) {
-              setUnreadCount(prev => prev + 1);
+            void fetchUnreadCount();
+            if (!newNotification.read && !duplicate) {
 
               const toastContent = buildToastContent(newNotification);
               toast(toastContent);
@@ -278,7 +284,7 @@ export function useNotifications() {
           }
         }
       )
-      .subscribe();
+      .subscribe(status => { if (status === 'SUBSCRIBED') { void fetchNotifications(); void fetchUnreadCount(); } });
 
     return () => {
       supabase.removeChannel(channel);

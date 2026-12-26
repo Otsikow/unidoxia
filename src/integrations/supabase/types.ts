@@ -5694,6 +5694,14 @@ export type Database = {
         Args: { p_notification_id: string }
         Returns: boolean
       }
+      messaging_inbox_summaries: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          conversation_id: string
+          last_message: Json
+          unread_count: number
+        }[]
+      }
       normalize_catalogue_search: { Args: { p_query: string }; Returns: string }
       notify_course_recommendation: {
         Args: { p_program_id: string; p_reason?: string; p_student_id: string }
