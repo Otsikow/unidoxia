@@ -7,6 +7,7 @@ const state=vi.hoisted(()=>({ role:'admin',loading:false }));
 vi.mock('@/hooks/useAuth',()=>({useAuth:()=>({user:{id:'test'},profile:{full_name:'Test admin'},signOut:vi.fn()})}));
 vi.mock('@/hooks/useUserRoles',()=>({useUserRoles:()=>({primaryRole:state.role,loading:state.loading,hasRole:(role:string)=>role===state.role})}));
 vi.mock('@/hooks/use-mobile',()=>({useIsMobile:()=>false}));
+vi.mock('@/hooks/useMessageUnreadCount',()=>({useMessageUnreadCount:()=>0}));
 vi.mock('@/hooks/usePageViewTracking',()=>({usePageViewTracking:vi.fn()}));
 vi.mock('react-i18next',()=>({useTranslation:()=>({t:(_key:string,opts?:{defaultValue?:string})=>opts?.defaultValue??_key})}));
 vi.mock('@/components/layout/AppSidebar',()=>({AppSidebar:()=> <p>Shared role navigation</p>}));

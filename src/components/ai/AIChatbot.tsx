@@ -509,19 +509,20 @@ export default function ZoeChatbot({ hideLauncher = false, homeRequests = 0 }: {
 
         const { error } = await supabase.storage
           .from(CHAT_UPLOAD_BUCKET)
-          .upload(path, file, { cacheControl: "3600", upsert: false });
+          .upload(path, file, { cacheControl: "3600", upsert: false, contentType: file.type });
         if (error) throw error;
 
-        const { data } = supabase.storage
+        // Chat files are private: share them through a short-lived link.
+        const { data, error: linkError } = await supabase.storage
           .from(CHAT_UPLOAD_BUCKET)
-          .getPublicUrl(path);
-        if (!data?.publicUrl) throw new Error("Unable to retrieve file URL");
+          .createSignedUrl(path, 3600);
+        if (linkError || !data?.signedUrl) throw new Error("Unable to retrieve file URL");
 
         const attachment: Attachment = {
           id: name,
           name: file.name,
           type: file.type,
-          url: data.publicUrl,
+          url: data.signedUrl,
           size: file.size,
         };
 

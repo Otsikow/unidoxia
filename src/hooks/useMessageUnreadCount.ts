@@ -16,11 +16,17 @@ export function useMessageUnreadCount() {
     if (!user?.id) return;
     let timer: ReturnType<typeof setTimeout>;
     const refresh = () => { clearTimeout(timer); timer = setTimeout(() => { void client.invalidateQueries({ queryKey: ['message-unread', user.id] }); }, 100); };
-    const channel = supabase.channel(`message-unread-${user.id}-${crypto.randomUUID()}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${user.id}` }, refresh)
-      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'conversation_participants', filter: `user_id=eq.${user.id}` }, refresh)
-      .subscribe(status => { if (status === 'SUBSCRIBED') refresh(); });
-    return () => { clearTimeout(timer); void supabase.removeChannel(channel); };
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    try {
+      channel = supabase.channel(`message-unread-${user.id}-${crypto.randomUUID()}`)
+        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: `user_id=eq.${user.id}` }, refresh)
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'conversation_participants', filter: `user_id=eq.${user.id}` }, refresh)
+        .subscribe(status => { if (status === 'SUBSCRIBED') refresh(); });
+    } catch (error) {
+      // Live updates are optional: the count still loads without them.
+      console.warn('Unread message live updates are unavailable', error);
+    }
+    return () => { clearTimeout(timer); if (channel) void supabase.removeChannel(channel); };
   }, [user?.id, client]);
   return query.data ?? 0;
 }

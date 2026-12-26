@@ -238,9 +238,10 @@ const AdminResources = () => {
 
       const mappedResources = await Promise.all(
         rows.map(async (row) => {
-          const { data: publicUrlData } = supabase.storage
+          // Resource files are private: open them through a short-lived link.
+          const { data: signedUrlData } = await supabase.storage
             .from(STORAGE_BUCKET)
-            .getPublicUrl(row.storage_path);
+            .createSignedUrl(row.storage_path, 3600);
 
           const extensionFromName = row.file_extension
             ? row.file_extension.replace(/^\./, "")
@@ -264,7 +265,7 @@ const AdminResources = () => {
             fileName: row.file_name ?? row.storage_path.split("/").pop() ?? row.storage_path,
             fileExtension: extensionFromName ?? "",
             size: row.file_size,
-            publicUrl: publicUrlData?.publicUrl ?? null,
+            publicUrl: signedUrlData?.signedUrl ?? null,
             createdAt: row.created_at,
             updatedAt: row.updated_at,
           } satisfies ResourceItem;

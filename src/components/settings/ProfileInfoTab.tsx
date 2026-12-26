@@ -20,8 +20,11 @@ interface ProfileInfoTabProps {
   roleData: any;
 }
 
-const PROFILE_PHOTOS_BUCKET =
-  import.meta.env.VITE_SUPABASE_PROFILE_PHOTOS_BUCKET || 'profile-photos';
+// Profile photos are shown by link across the app, so they live in the shared
+// image storage under each person's own folder.
+const PROFILE_PHOTOS_BUCKET = 'public';
+const PROFILE_PHOTOS_FOLDER = 'profile-photos';
+const PROFILE_PHOTO_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
 
 const ProfileInfoTab = ({ profile, roleData }: ProfileInfoTabProps) => {
   const { toast } = useToast();
@@ -93,10 +96,10 @@ const ProfileInfoTab = ({ profile, roleData }: ProfileInfoTabProps) => {
     if (!file) return;
 
     // Validate file type
-    if (!file.type.startsWith('image/')) {
+    if (!PROFILE_PHOTO_TYPES.includes(file.type.toLowerCase())) {
       toast({
         title: 'Invalid file type',
-        description: 'Please upload an image file',
+        description: 'Please upload a JPG, PNG, WebP or GIF image',
         variant: 'destructive',
       });
       return;
@@ -117,23 +120,25 @@ const ProfileInfoTab = ({ profile, roleData }: ProfileInfoTabProps) => {
     try {
       // Delete old photo if exists
       if (profile.avatar_url) {
-        const oldPath = profile.avatar_url.split('/').pop();
-        if (oldPath) {
+        const ownFolder = `${PROFILE_PHOTOS_FOLDER}/${profile.id}/`;
+        const oldPath = profile.avatar_url.split('?')[0].split('/').pop();
+        if (oldPath && profile.avatar_url.includes(`/${ownFolder}`)) {
           await supabase.storage
             .from(PROFILE_PHOTOS_BUCKET)
-            .remove([`${profile.id}/${oldPath}`]);
+            .remove([`${ownFolder}${oldPath}`]);
         }
       }
 
       // Upload new photo
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${profile.id}/${Date.now()}.${fileExt}`;
+      const fileExt = (file.name.split('.').pop() || 'jpg').toLowerCase();
+      const fileName = `${PROFILE_PHOTOS_FOLDER}/${profile.id}/${Date.now()}.${fileExt}`;
 
       const { error: uploadError } = await supabase.storage
         .from(PROFILE_PHOTOS_BUCKET)
         .upload(fileName, file, {
           cacheControl: '3600',
           upsert: false,
+          contentType: file.type,
         });
 
       if (uploadError) throw uploadError;

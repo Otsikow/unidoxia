@@ -409,18 +409,16 @@ const UniversityDocumentRequestsPage = () => {
         .from(STORAGE_BUCKET)
         .upload(storagePath, file, {
           cacheControl: "3600",
-          upsert: true,
+          upsert: false,
         });
 
       if (uploadError) {
         throw uploadError;
       }
 
-      const { data: publicUrlData } = supabase.storage
-        .from(STORAGE_BUCKET)
-        .getPublicUrl(storagePath);
+      // Student documents are private; the saved location is opened through a
+      // private link, so no public link is stored.
 
-      const publicUrl = publicUrlData?.publicUrl ?? null;
 
       const updates: Database["public"]["Tables"]["document_requests"]["Update"] & {
         university_id?: string | null;
@@ -428,10 +426,7 @@ const UniversityDocumentRequestsPage = () => {
         status: "received",
       };
 
-      if (publicUrl) {
-        updates.document_url = publicUrl;
-        updates.storage_path = storagePath;
-      }
+      updates.storage_path = storagePath;
 
       const { error: updateError } = await supabase
         .from('document_requests')

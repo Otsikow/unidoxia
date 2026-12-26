@@ -157,15 +157,16 @@ describe("actual Tasks page inside the unified admin shell", () => {
     expect(screen.getByText("Tasks & Workflows")).toBeInTheDocument();
     expect(screen.getByRole("link", {name:"Open application #applicat"})).toHaveAttribute("href", "/admin/applications?application=application");
     expect(screen.getAllByText("Admin Control Centre")).toHaveLength(1);
-    await waitFor(() => expect(fake.channel).toHaveBeenCalledTimes(3));
-    expect(fake.channels.size).toBe(3);
+    // Three task subscriptions plus the admin menu's unread-message badge.
+    await waitFor(() => expect(fake.channel).toHaveBeenCalledTimes(4));
+    expect(fake.channels.size).toBe(4);
     await userEvent.click(
       screen.getAllByRole("button", { name: /Add task/ })[0],
     );
     expect(await screen.findByRole("dialog")).toHaveTextContent(
       "Create a manual task",
     );
-    expect(fake.channel).toHaveBeenCalledTimes(3);
+    expect(fake.channel).toHaveBeenCalledTimes(4);
   });
   it("still displays authorised tasks if realtime setup is unavailable", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});

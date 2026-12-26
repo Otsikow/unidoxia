@@ -91,6 +91,7 @@ export function SopTab({ studentId, onUpdate }: SopTabProps) {
           .from("student-documents")
           .upload(storagePath, blob, {
             cacheControl: "3600",
+            contentType: "text/plain",
             upsert: false,
           });
 
