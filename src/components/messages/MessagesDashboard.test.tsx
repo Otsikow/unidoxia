@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import MessagesDashboard from './MessagesDashboard';
 
-const state = vi.hoisted(() => ({ role: 'student', mobile: true, send: vi.fn(), unread: vi.fn() }));
+const state = vi.hoisted(() => ({ role: 'student', mobile: true, send: vi.fn(), unread: vi.fn(), unreadCounts: [0, 0, 0] }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ user: { id: 'me' }, profile: { id: 'me', role: state.role, tenant_id: 'tenant' }, loading: false }) }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => state.mobile }));
 vi.mock('@/hooks/usePresence', () => ({ usePresence: () => ({ getUserPresence: vi.fn(), isUserOnline: () => false }) }));
@@ -14,7 +14,11 @@ vi.mock('@/hooks/useMessages', async () => {
   return { useMessages: () => {
     const [currentConversation, setCurrentConversation] = useState<string | null>('chat');
     return {
-      conversations: [{ id: 'chat', title: 'Sample conversation', is_group: true, participants: [], metadata: {} }],
+      conversations: [
+        { id: 'chat', title: 'Sample conversation', is_group: true, participants: [], metadata: {}, unreadCount: state.unreadCounts[0] },
+        { id: 'unread-chat', title: 'Unread conversation', is_group: true, participants: [], metadata: {}, unreadCount: state.unreadCounts[1] },
+        { id: 'other-unread-chat', title: 'Other unread conversation', is_group: true, participants: [], metadata: {}, unreadCount: state.unreadCounts[2] },
+      ],
       currentConversation, setCurrentConversation, messages: [], typingUsers: [], loading: false, error: null,
       sendMessage: state.send, startTyping: noop, stopTyping: noop, getOrCreateConversation: noop,
       fetchConversations: noop, markConversationAsRead: noop, markConversationAsUnread: state.unread, retryPendingMessages: noop, getPendingMessageCount: () => 0,
@@ -28,11 +32,33 @@ vi.mock('@/lib/messaging/contactsService', () => ({
 vi.mock('./MessageInput', () => ({ MessageInput: ({ onSendMessage }: { onSendMessage: (payload: { content: string }) => void }) => <button onClick={() => onSendMessage({ content: 'Sample reply' })}>Send sample reply</button> }));
 beforeEach(() => {
   state.send.mockClear(); state.unread.mockClear();
+  state.unreadCounts = [0, 0, 0];
   Element.prototype.scrollTo = () => {};
   sessionStorage.clear();
 });
 const open = (url='/') => render(<MemoryRouter initialEntries={[url]}><MessagesDashboard /></MemoryRouter>);
 describe('shared messaging role access', () => {
+  it.each(['student', 'agent', 'staff', 'partner', 'admin'])('opens unread messages rather than the selected read chat for %s', (role) => {
+    state.role = role;
+    state.unreadCounts = [0, 2, 1];
+    for (const mobile of [true, false]) {
+      state.mobile = mobile;
+      const view = open('/student/messages?conversation=chat');
+      if (mobile) fireEvent.click(screen.getByRole('button', { name: 'Back to conversations' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Open unread messages (3 unread)' }));
+      expect(screen.getByRole('heading', { name: 'Unread conversation', level: 2 })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Send sample reply' }));
+      expect(state.send).toHaveBeenLastCalledWith('unread-chat', { content: 'Sample reply' });
+      if (mobile) fireEvent.click(screen.getByRole('button', { name: 'Back to conversations' }));
+      expect(screen.getByRole('heading', { name: 'Other unread conversation', level: 3 })).toBeInTheDocument();
+      view.unmount();
+    }
+  });
+  it('hides the unread shortcut when no messages need reading', () => {
+    state.mobile = false;
+    open();
+    expect(screen.queryByRole('button', { name: /Open unread messages/ })).not.toBeInTheDocument();
+  });
   it.each(['student', 'agent', 'staff', 'partner', 'admin'])('keeps replies available to %s on phones and desktop', (role) => {
     state.role = role;
     for (const mobile of [true, false]) {

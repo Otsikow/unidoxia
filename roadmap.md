@@ -1,3 +1,10 @@
+# Unread message shortcut
+
+- [x] Replace the non-interactive Messages unread indicator with a keyboard-accessible control opening the first unread conversation in inbox order; preserve other unread threads and existing read behaviour.
+- [x] Verify click and Enter navigation on phone and desktop using isolated responses; 13 focused tests cover five roles, multiple unread threads and no-unread state. Compilation passed.
+- [x] Read the shared student/staff/agent/admin/university inbox routes, conversation row badges, sidebar badges, bell/notification navigation and notification trigger source: existing message links remain connected; no live records or permissions changed.
+- [ ] Real-account acceptance and physical-device checks remain with Eric; no publishing.
+
 # Reliable messaging and unread notifications
 
 - [x] Correct administrator Messages entry; keep the communication centre available separately. Add previews, per-person unread counts, manual unread and navigation badges across student/agent/staff/admin/university layouts.

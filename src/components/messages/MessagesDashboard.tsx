@@ -14,7 +14,7 @@ import {
   type Conversation,
 } from "@/hooks/useMessages";
 import { usePresence } from "@/hooks/usePresence";
-import { Badge } from "@/components/ui/badge";
+import { Badge, badgeVariants } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -530,9 +530,23 @@ export default function MessagesDashboard() {
           </div>
         </div>
         {totalUnread > 0 && (
-          <Badge variant="destructive" className="px-3 py-1">
+          <button
+            type="button"
+            className={cn(badgeVariants({ variant: "destructive" }), "min-h-11 cursor-pointer px-3 py-1")}
+            aria-label={`Open unread messages (${totalUnread} unread)`}
+            onClick={() => {
+              const unreadConversation = conversations.find(conv => (conv.unreadCount || 0) > 0);
+              if (!unreadConversation) return;
+              setParams(previous => {
+                const next = new URLSearchParams(previous);
+                next.set("conversation", unreadConversation.id);
+                return next;
+              }, { replace: true });
+              handleSelectConversation(unreadConversation.id);
+            }}
+          >
             {totalUnread} unread
-          </Badge>
+          </button>
         )}
       </div>
       
