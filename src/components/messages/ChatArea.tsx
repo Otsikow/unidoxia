@@ -17,6 +17,7 @@ import { ArrowLeft, Loader2, FileText, AudioLines, Download, Play, MessageSquare
 import type { UserPresence } from '@/hooks/usePresence';
 import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { getConversationDisplayName } from '@/lib/messaging/conversationDisplay';
+import { useMessageAttachmentUrls } from '@/hooks/useMessageAttachmentUrls';
 
 interface ChatAreaProps {
   conversation: Conversation | null;
@@ -48,6 +49,7 @@ export function ChatArea({
   onMarkConversationRead,
 }: ChatAreaProps) {
   const { user } = useAuth();
+  const resolveAttachmentUrl = useMessageAttachmentUrls(messages);
 
   const messageListRef = useRef<HTMLDivElement>(null);
   const isAtBottomRef = useRef(true);
@@ -117,12 +119,36 @@ export function ChatArea({
       isOwn ? 'bg-primary/20' : 'bg-muted/50'
     );
 
+    const { url, pending } = resolveAttachmentUrl(attachment);
+
+    if (!url) {
+      return (
+        <div
+          key={attachment.id}
+          className={cn(baseClasses, 'flex min-w-0 max-w-full items-center gap-3 p-3')}
+          role="status"
+        >
+          {pending ? (
+            <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+          ) : (
+            <FileText className="h-4 w-4 shrink-0" />
+          )}
+          <div className="min-w-0">
+            <div className="truncate text-sm font-medium">{attachment.name || 'Attachment'}</div>
+            <div className={cn('text-xs', isOwn ? 'text-primary-foreground/70' : 'text-muted-foreground')}>
+              {pending ? 'Loading attachment…' : 'This attachment is no longer available.'}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     if (attachment.type === 'image') {
       return (
         <div key={attachment.id} className={cn(baseClasses, 'max-w-[280px]')}>
-          <a href={attachment.url} target="_blank" rel="noopener noreferrer" className="block">
+          <a href={url} target="_blank" rel="noopener noreferrer" className="block">
             <img
-              src={attachment.preview_url || attachment.url}
+              src={url}
               alt={attachment.name || 'Image attachment'}
               className="w-full h-auto max-h-[200px] object-cover rounded-lg hover:opacity-90 transition-opacity"
               loading="lazy"
@@ -148,7 +174,7 @@ export function ChatArea({
             controls
             preload="metadata"
           >
-            <source src={attachment.url} type={attachment.mime_type || 'video/mp4'} />
+            <source src={url} type={attachment.mime_type || 'video/mp4'} />
             Your browser does not support video playback.
           </video>
           {attachment.name && (
@@ -180,7 +206,7 @@ export function ChatArea({
             <span className="truncate">{attachment.name || 'Audio message'}</span>
           </div>
           <audio controls className="w-full h-8">
-            <source src={attachment.url} type={attachment.mime_type || 'audio/webm'} />
+            <source src={url} type={attachment.mime_type || 'audio/webm'} />
             Your browser does not support audio playback.
           </audio>
           {attachment.size && (
@@ -199,7 +225,7 @@ export function ChatArea({
     return (
       <a
         key={attachment.id}
-        href={attachment.url}
+        href={url}
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
@@ -472,6 +498,7 @@ export function ChatArea({
         onStartTyping={onStartTyping}
         onStopTyping={onStopTyping}
         disabled={loading}
+        conversationId={conversation?.id ?? null}
       />
       </div>
     </div>

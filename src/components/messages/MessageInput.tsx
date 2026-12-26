@@ -19,12 +19,22 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import type { MessageAttachment, SendMessagePayload } from '@/hooks/useMessages';
+import { primeAttachmentUrl } from '@/hooks/useMessageAttachmentUrls';
+import {
+  MESSAGE_ATTACHMENT_BUCKET,
+  MESSAGE_ATTACHMENT_MAX_BYTES,
+  buildAttachmentPath,
+  getFileExtension,
+  resolveAttachmentContentType,
+} from '@/lib/messaging/attachments';
 
 interface MessageInputProps {
   onSendMessage: (payload: SendMessagePayload) => void;
   onStartTyping: () => void;
   onStopTyping: () => void;
   disabled?: boolean;
+  /** Conversation the attachments belong to; files are stored privately under it. */
+  conversationId?: string | null;
 }
 
 const EMOJI_CATEGORIES = {
@@ -36,8 +46,8 @@ const EMOJI_CATEGORIES = {
 };
 
 const MAX_ATTACHMENTS = 10;
-const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
-const STORAGE_BUCKET = 'message-attachments';
+const MAX_FILE_SIZE_BYTES = MESSAGE_ATTACHMENT_MAX_BYTES;
+const STORAGE_BUCKET = MESSAGE_ATTACHMENT_BUCKET;
 const SUPPORTED_FILE_TYPES = 'image/*,video/*,audio/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.zip,.rar,.json';
 
 const createLocalAttachmentId = () =>
@@ -62,10 +72,10 @@ const formatDuration = (seconds: number) => {
   return `${mins}:${secs}`;
 };
 
-const deriveAttachmentType = (file: File): MessageAttachment['type'] => {
-  if (file.type.startsWith('image/')) return 'image';
-  if (file.type.startsWith('video/')) return 'video';
-  if (file.type.startsWith('audio/')) return 'audio';
+const deriveAttachmentType = (contentType: string): MessageAttachment['type'] => {
+  if (contentType.startsWith('image/')) return 'image';
+  if (contentType.startsWith('video/')) return 'video';
+  if (contentType.startsWith('audio/')) return 'audio';
   return 'file';
 };
 
@@ -73,7 +83,8 @@ export function MessageInput({
   onSendMessage,
   onStartTyping,
   onStopTyping,
-  disabled = false
+  disabled = false,
+  conversationId,
 }: MessageInputProps) {
   const { user } = useAuth();
   const [message, setMessage] = useState('');
@@ -113,13 +124,32 @@ export function MessageInput({
       return null;
     }
 
-    const type = deriveAttachmentType(file);
-    const extension = file.name.split('.').pop() || file.type.split('/')[1] || 'bin';
+    const contentType = resolveAttachmentContentType(file);
+    if (!contentType) {
+      toast({
+        title: 'File type not supported',
+        description: `"${file.name}" can't be attached. Try a PDF, Word, Excel or PowerPoint document, or a JPG or PNG image.`,
+        variant: 'destructive',
+      });
+      return null;
+    }
+
+    const type = deriveAttachmentType(contentType);
+    const extension = getFileExtension(file.name) || contentType.split('/')[1] || 'bin';
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-    const storagePath = `${user.id}/${fileName}`;
+    const storagePath = conversationId ? buildAttachmentPath(conversationId, user.id, fileName) : null;
+
+    if (!storagePath) {
+      toast({
+        title: 'Open a conversation first',
+        description: 'Send a first message in this conversation, then attach your file.',
+        variant: 'destructive',
+      });
+      return null;
+    }
 
     const { error: uploadError } = await supabase.storage.from(STORAGE_BUCKET).upload(storagePath, file, {
-      contentType: file.type || 'application/octet-stream',
+      contentType,
       upsert: false,
     });
 
@@ -127,42 +157,32 @@ export function MessageInput({
       console.error('Attachment upload error:', uploadError);
       toast({
         title: 'Upload failed',
-        description: uploadError.message || 'Unable to upload the selected file.',
+        description: `"${file.name}" could not be attached. Please check your connection and try again.`,
         variant: 'destructive',
       });
       return null;
     }
 
-    const { data: publicUrlData } = supabase
-      .storage
-      .from(STORAGE_BUCKET)
-      .getPublicUrl(storagePath);
-
-    if (!publicUrlData?.publicUrl) {
-      console.error('Failed to get public URL for file');
-      toast({
-        title: 'Upload failed',
-        description: 'Could not retrieve the uploaded file.',
-        variant: 'destructive',
-      });
-      return null;
-    }
+    // The file is private: show the sender a local preview now, and let the
+    // conversation open it through a participant-only link afterwards.
+    const localUrl = URL.createObjectURL(file);
+    primeAttachmentUrl(storagePath, localUrl);
 
     return {
       id: createLocalAttachmentId(),
       type,
-      url: publicUrlData.publicUrl,
+      url: localUrl,
       name: file.name,
       size: file.size,
-      mime_type: file.type,
-      preview_url: type === 'image' || type === 'video' ? publicUrlData.publicUrl : undefined,
+      mime_type: contentType,
+      preview_url: type === 'image' || type === 'video' ? localUrl : undefined,
       storage_path: storagePath,
       meta: {
         storagePath,
         originalName: file.name,
       },
     };
-  }, [toast, user?.id]);
+  }, [conversationId, toast, user?.id]);
 
   useEffect(() => {
     // Cleanup typing timeout and notify stop typing on unmount
@@ -387,7 +407,10 @@ export function MessageInput({
 
     onSendMessage({
       content: hasText ? trimmed : '',
-      attachments,
+      // Local preview links only work on this device, so they are not saved.
+      attachments: attachments.map((attachment) =>
+        attachment.storage_path ? { ...attachment, url: '', preview_url: null } : attachment,
+      ),
       messageType: inferredMessageType(),
     });
 
