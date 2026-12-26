@@ -9,6 +9,7 @@ vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
 const state = vi.hoisted(() => ({ role: 'student', order: [] as string[] }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ profile: { full_name: 'Sample student' }, signOut: vi.fn() }) }));
 vi.mock('@/hooks/useUserRoles', () => ({ useUserRoles: () => ({ primaryRole: state.role, loading: false }) }));
+vi.mock('@/hooks/useMessageUnreadCount', () => ({ useMessageUnreadCount: () => 0 }));
 vi.mock('@/hooks/useNotifications', () => ({ useNotifications: () => ({ unreadCount: 0 }) }));
 vi.mock('@/hooks/useDashboardNavPreferences', () => ({ useDashboardNavPreferences: () => ({ savedOrder: state.order, saveOrder: vi.fn(), resetToDefault: vi.fn(), isSaving: false }) }));
 

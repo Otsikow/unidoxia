@@ -436,8 +436,7 @@ export function useMessages() {
       .order("last_message_at", { ascending: false, nullsFirst: false });
 
     if (baseError) {
-      console.error("Failed to fetch conversations:", baseError);
-      return [];
+      throw baseError;
     }
 
     const { data: parts, error: partsError } = await supabase
@@ -446,8 +445,7 @@ export function useMessages() {
       .in("conversation_id", ids);
 
     if (partsError) {
-      console.error("Failed to fetch participants:", partsError);
-      return [];
+      throw partsError;
     }
 
     const userIds = Array.from(new Set((parts ?? []).map((p: any) => p.user_id)));
@@ -458,8 +456,7 @@ export function useMessages() {
       .in("id", userIds);
 
     if (profilesError) {
-      console.error("Failed to fetch profiles:", profilesError);
-      return [];
+      throw profilesError;
     }
 
     const profileMap = new Map<string, any>((profiles ?? []).map((p: any) => [p.id, p]));
@@ -509,7 +506,7 @@ export function useMessages() {
 
   const setCurrentConversation = useCallback(async (id: string | null) => {
     setCurrentConversationState(id);
-    
+    setMessages([]);
     if (!id) {
       setMessages([]);
       return;
@@ -873,13 +870,13 @@ export function useMessages() {
         if (inserted) {
           setMessagesById((prev) => {
             const updated = (prev[conversationId] ?? []).map((m) =>
-              m.id === optimistic.id ? { ...optimistic, ...inserted, delivery_state: "sent" as const } : m
+              m.id === optimistic.id ? { ...optimistic, id: inserted.id, created_at: inserted.created_at, delivery_state: "sent" as const } : m
             );
             messagesRef.current = { ...prev, [conversationId]: updated };
             return messagesRef.current;
           });
           setMessages((prev) =>
-            prev.map((m) => (m.id === optimistic.id ? { ...optimistic, ...inserted, delivery_state: "sent" as const } : m))
+            prev.map((m) => (m.id === optimistic.id ? { ...optimistic, id: inserted.id, created_at: inserted.created_at, delivery_state: "sent" as const } : m))
           );
         }
 
