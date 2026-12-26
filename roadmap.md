@@ -1,3 +1,8 @@
+# Hide payment plans
+
+- [x] Hide the “Choose Your Study Abroad Plan” page; old /pricing links return to the homepage without showing plan selection. Leave payment records and unrelated payment tools unchanged.
+- [x] Browser checks at 390, 695 and 1280px confirm /pricing opens the homepage without plan selection, including after reload; compilation passed. No publishing or payment-data changes.
+
 # Instant student document review updates
 
 - [x] Rule: students see saved document approval or rejection on an open screen without refreshing; internal approval still must not imply university verification.

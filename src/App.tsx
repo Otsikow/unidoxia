@@ -269,7 +269,6 @@ const StudentPaymentsPage = lazyWithErrorHandling(() =>
 const StudentCheckout = lazyWithErrorHandling(() =>
   import("./pages/student/Checkout")
 );
-const Pricing = lazyWithErrorHandling(() => import("./pages/Pricing"));
 
 /* ==========================================================================
    LAZY IMPORTS — ADMIN
@@ -667,8 +666,8 @@ const App = () => {
                         <Route path="/scholarships/archive" element={<PublicLayout><ScholarshipArchive /></PublicLayout>} />
                         <Route path="/scholarships/:slug" element={<PublicLayout><ScholarshipDetail /></PublicLayout>} />
 
-                        {/* Pricing */}
-                        <Route path="/pricing" element={<PublicLayout><Pricing /></PublicLayout>} />
+                        {/* Retired payment-plan page: keep old links safe without offering plans. */}
+                        <Route path="/pricing" element={<Navigate to="/" replace />} />
 
 
                         {/* Visa information */}
