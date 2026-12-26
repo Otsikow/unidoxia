@@ -1,3 +1,12 @@
+# Document review attribution
+
+- [x] Rule: a UniDoxia agent/staff review must never be presented as university verification; missing reviewer details must not imply university approval.
+- [x] Correct student Documents labels using explicit reviewer identity and role; distinguish internal approval and confirmed university review without changing saved decisions or permissions.
+- [x] Read other paths: AdminStudentDetail, StudentProfileSheet and AdminDashboard internal approval actions/labels; staff application document workspace; NewApplication document metadata and upload/review steps; university ApplicationReviewDialog/useExtendedApplication and document-request screens; agent student tools; student placement/readiness and admin queues. These use internal approval, generic verification, readiness, or request status—not false university verification. No additional edits required.
+- [x] Read send-application-update and get-document-url function source: team review and access checking do not attribute internal verification to a university. Read the live partner_review_student_document definition: records reviewer identity; accepts staff or authorised partner review, so its verification flag alone does not prove university review. Live student_documents has no custom triggers; no background document notification trigger to change.
+- [x] Passed 22 focused tests and three phone/tablet/desktop browser checks including reload with isolated internal and university review examples; compilation passed.
+- [ ] Physical-phone and real-account acceptance remain unverified; no frontend publishing, live record changes or permission changes.
+
 # Study-gap history saving
 
 - [x] Rule: after entering a study-gap period, students must have a clear, reachable save action and know whether it saved.

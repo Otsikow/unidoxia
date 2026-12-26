@@ -34,6 +34,20 @@ beforeEach(() => {
 const photo = new File(['image'], 'passport.jpg', { type: 'image/jpeg' });
 
 describe('student dashboard uploads', () => {
+  it('displays internal approval separately from university verification', async () => {
+    api.list.mockResolvedValue({ data: [{
+      id: 'approved', document_type: 'passport', file_name: 'passport.pdf',
+      storage_path: 'student-id/passport.pdf', file_size: 10,
+      verified_status: 'verified', admin_review_status: 'ready_for_university_review',
+      admin_reviewed_by: 'agent-id', verified_by: 'agent-id', reviewer: { role: 'agent' },
+      created_at: '2026-12-26',
+    }], error: null });
+    render(<MemoryRouter><Documents /></MemoryRouter>);
+    expect(await screen.findByText('Approved by UniDoxia')).toBeInTheDocument();
+    expect(screen.getByText('University verification has not been confirmed.')).toBeInTheDocument();
+    expect(screen.queryByText('Verified by University')).not.toBeInTheDocument();
+  });
+
   it('accepts an upload with incomplete profile details and clears the selected file after saving', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter initialEntries={['/student/documents?upload=passport']}><Documents /></MemoryRouter>);
