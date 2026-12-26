@@ -29,6 +29,7 @@ import { Badge } from "@/components/ui/badge";
 
 import { useToast } from "@/hooks/use-toast";
 import { useStudentRecord } from "@/hooks/useStudentRecord";
+import { useStudentDocumentUpdates } from "@/hooks/useStudentDocumentUpdates";
 import { validateFileUpload } from "@/lib/fileUpload";
 import { DOCUMENT_UPLOAD_VALIDATION, saveStudentDocument, uploadVerifiedDocument } from "@/lib/documentUpload";
 import { logError, formatErrorForToast } from "@/lib/errorUtils";
@@ -130,6 +131,7 @@ export default function Documents() {
   const fileInputsRef = useRef<Record<string, HTMLInputElement | null>>({});
   const manualFileInputRef = useRef<HTMLInputElement | null>(null);
   const pendingSelectionRef = useRef<{ type: string; replacement?: StudentDocument } | null>(null);
+  const documentLoadVersion = useRef(0);
   const outstandingFileInputRef = useRef<HTMLInputElement | null>(null);
   const [pendingDocType, setPendingDocType] = useState<string | null>(null);
 
@@ -155,6 +157,7 @@ export default function Documents() {
 
   const loadDocuments = useCallback(
     async (id: string, initialLoad = false) => {
+      const version = ++documentLoadVersion.current;
       try {
         if (initialLoad) setLoading(true);
 
@@ -165,16 +168,20 @@ export default function Documents() {
           .order("created_at", { ascending: false });
 
         if (error) throw error;
-        setDocuments((data ?? []) as StudentDocument[]);
+        if (version === documentLoadVersion.current) setDocuments((data ?? []) as StudentDocument[]);
       } catch (err) {
         logError(err, "Documents.loadDocuments");
         toast(formatErrorForToast(err, "Failed to load documents"));
       } finally {
-        setLoading(false);
+        if (version === documentLoadVersion.current) setLoading(false);
       }
     },
     [toast]
   );
+
+  useStudentDocumentUpdates(studentRecord?.id, () => {
+    if (studentRecord?.id) return loadDocuments(studentRecord.id);
+  });
 
   useEffect(() => {
     if (isLoading) return;

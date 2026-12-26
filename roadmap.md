@@ -1,3 +1,13 @@
+# Instant student document review updates
+
+- [x] Rule: students see saved document approval or rejection on an open screen without refreshing; internal approval still must not imply university verification.
+- [x] Enable student_documents live events with existing RLS unchanged; no review records, grants or policies were modified.
+- [x] Add scoped INSERT/UPDATE refresh, burst coalescing, reconnect/focus/online recovery, fallback checks only when live updates fail, and cleanup. Re-fetch authorised rows rather than trusting event payloads. Prevent older requests from overwriting newer approvals.
+- [x] Audit student Documents and staff-led NewApplication document metadata; connect both to live refresh. StudentOnboarding already subscribes and now receives events through the enabled publication. StudentProfile/registration/placement and SOP screens show completeness, uploads or saved statements, not review decisions; no status-display changes needed there.
+- [x] Read review actions in AdminStudentDetail, StudentProfileSheet and AdminDashboard, and the live partner_review_student_document definition: they save decisions directly; no queued approval job delays the write. University review dialog saves directly too. No additional background job changes needed. Existing reviewer-side refreshes remain unchanged.
+- [x] Three isolated phone/tablet/desktop browser checks receive actual WebSocket-format review events and change pending → approved → rejected without navigation/reload. All 37 focused update/review/upload tests and compilation passed.
+- [ ] End-to-end delivery between real reviewer/student accounts and physical-phone acceptance remain unverified. The live-event publication is active on Lovable Cloud; frontend updates are preview-only, with no publishing.
+
 # Document review attribution
 
 - [x] Rule: a UniDoxia agent/staff review must never be presented as university verification; missing reviewer details must not imply university approval.

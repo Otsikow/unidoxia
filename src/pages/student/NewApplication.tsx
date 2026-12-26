@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { useToast } from '@/hooks/use-toast';
+import { useStudentDocumentUpdates } from '@/hooks/useStudentDocumentUpdates';
 import { getErrorMessage, logError, formatErrorForToast } from '@/lib/errorUtils';
 import { toValidUuidOrNull } from '@/lib/validation';
 import BackButton from '@/components/BackButton';
@@ -483,6 +484,10 @@ export default function NewApplication() {
     },
     [mapStudentDocuments],
   );
+
+  useStudentDocumentUpdates(studentId, () => {
+    if (studentId) return loadStudentDocuments(studentId);
+  });
 
   // Fetch student data and pre-fill personal info
   const fetchStudentData = useCallback(async () => {

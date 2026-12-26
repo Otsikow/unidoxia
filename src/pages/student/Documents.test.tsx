@@ -7,6 +7,7 @@ import Documents from './Documents';
 const api = vi.hoisted(() => ({
   student: { id: 'student-id', coursefinder_fields_required: true },
   list: vi.fn(), upload: vi.fn(), save: vi.fn(), toast: vi.fn(),
+  channel: vi.fn(), removeChannel: vi.fn(), update: undefined as undefined | (() => void),
 }));
 vi.mock('@/hooks/useStudentRecord', () => ({
   useStudentRecord: () => ({ data: api.student, isLoading: false, error: null }),
@@ -14,7 +15,10 @@ vi.mock('@/hooks/useStudentRecord', () => ({
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ profile: null }) }));
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: api.toast }) }));
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: () => ({ select: () => ({ eq: () => ({ order: api.list }) }) }) },
+  supabase: {
+    from: () => ({ select: () => ({ eq: () => ({ order: api.list }) }) }),
+    channel: api.channel, removeChannel: api.removeChannel,
+  },
 }));
 vi.mock('@/lib/documentUpload', async (original) => ({
   ...await original<typeof import('@/lib/documentUpload')>(),
@@ -28,12 +32,61 @@ vi.mock('@/lib/fileUpload', () => ({
 
 beforeEach(() => {
   vi.resetAllMocks();
+  api.update = undefined;
   api.list.mockResolvedValue({ data: [], error: null });
+  api.removeChannel.mockResolvedValue('ok');
+  api.channel.mockImplementation(() => {
+    const channel = {
+      on: vi.fn((_event, filter, callback) => {
+        if (filter.event === 'UPDATE') api.update = callback;
+        return channel;
+      }),
+      subscribe: vi.fn(() => channel),
+    };
+    return channel;
+  });
 });
 
 const photo = new File(['image'], 'passport.jpg', { type: 'image/jpeg' });
 
 describe('student dashboard uploads', () => {
+  it('does not let an older pending request overwrite a newer approval', async () => {
+    let finishOldRequest: (value: unknown) => void;
+    const pending = { id: 'race', document_type: 'passport', file_name: 'race.pdf',
+      storage_path: 'student-id/race.pdf', file_size: 10, created_at: '2026-12-26',
+      verified_status: 'pending', admin_review_status: 'awaiting_admin_review' };
+    api.list.mockReturnValueOnce(new Promise(resolve => { finishOldRequest = resolve; }));
+    render(<MemoryRouter><Documents /></MemoryRouter>);
+    await waitFor(() => expect(api.update).toBeTypeOf('function'));
+    api.list.mockResolvedValue({ data: [{ ...pending,
+      verified_status: 'verified', admin_review_status: 'ready_for_university_review',
+    }], error: null });
+    api.update?.();
+    expect(await screen.findByText('Approved by UniDoxia')).toBeInTheDocument();
+    finishOldRequest!({ data: [pending], error: null });
+    await waitFor(() => expect(screen.queryByText('Pending UniDoxia Review')).not.toBeInTheDocument());
+    expect(screen.getByText('Approved by UniDoxia')).toBeInTheDocument();
+  });
+
+  it('updates an open student screen when a reviewer approves a document, without reload', async () => {
+    const pending = {
+      id: 'live-doc', document_type: 'passport', file_name: 'live.pdf',
+      storage_path: 'student-id/live.pdf', file_size: 10, created_at: '2026-12-26',
+      verified_status: 'pending', admin_review_status: 'awaiting_admin_review',
+    };
+    api.list.mockResolvedValue({ data: [pending], error: null });
+    render(<MemoryRouter><Documents /></MemoryRouter>);
+    expect(await screen.findByText('Pending UniDoxia Review')).toBeInTheDocument();
+    api.list.mockResolvedValue({ data: [{ ...pending,
+      verified_status: 'verified', admin_review_status: 'ready_for_university_review',
+      verified_by: 'agent', admin_reviewed_by: 'agent', reviewer: { role: 'agent' },
+    }], error: null });
+    api.update?.();
+    expect(await screen.findByText('Approved by UniDoxia')).toBeInTheDocument();
+    expect(screen.queryByText('Pending UniDoxia Review')).not.toBeInTheDocument();
+    expect(screen.queryByText('Verified by University')).not.toBeInTheDocument();
+  });
+
   it('displays internal approval separately from university verification', async () => {
     api.list.mockResolvedValue({ data: [{
       id: 'approved', document_type: 'passport', file_name: 'passport.pdf',
