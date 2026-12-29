@@ -141,7 +141,7 @@ function homeEditorialPhoto(image, alt, widths = [640, 1100], ratio = 1.6) {
 
 function homePartnershipHtml() {
   return `<section class="udx-section udx-partnerships" aria-labelledby="partnerships-title"><div class="udx-wrap">
-    <div class="udx-section-head"><div><p class="udx-kicker">Work with UniDoxia</p><h2 id="partnerships-title">Recruit students with UniDoxia</h2></div><p>We welcome enquiries from education agents, universities and colleges interested in recruiting students from Africa.</p></div>
+    <div class="udx-section-head"><div><p class="udx-kicker">Work with UniDoxia</p><h2 id="partnerships-title">Recruit students with UniDoxia</h2></div><p>We welcome enquiries from education agents, universities and colleges interested in recruiting international students.</p></div>
     <div class="udx-partnership-grid">${homePartnerships.map(p => `<article>${homeEditorialPhoto(p.image, p.alt)}<div class="udx-partnership-copy"><p class="udx-partnership-audience">${esc(p.audience)}</p><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><a class="udx-text-link" href="${p.href}">${esc(p.label)} ↗</a></div></article>`).join('')}</div>
   </div></section>`;
 }
@@ -155,7 +155,7 @@ function homeSocialHtml() {
 
 function homeFooterHtml() {
   const icon = name => renderToStaticMarkup(createElement(homeFooterIcons[name], { size: 16, strokeWidth: 1.6, 'aria-hidden': true }));
-  return `<div class="udx-footer-grid"><div class="udx-footer-about"><a class="udx-brand" href="/" aria-label="UniDoxia home"><img src="/home/logo.webp" width="40" height="40" alt="">UniDoxia</a><p>Personalised university matching and admissions support for students from Africa.</p><a href="mailto:${esc(business.email)}">${icon('mail')}<span>${esc(business.email)}</span></a>${homeSocialHtml()}</div>${homeFooterGroups.map(({ title, links }) => `<div><h2>${esc(title)}</h2><ul>${links.map(({ label, href, icon: name }) => `<li><a href="${esc(href)}">${icon(name)}<span>${esc(label)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
+  return `<div class="udx-footer-grid"><div class="udx-footer-about"><a class="udx-brand" href="/" aria-label="UniDoxia home"><img src="/home/logo.webp" width="40" height="40" alt="">UniDoxia</a><p>Personalised university matching and admissions support for international students worldwide.</p><a href="mailto:${esc(business.email)}">${icon('mail')}<span>${esc(business.email)}</span></a>${homeSocialHtml()}</div>${homeFooterGroups.map(({ title, links }) => `<div><h2>${esc(title)}</h2><ul>${links.map(({ label, href, icon: name }) => `<li><a href="${esc(href)}">${icon(name)}<span>${esc(label)}</span></a></li>`).join('')}</ul></div>`).join('')}</div>`;
 }
 
 

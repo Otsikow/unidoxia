@@ -63,7 +63,7 @@ export const EDITORIAL_SCHOLARSHIPS: Scholarship[] = [
       "https://www.chevening.org/resource-hub/guidance/eligibility/",
       "https://www.chevening.org/faqs/what-does-a-chevening-scholarship-cover/",
     ],
-    tags: ["uk", "fully-funded", "masters", "leadership", "africa-eligible"],
+    tags: ["uk", "fully-funded", "masters", "leadership"],
     aiScore: 96,
     languageSupport: ["English"],
     verified: true,

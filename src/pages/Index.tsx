@@ -46,7 +46,7 @@ function HomeFooter() {
         <div className="udx-footer-grid">
           <div className="udx-footer-about">
             <div className="udx-footer-brand"><HomeBrand /><ThemeToggle className="motion-reduce:transform-none motion-reduce:transition-none" /></div>
-            <p>Personalised university matching and admissions support for students from Africa.</p>
+            <p>Personalised university matching and admissions support for international students worldwide.</p>
             <a href={`mailto:${business.email}`}><Mail size={16} strokeWidth={1.6} aria-hidden="true" /><span>{business.email}</span></a>
             <HomeSocials />
           </div>
