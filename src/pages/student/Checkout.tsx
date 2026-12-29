@@ -77,7 +77,7 @@ export default function Checkout() {
     setIsProcessing(true);
 
     try {
-      window.location.href = await startStudentCheckout(plan.id, window.location.origin, `/student/checkout?plan=${plan.id}&payment=cancelled`);
+      window.location.href = await startStudentCheckout(plan.id, window.location.origin, `/student/checkout?plan=${plan.id}&payment=cancelled`, isConfirmed);
     } catch {
       setCheckoutError(CHECKOUT_UNAVAILABLE);
       toast({title:'Payment unavailable', description:CHECKOUT_UNAVAILABLE, variant:'destructive'});

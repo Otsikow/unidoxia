@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,7 +10,6 @@ import {
   X, 
   Shield, 
   CreditCard, 
-  Loader2,
   Zap,
   Users,
   FileCheck,
@@ -21,8 +20,6 @@ import {
 import { SEO } from '@/components/SEO';
 import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
-import { startStudentCheckout, CHECKOUT_UNAVAILABLE } from '@/lib/studentCheckout';
-import { Alert, AlertDescription } from '@/components/ui/alert';
 import { CONSUMER_REFUND_ANSWER } from '@/legal/refundCopy';
 import { 
   PRICING_PLANS, 
@@ -39,10 +36,6 @@ export default function Pricing() {
   const { toast } = useToast();
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
-  const [loadingPlan, setLoadingPlan] = useState<StudentPlanType | null>(null);
-
-  const [checkoutError, setCheckoutError] = useState<string | null>(null);
-  const checkoutInFlight = useRef(false);
 
   // Check for payment status from URL
   const paymentStatus = searchParams.get('payment');
@@ -84,20 +77,7 @@ export default function Pricing() {
       return;
     }
 
-    if (checkoutInFlight.current) return;
-    checkoutInFlight.current = true;
-    setCheckoutError(null);
-    setLoadingPlan(planId);
-
-    try {
-      window.location.href = await startStudentCheckout(planId, window.location.origin, '/pricing?payment=cancelled');
-    } catch {
-      setCheckoutError(CHECKOUT_UNAVAILABLE);
-      toast({title:'Payment unavailable', description:CHECKOUT_UNAVAILABLE, variant:'destructive'});
-    } finally {
-      checkoutInFlight.current = false;
-      setLoadingPlan(null);
-    }
+    navigate(`/student/checkout?plan=${planId}`);
   };
 
   return (
@@ -134,7 +114,6 @@ export default function Pricing() {
         </div>
 
         {/* Pricing Cards */}
-        {checkoutError && <Alert variant="destructive" className="max-w-4xl mx-auto mb-6"><AlertDescription>{checkoutError}</AlertDescription></Alert>}
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
           {PRICING_PLANS.map((plan) => (
             <Card 
@@ -219,14 +198,8 @@ export default function Pricing() {
                   variant={plan.isPopular ? 'default' : 'outline'}
                   size="lg"
                   onClick={() => handleSelectPlan(plan.id)}
-                  disabled={loadingPlan === plan.id}
                 >
-                  {loadingPlan === plan.id ? (
-                    <>
-                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                      Processing...
-                    </>
-                  ) : plan.price === 0 ? (
+                  {plan.price === 0 ? (
                     'Get Started Free'
                   ) : (
                     <>
@@ -386,13 +359,8 @@ export default function Pricing() {
             <Button 
               size="lg" 
               onClick={() => handleSelectPlan('agent_supported')}
-              disabled={loadingPlan === 'agent_supported'}
             >
-              {loadingPlan === 'agent_supported' ? (
-                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-              ) : (
-                <Users className="h-4 w-4 mr-2" />
-              )}
+              <Users className="h-4 w-4 mr-2" />
               Get Agent Support, $200
             </Button>
           </div>

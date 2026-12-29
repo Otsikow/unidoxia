@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.8";
 import Stripe from "https://esm.sh/stripe@14.21.0?target=deno";
+import { paymentConfirmationEmailHtml } from "../_shared/paymentConfirmationEmail.ts";
 
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
@@ -161,6 +162,10 @@ serve(async (req) => {
           ? session.payment_intent 
           : session.payment_intent?.id;
 
+        const startWorkRequested = session.metadata?.start_work_requested === "true";
+        const startWorkRequestedAt = session.metadata?.start_work_requested_at || null;
+        const startWorkWordingVersion = session.metadata?.start_work_wording_version || "2026-12-29-u1";
+
         // Record payment with tenant_id
         const { data: payment, error: paymentError } = await supabase
           .from("payments")
@@ -171,11 +176,17 @@ serve(async (req) => {
             status: "succeeded",
             purpose: "plan_upgrade",
             stripe_payment_intent: paymentIntentId,
+            start_work_requested: startWorkRequested,
+            start_work_requested_at: startWorkRequestedAt,
+            start_work_wording_version: startWorkWordingVersion,
             metadata: {
               plan_code: planCode,
               session_id: session.id,
               customer_email: session.customer_email,
               student_id: studentId,
+              start_work_requested: startWorkRequested,
+              start_work_requested_at: startWorkRequestedAt,
+              start_work_wording_version: startWorkWordingVersion,
             },
           })
           .select("id")
@@ -275,6 +286,40 @@ serve(async (req) => {
           }
         } catch (notifyError) {
           console.error("Failed to send admin payment notification email", notifyError);
+        }
+
+        try {
+          const studentEmail = session.customer_email || session.customer_details?.email;
+          if (studentEmail) {
+            const { data: studentData } = await supabase
+              .from("students")
+              .select("legal_name, preferred_name, profile_id")
+              .eq("id", studentId)
+              .single();
+            let studentName = studentData?.legal_name || studentData?.preferred_name || "Student";
+            if (studentData?.profile_id) {
+              const { data: profileData } = await supabase
+                .from("profiles")
+                .select("full_name")
+                .eq("id", studentData.profile_id)
+                .single();
+              if (profileData?.full_name) studentName = profileData.full_name;
+            }
+            const amountDisplay = `${currency} ${(amountCents / 100).toFixed(2)}`;
+            await sendEmail(
+              [studentEmail],
+              "Your UniDoxia payment confirmation",
+              paymentConfirmationEmailHtml({
+                studentName,
+                amountDisplay,
+                startWorkRequested,
+                startWorkRequestedAt,
+                wordingVersion: startWorkWordingVersion,
+              }),
+            );
+          }
+        } catch (studentNotifyError) {
+          console.error("Failed to send student payment confirmation email", studentNotifyError);
         }
 
         break;

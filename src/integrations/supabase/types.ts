@@ -2402,6 +2402,9 @@ export type Database = {
           metadata: Json | null
           purpose: Database["public"]["Enums"]["payment_purpose"]
           receipt_url: string | null
+          start_work_requested: boolean | null
+          start_work_requested_at: string | null
+          start_work_wording_version: string | null
           status: Database["public"]["Enums"]["payment_status"] | null
           stripe_payment_intent: string | null
           tenant_id: string
@@ -2417,6 +2420,9 @@ export type Database = {
           metadata?: Json | null
           purpose: Database["public"]["Enums"]["payment_purpose"]
           receipt_url?: string | null
+          start_work_requested?: boolean | null
+          start_work_requested_at?: string | null
+          start_work_wording_version?: string | null
           status?: Database["public"]["Enums"]["payment_status"] | null
           stripe_payment_intent?: string | null
           tenant_id: string
@@ -2431,6 +2437,9 @@ export type Database = {
           metadata?: Json | null
           purpose?: Database["public"]["Enums"]["payment_purpose"]
           receipt_url?: string | null
+          start_work_requested?: boolean | null
+          start_work_requested_at?: string | null
+          start_work_wording_version?: string | null
           status?: Database["public"]["Enums"]["payment_status"] | null
           stripe_payment_intent?: string | null
           tenant_id?: string
