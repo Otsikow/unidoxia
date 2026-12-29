@@ -57,6 +57,15 @@ export const restrictedToAfricanApplicants = (nationalities: string[], eligibili
   return /\b(restricted to african|african applicants only|only african applicants|only for african)\b/i.test(eligibilityText);
 };
 
+export const applyRestrictedAfricanStudentsTag = (scholarship: Scholarship): Scholarship => {
+  const nationalities = scholarship.eligibility?.nationality ?? [];
+  const eligibilityText = `${scholarship.title ?? ""} ${scholarship.eligibilitySummary ?? ""} ${scholarship.eligibility?.notes ?? ""}`;
+  const restricted = restrictedToAfricanApplicants(nationalities, eligibilityText);
+  const tags = (scholarship.tags ?? []).filter((tag) => tag.trim().toLowerCase() !== "african students");
+  if (restricted) tags.push("African students");
+  return { ...scholarship, tags };
+};
+
 const mapScholarshipRow = (row: SupabaseScholarshipRow): Scholarship => {
   const r = row as any;
   const fallbackAward = formatAmountFromCents(row.amount_cents, row.currency);
@@ -149,7 +158,7 @@ const fetchScholarships = async (
     });
 
     if (!error && data?.results?.length) {
-      return data.results;
+      return data.results.map(applyRestrictedAfricanStudentsTag);
     }
   } catch (edgeError) {
     console.warn("Scholarship edge search failed, falling back to Supabase query", edgeError);

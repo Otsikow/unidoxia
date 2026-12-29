@@ -49,7 +49,7 @@ BEGIN
 
 <h2>United Kingdom: the student visa brake remains in force</h2>
 <p>The UK government's visa brake continues to affect overseas Student visa applications from nationals of <strong>Afghanistan, Cameroon, Myanmar and Sudan</strong>. The Home Office states that qualifying Student visa applications submitted from outside the UK on or after 26 March 2026 are refused while the brake remains in place. The restriction is based on nationality, so submitting the application from another country does not avoid the rule.</p>
-<p>For UniDoxia's African student community, the most significant impact is on prospective students from <strong>Cameroon and Sudan</strong>. Students in these countries should not make UK university deposit or visa decisions based on outdated social-media information.</p>
+<p>For UniDoxia's international student community, the most significant impact is on prospective students from <strong>Cameroon and Sudan</strong>. Students in these countries should not make UK university deposit or visa decisions based on outdated social-media information.</p>
 <p><a href="https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system" target="_blank" rel="noopener noreferrer">Check the official UK Home Office visa-brake guidance</a>.</p>
 
 <h2>United Kingdom: universities face tighter sponsor compliance</h2>
