@@ -47,6 +47,16 @@ const formatAmountFromCents = (amount?: number | null, currency?: string | null)
   return currency ? `${currency} ${formatted}` : formatted;
 };
 
+const AFRICAN_APPLICANT_LABELS = new Set(["african", "african countries", "african nations", "africa"]);
+
+export const restrictedToAfricanApplicants = (nationalities: string[], eligibilityText = "") => {
+  const labels = nationalities.map((value) => value.trim().toLowerCase()).filter(Boolean);
+  if (labels.length > 0 && labels.every((label) => AFRICAN_APPLICANT_LABELS.has(label))) {
+    return true;
+  }
+  return /\b(restricted to african|african applicants only|only african applicants|only for african)\b/i.test(eligibilityText);
+};
+
 const mapScholarshipRow = (row: SupabaseScholarshipRow): Scholarship => {
   const r = row as any;
   const fallbackAward = formatAmountFromCents(row.amount_cents, row.currency);
@@ -70,7 +80,9 @@ const mapScholarshipRow = (row: SupabaseScholarshipRow): Scholarship => {
 
   const tags = [
     ...subjectAreas.slice(0, 3),
-    r.african_students_eligible ? "African students" : null,
+    restrictedToAfricanApplicants(nationalities, `${r.title ?? ""} ${r.summary ?? ""} ${r.eligibility_summary ?? ""}`)
+      ? "African students"
+      : null,
     r.funding_type ?? null,
   ].filter(Boolean) as string[];
 

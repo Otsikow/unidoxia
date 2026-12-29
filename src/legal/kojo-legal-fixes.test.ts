@@ -108,4 +108,18 @@ describe("Kojo 29 December 2026 legal copy", () => {
     expect(read("scripts/prerender-static-pages.mjs")).toContain("Planning your move");
     expect(read("scripts/prerender-static-pages.mjs")).not.toContain("Planning from Africa");
   });
+
+  it("uses worldwide homepage and partnership wording", () => {
+    expect(read("src/lib/homepage.mjs")).toContain('homeEyebrow = "For students worldwide"');
+    expect(read("src/pages/Index.tsx")).toContain("for international students worldwide.");
+    expect(read("scripts/first-paint.mjs")).toContain("for international students worldwide.");
+    expect(read("src/lib/homeEditorial.mjs")).toContain("Recruit international students.");
+    expect(read("src/components/landing/HomePartnerships.tsx")).toContain("recruiting international students");
+    expect(read("scripts/first-paint.mjs")).toContain("recruiting international students");
+    expect(read("src/lib/homepage.mjs")).not.toContain("For students from Africa");
+    expect(read("src/pages/Index.tsx")).not.toContain("students from Africa");
+    expect(read("src/data/scholarshipsEditorial.ts")).not.toContain("africa-eligible");
+    expect(read("public/share/chevening-scholarships-2027-28-application-checks.html")).not.toContain("African graduate");
+    expect(read("public/share/uk-student-visa-brake-2026-cameroon-sudan.html")).not.toContain("African students");
+  });
 });

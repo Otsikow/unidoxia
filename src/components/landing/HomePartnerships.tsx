@@ -9,7 +9,7 @@ export function HomePartnerships() {
       <div className="udx-wrap">
         <div className="udx-section-head">
           <div><p className="udx-kicker">Work with UniDoxia</p><h2 id="partnerships-title">Recruit students with UniDoxia</h2></div>
-          <p>We welcome enquiries from education agents, universities and colleges interested in recruiting students from Africa.</p>
+          <p>We welcome enquiries from education agents, universities and colleges interested in recruiting international students.</p>
         </div>
         <div className="udx-partnership-grid">
           {homePartnerships.map(partner => (

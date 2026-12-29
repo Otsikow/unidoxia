@@ -12,7 +12,7 @@ export const homePartnerships = [
   },
   {
     audience: "For universities & colleges",
-    title: "Recruit students from Africa.",
+    title: "Recruit international students.",
     text: "Tell us about your courses, entry requirements and recruitment plans. We can discuss whether UniDoxia is a suitable recruitment partner for your institution.",
     label: "Partner with UniDoxia",
     href: "/partnership",
