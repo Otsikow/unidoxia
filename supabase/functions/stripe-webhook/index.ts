@@ -163,7 +163,7 @@ serve(async (req) => {
           : session.payment_intent?.id;
 
         const startWorkRequested = session.metadata?.start_work_requested === "true";
-        const startWorkRequestedAt = session.metadata?.start_work_requested_at || new Date().toISOString();
+        const startWorkRequestedAt = session.metadata?.start_work_requested_at || null;
         const startWorkWordingVersion = session.metadata?.start_work_wording_version || "2026-12-29-u1";
 
         // Record payment with tenant_id

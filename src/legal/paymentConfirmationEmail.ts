@@ -6,21 +6,49 @@ import {
   STATUTORY_RIGHTS_LINE,
 } from "@/legal/refundCopy";
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatUkTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return `${iso} UK time`;
+  const formatted = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/London",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(date);
+  return `${formatted} UK time`;
+}
+
 export function paymentConfirmationEmailHtml(options: {
   studentName: string;
   amountDisplay: string;
   startWorkRequested: boolean;
   startWorkRequestedAt?: string | null;
+  wordingVersion?: string | null;
 }): string {
+  const recordedAt = options.startWorkRequestedAt
+    ? ` at ${formatUkTime(options.startWorkRequestedAt)}`
+    : "";
   const earlyStart = options.startWorkRequested
     ? `<p><strong>Early start request:</strong> ${CHECKOUT_START_WORK_TICK}</p>
-       <p>We recorded this request${options.startWorkRequestedAt ? ` at ${options.startWorkRequestedAt}` : ""}. Wording version: ${START_WORK_WORDING_VERSION}.</p>`
+       <p>We recorded this request${recordedAt}. Wording version: ${options.wordingVersion || START_WORK_WORDING_VERSION}.</p>`
     : "";
 
   return `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
       <h1>Payment confirmation</h1>
-      <p>Hello ${options.studentName},</p>
+      <p>Hello ${escapeHtml(options.studentName)},</p>
       <p>Thank you. We have received your payment of ${options.amountDisplay} for UniDoxia Agent-Supported guidance.</p>
       <h2>Cancellation and refunds</h2>
       <p>${CONSUMER_REFUND_ANSWER}</p>
