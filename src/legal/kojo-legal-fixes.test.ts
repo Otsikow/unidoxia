@@ -93,7 +93,9 @@ describe("Kojo 29 December 2026 legal copy", () => {
     expect(pack).toContain("Eligible applicants can be of any nationality but must be living in (domiciled in) one of the selected countries listed on the official Birmingham page. That list includes countries in Africa, Asia, Latin America and the Caribbean. Check the official page for the current list.");
     expect(pack).not.toMatch(/selected African countries|Cameroon, Egypt, Ghana/);
     expect(read("src/data/scholarshipsEditorial.ts")).toContain("Eligible applicants can be of any nationality but must be living in (domiciled in) one of the selected countries listed on the official Birmingham page.");
+    expect(read("src/data/scholarshipsEditorial.ts")).toContain("Any nationality; domicile in a selected country listed on the official Birmingham page");
     expect(read("src/data/scholarshipsEditorial.ts")).not.toContain("selected African countries");
+    expect(read("src/data/scholarshipsEditorial.ts")).not.toContain("listed African countries");
     expect(read("public/llms.txt")).toContain("4 UK Scholarships for International Students Before Autumn 2026");
     expect(read("public/llms.txt")).toContain("https://unidoxia.com/blog/4-uk-scholarships-african-students-before-autumn-2026");
     expect(read("src/lib/editorialReview.mjs")).toContain("UK Scholarships for International Students: 2026 Archive");

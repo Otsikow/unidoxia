@@ -114,12 +114,12 @@ export const EDITORIAL_SCHOLARSHIPS: Scholarship[] = [
     sourceUrls: [
       "https://www.birmingham.ac.uk/study/scholarships-funding/postgraduate-high-fliers-scholarship",
     ],
-    tags: ["uk", "partial-funding", "masters", "africa"],
+    tags: ["uk", "partial-funding", "masters"],
     aiScore: 88,
     languageSupport: ["English"],
     verified: true,
     applicantsEligible:
-      "Overseas fee-paying master's applicants domiciled in the listed African countries",
+      "Any nationality; domicile in a selected country listed on the official Birmingham page",
     disclaimer:
       "This is a £5,000 tuition discount and is not a full scholarship. Confirm your programme eligibility and deposit deadline in your offer letter.",
   },
