@@ -62,7 +62,11 @@ type RequestPayload = {
   planCode?: PlanCode;
   successUrl?: string;
   cancelUrl?: string;
+  startWorkRequested?: boolean;
+  startWorkWordingVersion?: string;
 };
+
+const START_WORK_WORDING_VERSION = "2026-12-29-u1";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -99,6 +103,16 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    if (body?.startWorkRequested !== true) {
+      return new Response(JSON.stringify({ error: "Confirm the start-work request before paying." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    const startWorkRequestedAt = new Date().toISOString();
+    const startWorkWordingVersion = START_WORK_WORDING_VERSION;
 
     const plan = PLAN_CONFIGS[planCode];
 
@@ -148,6 +162,9 @@ serve(async (req) => {
         user_id: authContext.id,
         plan_code: planCode,
         tenant_id: student.tenant_id,
+        start_work_requested: "true",
+        start_work_requested_at: startWorkRequestedAt,
+        start_work_wording_version: startWorkWordingVersion,
       },
       payment_intent_data: {
         metadata: {
@@ -155,6 +172,9 @@ serve(async (req) => {
           user_id: authContext.id,
           plan_code: planCode,
           tenant_id: student.tenant_id,
+          start_work_requested: "true",
+          start_work_requested_at: startWorkRequestedAt,
+          start_work_wording_version: startWorkWordingVersion,
         },
       },
     });

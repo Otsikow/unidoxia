@@ -17,7 +17,7 @@ function setup(stripeConfigured=true){
     createClient:()=>({auth:{getUser:async()=>({data:{user:{id:'owner',email:'synthetic@example.test'}},error:null})},from:()=>({select:()=>({eq:()=>({single:lookup})})})}),
     Stripe:class {checkout={sessions:{create}};},
   });
-  return {call:(planCode:unknown,authenticated=true)=>handler(new Request('https://api.example.test',{method:'POST',headers:{'content-type':'application/json',...(authenticated?{authorization:'Bearer synthetic'}:{})},body:JSON.stringify({planCode})})),create,lookup};
+  return {call:(planCode:unknown,authenticated=true,startWorkRequested=true)=>handler(new Request('https://api.example.test',{method:'POST',headers:{'content-type':'application/json',...(authenticated?{authorization:'Bearer synthetic'}:{})},body:JSON.stringify({planCode,startWorkRequested,startWorkWordingVersion:'2026-12-29-u1'})})),create,lookup};
 }
 describe('checkout retirement boundary',()=>{
   it.each(['self_service','toString','__proto__',null])('rejects unavailable plan %s before a payment session or student lookup',async plan=>{
@@ -26,7 +26,11 @@ describe('checkout retirement boundary',()=>{
   });
   it('retains the supported plan and its existing amount',async()=>{
     const api=setup();expect((await api.call('agent_supported')).status).toBe(200);
-    expect(api.create).toHaveBeenCalledWith(expect.objectContaining({metadata:expect.objectContaining({plan_code:'agent_supported'}),line_items:[expect.objectContaining({price_data:expect.objectContaining({unit_amount:20000})})]}));
+    expect(api.create).toHaveBeenCalledWith(expect.objectContaining({metadata:expect.objectContaining({plan_code:'agent_supported',start_work_requested:'true',start_work_wording_version:'2026-12-29-u1'}),line_items:[expect.objectContaining({price_data:expect.objectContaining({unit_amount:20000})})]}));
+  });
+  it('rejects checkout unless the start-work request is confirmed',async()=>{
+    const api=setup();const response=await api.call('agent_supported',true,false);
+    expect(response.status).toBe(400);expect(api.create).not.toHaveBeenCalled();
   });
   it('reports an unavailable provider without a simulated-success flag',async()=>{
     const api=setup(false);const response=await api.call('agent_supported');

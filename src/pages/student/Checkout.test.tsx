@@ -30,6 +30,7 @@ describe('checkout failure recovery',()=>{
   expect(api.toast).toHaveBeenCalledWith(expect.objectContaining({title:'Payment unavailable'}));
   expect(api.toast).not.toHaveBeenCalledWith(expect.objectContaining({title:'Payment Successful!'}));
   await user.click(screen.getByRole('button',{name:/Pay \$200 Securely/}));await waitFor(()=>expect(api.start).toHaveBeenCalledTimes(2));
+  expect(api.start).toHaveBeenCalledWith('agent_supported', expect.any(String), '/student/checkout?plan=agent_supported&payment=cancelled', true);
  });
  it('starts only one checkout while an earlier request is pending',async()=>{
   let reject:(error:Error)=>void=()=>{};api.start.mockImplementation(()=>new Promise((_,r)=>{reject=r;}));

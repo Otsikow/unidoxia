@@ -5,6 +5,10 @@ export const CONSUMER_REFUND_ANSWER =
 export const CHECKOUT_START_WORK_TICK =
   "I ask UniDoxia to start work on my application now. I understand that if I cancel within 14 days I will pay for work already done, and that I lose my right to cancel once the service has been fully carried out.";
 
+export const START_WORK_WORDING_VERSION = "2026-12-29-u1";
+
+export const STATUTORY_RIGHTS_LINE = "Nothing in these terms affects your statutory rights.";
+
 export const FAQ_HELP_ANSWER =
   "UniDoxia helps you choose and apply to universities. Our advisers review your qualifications, budget and documents, research suitable courses and guide you through admissions.";
 
