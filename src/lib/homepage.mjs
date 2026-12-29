@@ -1,4 +1,4 @@
-export const homeTitle = "Study Abroad from Africa | UniDoxia";
+export const homeTitle = "Study Abroad | UniDoxia";
 export const homeDescription = "Register your study interest with UniDoxia. Our advisers review your qualifications, budget and documents, research suitable universities and guide your applications.";
 export const homeHeadline = ["Your study abroad", "journey starts here."];
 export const homeIntro = "Register with UniDoxia and tell us your study ambitions. Our advisers review your qualifications, budget and documents, research suitable courses and potential scholarships, then guide you through admissions.";

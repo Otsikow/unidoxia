@@ -74,4 +74,29 @@ describe("Kojo 29 December 2026 legal copy", () => {
     expect(getPlanDisplayName("self_service")).not.toMatch(/[—–]/);
     expect(getPlanDisplayName("agent_supported")).not.toMatch(/[—–]/);
   });
+
+  it("uses worldwide wording and keeps award-specific Africa eligibility", () => {
+    const feed = read("public/feed.xml");
+    const pack = read("src/content/scholarships/2026-07-uk-african-students-autumn.ts");
+    expect(feed).toContain("4 UK Scholarships for International Students Before Autumn 2026");
+    expect(feed).toContain("open to international students");
+    expect(feed).toContain("https://unidoxia.com/blog/4-uk-scholarships-african-students-before-autumn-2026");
+    expect(feed).not.toMatch(/for African Students|open to African students/);
+    expect(pack).toContain("For international students, checked 16 July 2026");
+    expect(pack).toContain("If you are an international student planning to study in the United Kingdom");
+    expect(pack).toContain("Four UK scholarships international students should review before autumn 2026");
+    expect(pack).toContain("tuition awards that international students should review before autumn 2026");
+    expect(pack).toContain('slug: "4-uk-scholarships-african-students-autumn-2026"');
+    expect(pack).toContain("Bath Spa University Africa Regional Scholarship");
+    expect(pack).toContain("Eligible applicants are African students");
+    expect(pack).toContain("Nigerian citizen or passport holder");
+    expect(pack).not.toMatch(/[—–]/);
+    expect(read("index.html")).toContain("Study Abroad | UniDoxia");
+    expect(read("index.html")).not.toContain("Study Abroad from Africa");
+    expect(read("src/lib/homepage.mjs")).toContain('homeTitle = "Study Abroad | UniDoxia"');
+    expect(read("src/pages/StudyUK.tsx")).toContain("Planning your move");
+    expect(read("src/pages/StudyUK.tsx")).not.toContain("Planning from Africa");
+    expect(read("scripts/prerender-static-pages.mjs")).toContain("Planning your move");
+    expect(read("scripts/prerender-static-pages.mjs")).not.toContain("Planning from Africa");
+  });
 });
