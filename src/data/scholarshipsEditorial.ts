@@ -83,25 +83,13 @@ export const EDITORIAL_SCHOLARSHIPS: Scholarship[] = [
     fundingType: "Partial",
     eligibility: {
       nationality: [
-        "Cameroon",
-        "Egypt",
-        "Ghana",
-        "Ivory Coast",
-        "Kenya",
-        "Mauritius",
-        "Nigeria",
-        "Senegal",
-        "South Africa",
-        "Tanzania",
-        "Uganda",
-        "Zambia",
-        "Zimbabwe",
+        "Any nationality; domicile in a selected country listed on the official Birmingham page",
       ],
       notes:
         "Overseas fee-paying students domiciled in an eligible country, holding an offer for a full-time taught master's at Birmingham UK campus starting September 2026. Not compatible with any external full or partial tuition sponsorship. Online/distance and research programmes are excluded.",
     },
     eligibilitySummary:
-      "£5,000 tuition discount for overseas fee-paying students from selected African countries starting a full-time taught master's at Birmingham in September 2026.",
+      "£5,000 tuition discount for overseas fee-paying students starting a full-time taught master's at Birmingham in September 2026. Eligible applicants can be of any nationality but must be living in (domiciled in) one of the selected countries listed on the official Birmingham page. That list includes countries in Africa, Asia, Latin America and the Caribbean. Check the official page for the current list.",
     deadline: "2026-07-31",
     academicYear: "2026/27",
     status: "Expiring soon",
@@ -126,12 +114,12 @@ export const EDITORIAL_SCHOLARSHIPS: Scholarship[] = [
     sourceUrls: [
       "https://www.birmingham.ac.uk/study/scholarships-funding/postgraduate-high-fliers-scholarship",
     ],
-    tags: ["uk", "partial-funding", "masters", "africa"],
+    tags: ["uk", "partial-funding", "masters"],
     aiScore: 88,
     languageSupport: ["English"],
     verified: true,
     applicantsEligible:
-      "Overseas fee-paying master's applicants domiciled in the listed African countries",
+      "Any nationality; domicile in a selected country listed on the official Birmingham page",
     disclaimer:
       "This is a £5,000 tuition discount and is not a full scholarship. Confirm your programme eligibility and deposit deadline in your offer letter.",
   },

@@ -68,16 +68,16 @@ export const OTHER_COUNTRY_VISA_INFORMATION_LINKS: OfficialVisaLink[] = [
 ];
 
 export const VISA_INFORMATION_SHORT_DISCLAIMER =
-  "General information only, not immigration advice. Each link goes to an official government website. Rules can change, so check the official page before you apply.";
+  "General information only. UniDoxia does not give visa or immigration advice. Each link goes to an official government website. Rules can change, so check the official page before you apply.";
 
 export const VISA_INFORMATION_LONG_DISCLAIMER =
-  "UniDoxia helps students choose and apply to universities. We do not give immigration advice. For advice about your own visa application, use the official government website, your university's international student team, or a regulated immigration adviser (in the UK: gov.uk/find-an-immigration-adviser).";
+  "UniDoxia helps students choose and apply to universities. UniDoxia does not give visa or immigration advice. For advice about your own visa application, use the official government website, your university's international student team, or a regulated immigration adviser (in the UK: gov.uk/find-an-immigration-adviser).";
 
 export const VISA_INFORMATION_CTA =
   "We help you choose and apply to universities. Book a free consultation.";
 
 export const VISA_INFORMATION_META_DESCRIPTION =
-  "Links to official student visa information from government websites. General information only, not immigration advice.";
+  "Links to official student visa information from government websites. General information only. UniDoxia does not give visa or immigration advice.";
 
 
 /** Copied unedited from GOV.UK on 19 November 2026. */

@@ -128,7 +128,7 @@ export function homeFirstPaint(featuredHtml, articles = []) {
         </div>
       </div>
     </section>
-    <div class="udx-wrap udx-support"><a href="https://wa.me/447360961803">Chat on WhatsApp</a><a href="/contact">Contact us</a><a href="/faq">FAQs</a><a href="/legal/privacy">Privacy policy</a><a href="/legal/terms">Terms of service</a></div>
+    <div class="udx-wrap udx-support"><a href="https://wa.me/447360961803">Chat on WhatsApp</a><a href="/contact">Contact us</a><a href="/faq">FAQs</a><a href="/legal/privacy">Privacy policy</a><a href="/legal/terms">Terms of service</a><a href="/accessibility">Accessibility</a></div>
     <div class="udx-wrap"><details class="udx-home-contact"><summary>Send the team a message <span aria-hidden="true">+</span></summary><div class="udx-contact-content"><div><h2>Have a question?</h2><p>Email <a href="mailto:info@unidoxia.com">info@unidoxia.com</a> or visit our <a href="/contact">contact page</a>. For a free conversation about your options, <a href="/free-consultation">book a consultation</a>.</p></div><p>Enable JavaScript to use the enquiry form.</p></div></details></div>`;
 }
 

@@ -60,7 +60,7 @@ describe('confirmed application allowances',()=>{
  });
  it('keeps the paid plan visible while its count is loading, then shows the confirmed count',async()=>{
   let resolve:(value:unknown)=>void=()=>{};api.billing.mockResolvedValue({data:{...student,plan_type:'agent_supported'},error:null});api.count.mockImplementation(()=>new Promise(r=>{resolve=r;}));
-  render(<PlanStatusCard/>,{wrapper:wrapper()});expect(await screen.findByText(/Agent-Supported — Full Guidance/)).toBeInTheDocument();expect(screen.getByText('Checking application count…')).toBeInTheDocument();
+  render(<PlanStatusCard/>,{wrapper:wrapper()});expect(await screen.findByText(/Agent-Supported: Full Guidance/)).toBeInTheDocument();expect(screen.getByText('Checking application count…')).toBeInTheDocument();
   await act(async()=>resolve({count:2,error:null}));expect(await screen.findByText('2 applications submitted')).toBeInTheDocument();
  });
 

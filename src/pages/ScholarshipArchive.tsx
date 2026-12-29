@@ -44,7 +44,7 @@ export default function ScholarshipArchive() {
   return (
     <div className="container max-w-5xl mx-auto py-10 space-y-6">
       <SEO
-        title="Scholarship archive — closed & past awards | UniDoxia"
+        title="Scholarship archive: closed and past awards | UniDoxia"
         description="Browse UniDoxia's archive of closed and past scholarship opportunities for reference. These awards are no longer accepting applications."
         canonicalPath="/scholarships/archive"
         robots="noindex,follow"
@@ -60,7 +60,7 @@ export default function ScholarshipArchive() {
           <ArchiveIcon className="h-7 w-7" /> Scholarship archive
         </h1>
         <p className="text-muted-foreground max-w-2xl">
-          Closed and archived opportunities kept for reference. These are not currently accepting applications — check
+          Closed and archived opportunities kept for reference. These are not currently accepting applications. Check
           our <Link to="/scholarships" className="underline">live scholarships</Link> for open awards.
         </p>
       </header>
@@ -92,7 +92,7 @@ export default function ScholarshipArchive() {
               </CardHeader>
               <CardContent className="text-xs text-muted-foreground flex flex-wrap gap-4">
                 {r.deadline && <span>Deadline was {format(new Date(r.deadline), "d MMM yyyy")}</span>}
-                {r.last_verified_at && <span>Last verified {format(new Date(r.last_verified_at), "d MMM yyyy")}</span>}
+                {r.last_verified_at && <span>Last checked {format(new Date(r.last_verified_at), "d MMM yyyy")}</span>}
               </CardContent>
             </Card>
           ))}

@@ -11,6 +11,16 @@ vi.mock('@/integrations/supabase/client',()=>({supabase:{}}));
 function Location(){return <output data-testid="location">{useLocation().pathname}</output>;}
 function open(plan='agent_supported'){return render(<MemoryRouter initialEntries={[`/student/checkout?plan=${plan}`]}><Location/><Routes><Route path="/student/checkout" element={<Checkout/>}/><Route path="/pricing" element={<p>Current pricing</p>}/></Routes></MemoryRouter>);}
 beforeEach(()=>{vi.resetAllMocks();api.start.mockRejectedValue(new Error('Payment provider unavailable'));});
+describe('checkout cancellation copy',()=>{
+ it('keeps the start-work box unticked and does not call the payment non-refundable',()=>{
+  open();
+  const box=screen.getByRole('checkbox');
+  expect(box).not.toBeChecked();
+  expect(screen.getByText('I ask UniDoxia to start work on my application now. I understand that if I cancel within 14 days I will pay for work already done, and that I lose my right to cancel once the service has been fully carried out.')).toBeInTheDocument();
+  expect(screen.queryByText(/non-refundable/i)).not.toBeInTheDocument();
+  expect(screen.getByRole('button',{name:/Pay \$200 Securely/})).toBeDisabled();
+ });
+});
 describe('checkout failure recovery',()=>{
  it('keeps a failed payment retryable without claiming success or plan activation',async()=>{
   open();const user=userEvent.setup();await user.click(screen.getByRole('checkbox'));await user.click(screen.getByRole('button',{name:/Pay \$200 Securely/}));

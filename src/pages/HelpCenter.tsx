@@ -13,6 +13,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { LoadingState } from '@/components/LoadingState';
 import { MessageSquare, Phone, Mail, HelpCircle, Search, Send, CheckCircle, MessageCircle } from 'lucide-react';
 import { z } from 'zod';
+import { CONSUMER_REFUND_ANSWER } from '@/legal/refundCopy';
 
 const whatsappSupportUrl = "https://wa.me/447360961803";
 
@@ -79,7 +80,7 @@ const HelpCenter = () => {
     {
       id: 'billing-2',
       question: 'Are payments refundable?',
-      answer: 'No. All payments are non-refundable once completed. Please review your plan selection carefully before making a payment.',
+      answer: CONSUMER_REFUND_ANSWER,
       category: 'Billing & Payments',
     },
     {

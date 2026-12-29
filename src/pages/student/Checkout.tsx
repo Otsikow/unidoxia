@@ -27,6 +27,7 @@ import {
   getPlanById, 
   type StudentPlanType 
 } from '@/types/billing';
+import { CHECKOUT_START_WORK_TICK } from '@/legal/refundCopy';
 
 export default function Checkout() {
   const [searchParams] = useSearchParams();
@@ -55,7 +56,7 @@ export default function Checkout() {
     if (!isConfirmed) {
       toast({
         title: 'Confirmation Required',
-        description: 'Please confirm that you understand this is a one-time, non-refundable payment.',
+        description: 'Please tick the box to confirm that you ask UniDoxia to start work on your application now.',
         variant: 'destructive',
       });
       return;
@@ -152,7 +153,7 @@ export default function Checkout() {
               </div>
 
               <Badge variant="secondary" className="w-full justify-center py-1.5">
-                One-Time Payment • Non-Refundable
+                One-Time Payment
               </Badge>
             </CardContent>
           </Card>
@@ -195,7 +196,7 @@ export default function Checkout() {
               <Alert className="border-amber-200 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800">
                 <AlertTriangle className="h-4 w-4 text-amber-600" />
                 <AlertDescription className="text-amber-800 dark:text-amber-200">
-                  <strong>Important:</strong> This is a one-time, non-refundable payment.
+                  <strong>Important:</strong> This is a one-time payment.
                   There are no subscriptions, renewals, or hidden charges.
                 </AlertDescription>
               </Alert>
@@ -241,9 +242,7 @@ export default function Checkout() {
                   htmlFor="payment-confirmation"
                   className="text-sm leading-relaxed cursor-pointer"
                 >
-                  I understand that this is a <strong>one-time, non-refundable payment</strong> of{' '}
-                  <strong>{formatPlanPrice(plan)}</strong>.
-                  I have reviewed the plan features and agree to proceed with this purchase.
+                  {CHECKOUT_START_WORK_TICK}
                 </label>
               </div>
 
@@ -286,7 +285,7 @@ export default function Checkout() {
               </Button>
               {!isConfirmed && (
                 <p className="text-xs text-center text-muted-foreground">
-                  Please confirm the one-time, non-refundable payment to continue.
+                  Please tick the box to continue.
                 </p>
               )}
 

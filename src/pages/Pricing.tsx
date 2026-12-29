@@ -23,6 +23,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { startStudentCheckout, CHECKOUT_UNAVAILABLE } from '@/lib/studentCheckout';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { CONSUMER_REFUND_ANSWER } from '@/legal/refundCopy';
 import { 
   PRICING_PLANS, 
   PRICING_FAQ,
@@ -165,7 +166,7 @@ export default function Pricing() {
                   </div>
                   {plan.price > 0 ? (
                     <p className="text-sm font-medium text-primary mt-2">
-                      {plan.paymentLabel} • Non-refundable
+                      {plan.paymentLabel}
                     </p>
                   ) : (
                     <p className="text-sm font-medium text-muted-foreground mt-2">
@@ -203,11 +204,10 @@ export default function Pricing() {
                   </p>
                 ) : null}
 
-                {/* Non-refundable notice for paid plans */}
                 {plan.price > 0 && (
                   <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-3">
                     <p className="text-xs text-amber-800 dark:text-amber-200 font-medium text-center">
-                      ⚠️ One-time, non-refundable payment
+                      {CONSUMER_REFUND_ANSWER}
                     </p>
                   </div>
                 )}
@@ -393,11 +393,11 @@ export default function Pricing() {
               ) : (
                 <Users className="h-4 w-4 mr-2" />
               )}
-              Get Agent Support — $200
+              Get Agent Support, $200
             </Button>
           </div>
           <p className="text-xs text-muted-foreground mt-4">
-            All payments are one-time and non-refundable. By purchasing, you agree to our{' '}
+            {CONSUMER_REFUND_ANSWER} By purchasing, you agree to our{' '}
             <Link to="/legal/terms" className="underline hover:text-foreground">Terms of Service</Link>.
           </p>
         </section>

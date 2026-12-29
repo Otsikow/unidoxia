@@ -204,7 +204,7 @@ const sections: Section[] = [
           </a>
           .
         </p>
-        <p>We respond to verified requests within the timelines required by applicable law.</p>
+        <p>We respond to requests within one month.</p>
       </div>
     )
   }

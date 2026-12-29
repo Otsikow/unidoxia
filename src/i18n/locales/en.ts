@@ -802,12 +802,12 @@ const en = {
                 {
                   question: "How does UniDoxia help me apply to universities?",
                   answer:
-                    "UniDoxia connects you with verified agents who guide you through every stage — from selecting universities to submitting documents.",
+                    "UniDoxia helps you choose and apply to universities. Our advisers review your qualifications, budget and documents, research suitable courses and guide you through admissions.",
                 },
                 {
                   question: "Is there a fee to use the platform?",
                   answer:
-                    "Creating an account and exploring universities is free. Agents may charge consulting fees, clearly shown before commitment.",
+                    "Registration and your initial consultation are free. Optional paid services and other fees are explained separately.",
                 },
                 {
                   question: "What documents do I need to apply?",
@@ -963,12 +963,12 @@ const en = {
             {
               question: "How does UniDoxia help me apply to universities?",
               answer:
-                "UniDoxia connects you with verified agents who guide you through every stage — from selecting universities to submitting documents.",
+                "UniDoxia helps you choose and apply to universities. Our advisers review your qualifications, budget and documents, research suitable courses and guide you through admissions.",
             },
             {
               question: "Is there a fee to use the platform?",
               answer:
-                "Creating an account and exploring universities is free. Agents may charge consulting fees, clearly shown before commitment.",
+                "Registration and your initial consultation are free. Optional paid services and other fees are explained separately.",
             },
             {
               question: "What documents do I need to apply?",

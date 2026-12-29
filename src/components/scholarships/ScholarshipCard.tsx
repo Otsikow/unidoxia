@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { publicScholarshipStatusLabel } from '@/lib/publicCheckLabels';
 import { MouseEvent } from "react";
 import {
   Card,
@@ -109,7 +110,7 @@ export const ScholarshipCard = ({
 
             {scholarship.verified ? (
               <Badge variant="secondary" className="gap-1">
-                <ShieldCheck className="h-3.5 w-3.5" /> Verified
+                <ShieldCheck className="h-3.5 w-3.5" /> Checked
               </Badge>
             ) : null}
             <Button variant="ghost" size="icon" className="h-9 w-9" onClick={handleSave} aria-label={isSaved ? "Remove from saved scholarships" : "Save scholarship"}>
@@ -190,7 +191,7 @@ export const ScholarshipCard = ({
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
             <div className="flex flex-wrap items-center gap-2">
               {scholarship.status && (
-                <Badge variant="outline">{typeof scholarship.deadlineDaysRemaining === "number" && scholarship.deadlineDaysRemaining < 0 ? "Deadline needs review" : scholarship.status}</Badge>
+                <Badge variant="outline">{typeof scholarship.deadlineDaysRemaining === "number" && scholarship.deadlineDaysRemaining < 0 ? "Deadline needs review" : publicScholarshipStatusLabel(scholarship.status)}</Badge>
               )}
               {scholarship.sponsor && scholarship.sponsor !== scholarship.institution && (
                 <span>Sponsor: {scholarship.sponsor}</span>
@@ -198,7 +199,7 @@ export const ScholarshipCard = ({
             </div>
             {scholarship.lastVerified && (
               <span>
-                Verified {new Date(scholarship.lastVerified).toLocaleDateString()}
+                Checked {new Date(scholarship.lastVerified).toLocaleDateString()}
               </span>
             )}
           </div>

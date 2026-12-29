@@ -22,7 +22,7 @@ const About = () => {
     <div className="container mx-auto px-4 py-12 max-w-5xl">
       <SEO
         title="About UniDoxia | Study Abroad Support for International Students"
-        description="UniDoxia helps international students around the world discover courses, prepare applications and understand next steps — guidance, not guarantees."
+        description="UniDoxia helps international students around the world discover courses, prepare applications and understand next steps: guidance, not guarantees."
         canonicalPath="/about"
         jsonLd={jsonLd}
       />
@@ -72,7 +72,7 @@ const About = () => {
       <h2 className="text-2xl font-semibold mt-8 mb-3">What we don't do</h2>
       <ul className="list-disc pl-6 space-y-2 text-muted-foreground mb-4">
         <li>We do not guarantee admission, scholarship, or visa outcomes.</li>
-        <li>We do not provide legal or immigration advice.</li>
+        <li>UniDoxia does not give visa or immigration advice.</li>
         <li>We do not replace official government or university guidance. Always
           confirm current requirements on the official source before applying.</li>
       </ul>

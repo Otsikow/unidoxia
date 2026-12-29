@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { favourableFinancialFields, isPubliclyCurrent, type ComparisonOption } from "@/lib/universityComparison";
+import { comparisonDataStatusLabel } from "@/lib/publicCheckLabels";
 import { useAuth } from "@/hooks/useAuth";
 
 interface ProgramComparisonProps {
@@ -19,7 +20,7 @@ const money = (value?: number | null, currency = "GBP") => value == null
 
 const date = (value?: string | null) => value
   ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(value))
-  : "Not verified";
+  : "Not checked";
 
 export function ProgramComparison({ options, open, onOpenChange, onRemove }: ProgramComparisonProps) {
   const { profile } = useAuth();
@@ -31,14 +32,14 @@ export function ProgramComparison({ options, open, onOpenChange, onRemove }: Pro
     { label: "International tuition", render: (o) => <Value favourable={o.tuitionAmount != null && o.tuitionAmount === favourable.tuitionAmount}>{money(o.tuitionAmount, o.currency ?? "GBP")}</Value> },
     { label: "Initial deposit", render: (o) => <Value favourable={o.initialDeposit != null && o.initialDeposit === favourable.initialDeposit}>{money(o.initialDeposit, o.currency ?? "GBP")}</Value> },
     { label: "Application fee", render: (o) => <Value favourable={o.applicationFee != null && o.applicationFee === favourable.applicationFee}>{o.applicationFeeWaived ? "Waived" : money(o.applicationFee, o.currency ?? "GBP")}</Value> },
-    { label: "Scholarship", render: (o) => o.scholarshipAvailable ? `Up to ${money(o.scholarshipMaximum, o.currency ?? "GBP")}` : "None verified" },
+    { label: "Scholarship", render: (o) => o.scholarshipAvailable ? `Up to ${money(o.scholarshipMaximum, o.currency ?? "GBP")}` : "None checked" },
     { label: "Estimated first-year commitment", render: (o) => <Value favourable={o.estimatedFirstYearCost != null && o.estimatedFirstYearCost === favourable.estimatedFirstYearCost}>{money(o.estimatedFirstYearCost, o.currency ?? "GBP")}</Value> },
     { label: "English requirements", render: (o) => o.englishSummary ?? (o.noIeltsPathway ? "Alternative evidence may be accepted" : "Check official requirements") },
     { label: "Academic requirements", render: (o) => o.academicSummary ?? "Check official requirements" },
-    { label: "Next intake", render: (o) => o.nextIntake ? date(o.nextIntake) : "Not verified" },
+    { label: "Next intake", render: (o) => o.nextIntake ? date(o.nextIntake) : "Not checked" },
     { label: "Application deadline", render: (o) => date(o.applicationDeadline) },
-    { label: "Data status", render: (o) => isPubliclyCurrent(o) ? <Badge className="bg-emerald-600">Verified</Badge> : <Badge variant="outline" className="border-amber-300 text-amber-800">{(o.verificationStatus ?? "unverified").replace("_", " ")}</Badge> },
-    { label: "Last verified", render: (o) => date(o.lastVerifiedAt) },
+    { label: "Data status", render: (o) => isPubliclyCurrent(o) ? <Badge className="bg-emerald-600">Checked</Badge> : <Badge variant="outline" className="border-amber-300 text-amber-800">{comparisonDataStatusLabel(o.verificationStatus)}</Badge> },
+    { label: "Last checked", render: (o) => date(o.lastVerifiedAt) },
   ];
 
   return (
@@ -46,7 +47,7 @@ export function ProgramComparison({ options, open, onOpenChange, onRemove }: Pro
       <DialogContent className="w-[min(98vw,1400px)] max-w-7xl p-0">
         <DialogHeader className="border-b p-6 pr-12">
           <DialogTitle>Compare programmes</DialogTitle>
-          <DialogDescription>Compare verified costs and requirements. Unknown or stale values are never treated as zero.</DialogDescription>
+          <DialogDescription>Compare costs and requirements checked against official sources. Unknown or stale values are never treated as zero.</DialogDescription>
         </DialogHeader>
         <div className="max-h-[78vh] overflow-auto overscroll-contain touch-pan-x touch-pan-y">
           <div className="min-w-[760px] p-6">

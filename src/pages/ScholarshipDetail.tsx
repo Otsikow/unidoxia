@@ -1,5 +1,6 @@
 "use client";
 import { scholarshipPage } from '@/lib/publicSeo.mjs';
+import { publicScholarshipStatusLabel } from '@/lib/publicCheckLabels';
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
@@ -44,7 +45,7 @@ export default function ScholarshipDetail() {
   if (error || !data) {
     return (
       <div className="container max-w-3xl mx-auto py-16 text-center">
-        <SEO title="Scholarship not found — UniDoxia" description="This scholarship page is unavailable." robots="noindex,follow" canonicalPath={`/scholarships/${slug ?? ""}`} />
+        <SEO title="Scholarship not found | UniDoxia" description="This scholarship page is unavailable." robots="noindex,follow" canonicalPath={`/scholarships/${slug ?? ""}`} />
         <h1 className="text-2xl font-semibold mb-2">Scholarship not found</h1>
         <p className="text-muted-foreground mb-6">This scholarship may have been archived or the link is incorrect.</p>
         <Button asChild><Link to="/scholarships">Browse scholarships</Link></Button>
@@ -58,7 +59,7 @@ export default function ScholarshipDetail() {
   const deadlinePassed = !!s.deadline && /^\d{4}-\d{2}-\d{2}$/.test(s.deadline) && s.deadline < new Date().toISOString().slice(0, 10);
   const isClosed = ["Closed","Archived"].includes(s.status);
   const description = s.summary
-    ?? `${title} — ${s.funding_type ?? "scholarship"} at ${s.institution_name ?? "a UK institution"} for ${s.academic_year ?? "the upcoming academic year"}.`;
+    ?? `${title}: ${s.funding_type ?? "scholarship"} at ${s.institution_name ?? "a UK institution"} for ${s.academic_year ?? "the upcoming academic year"}.`;
   const canonicalPath = `/scholarships/${s.slug ?? slug}`;
   const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
   const applyUrl = s.official_application_url ?? s.official_source_url;
@@ -87,9 +88,9 @@ export default function ScholarshipDetail() {
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          {s.status && <Badge variant={isLive && !deadlinePassed ? "default" : "outline"}>{deadlinePassed && !isClosed ? "Deadline needs review" : s.status}</Badge>}
+          {s.status && <Badge variant={isLive && !deadlinePassed ? "default" : "outline"}>{deadlinePassed && !isClosed ? "Deadline needs review" : publicScholarshipStatusLabel(s.status)}</Badge>}
           {s.verification_status === "Fully Verified" && (
-            <Badge variant="secondary" className="gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Verified</Badge>
+            <Badge variant="secondary" className="gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Checked</Badge>
           )}
           {s.funding_type && <Badge variant="outline">{s.funding_type}</Badge>}
           {s.academic_year && <Badge variant="outline">{s.academic_year}</Badge>}
@@ -116,7 +117,7 @@ export default function ScholarshipDetail() {
         <KeyFact icon={<CalendarDays className="h-4 w-4" />} label="Deadline" value={s.deadline ? format(new Date(s.deadline), "d MMMM yyyy") : "Not specified"} />
         <KeyFact icon={<ShieldCheck className="h-4 w-4" />} label="Funding" value={s.scholarship_value ?? s.funding_type} />
         <KeyFact icon={<Users className="h-4 w-4" />} label="Awards available" value={s.number_of_awards ? String(s.number_of_awards) : "Not specified"} />
-        <KeyFact icon={<ShieldCheck className="h-4 w-4" />} label="Last verified" value={s.last_verified_at ? format(new Date(s.last_verified_at), "d MMM yyyy") : "Not specified"} />
+        <KeyFact icon={<ShieldCheck className="h-4 w-4" />} label="Last checked" value={s.last_verified_at ? format(new Date(s.last_verified_at), "d MMM yyyy") : "Not specified"} />
       </div>
 
       {applyUrl && !isClosed && (
