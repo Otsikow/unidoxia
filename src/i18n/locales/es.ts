@@ -424,12 +424,12 @@ const es = {
             {
               question: "¿Cómo me ayuda UniDoxia a postularme a universidades?",
               answer:
-                "UniDoxia te conecta con agentes verificados que te guían en cada etapa: desde seleccionar universidades hasta enviar los documentos.",
+                "UniDoxia te ayuda a elegir universidad y presentar tu solicitud. Nuestros asesores revisan tus estudios, presupuesto y documentos, buscan cursos adecuados y te orientan en las admisiones.",
             },
             {
               question: "¿Tiene costo usar la plataforma?",
               answer:
-                "Crear una cuenta y explorar universidades es gratuito. Los agentes pueden cobrar honorarios de consultoría, claramente indicados antes de comprometerte.",
+                "El registro y tu primera consulta son gratuitos. Los servicios de pago opcionales y otras tasas se explican por separado.",
             },
             {
               question: "¿Qué documentos necesito para postularme?",

@@ -390,12 +390,12 @@ const sw = {
             {
               question: "UniDoxia inanisaidiaje kuomba vyuo vikuu?",
               answer:
-                "UniDoxia hukunganisha na mawakala waliothibitishwa wanaokuongoza katika kila hatua – kutoka kuchagua vyuo vikuu hadi kuwasilisha nyaraka.",
+                "UniDoxia inakusaidia kuchagua vyuo vikuu na kuomba. Washauri wetu hukagua sifa zako, bajeti na nyaraka, hutafuta kozi zinazofaa na kukuongoza katika udahili.",
             },
             {
               question: "Je, kuna ada ya kutumia jukwaa?",
               answer:
-                "Kutengeneza akaunti na kuchunguza vyuo ni bure. Mawakala wanaweza kutoza ada za ushauri, ambazo huonyeshwa wazi kabla ya kuendelea.",
+                "Usajili na mashauriano yako ya kwanza ni bure. Huduma za kulipia za hiari na ada nyingine zinaelezwa kando.",
             },
             {
               question: "Nahitaji nyaraka gani kuomba?",

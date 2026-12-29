@@ -1,4 +1,6 @@
-// Student Billing Types - One-time, Non-refundable Payments
+import { CONSUMER_REFUND_ANSWER } from '../legal/refundCopy.ts';
+
+// Student Billing Types - One-time payments
 
 export type StudentPlanType = 'free' | 'self_service' | 'agent_supported';
 export type BillingPaymentType = 'one_time';
@@ -89,7 +91,7 @@ export const SERVICE_FEE_SCOPE = "UniDoxia service plans exclude university appl
 export const PAYMENT_TERMS = {
   title: 'Payment Terms',
   items: [
-    'All payments are one-time and non-refundable',
+    CONSUMER_REFUND_ANSWER,
     'No subscriptions or recurring charges',
     'No additional UniDoxia processing fees; university and government charges are separate',
     'Secure payment processing via Stripe',
@@ -107,7 +109,7 @@ export const PRICING_FAQ = [
   },
   {
     question: 'Are payments refundable?',
-    answer: 'No. All payments are non-refundable once completed. Please review your plan selection carefully before payment.',
+    answer: CONSUMER_REFUND_ANSWER,
   },
   {
     question: 'Will I be charged again later?',

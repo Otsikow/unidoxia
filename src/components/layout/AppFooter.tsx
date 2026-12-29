@@ -340,6 +340,12 @@ export function AppFooter() {
                   {t("layout.footer.accountLinks.terms")}
                 </Link>
               </li>
+              <li>
+                <Link to="/accessibility" className="inline-flex items-center gap-2 hover:underline">
+                  <FileText className="h-4 w-4 text-muted-foreground" />
+                  Accessibility
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

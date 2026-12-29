@@ -27,8 +27,8 @@ const EditorialPolicy = () => {
 
       <h2 className="text-2xl font-semibold mt-8 mb-3">Official sources</h2>
       <p className="text-muted-foreground">
-        We prioritise official sources — government immigration authorities, universities,
-        and scholarship providers — and link to them so readers can verify current
+        We prioritise official sources (government immigration authorities, universities,
+        and scholarship providers) and link to them so readers can check current
         requirements before applying.
       </p>
 
@@ -60,7 +60,7 @@ const EditorialPolicy = () => {
       <h2 className="text-2xl font-semibold mt-8 mb-3">No guarantees, not legal advice</h2>
       <p className="text-muted-foreground">
         UniDoxia provides educational guidance to help students plan. We do not guarantee
-        admission, scholarship, or visa outcomes, and our content is not legal or
+        admission, scholarship, or visa outcomes. UniDoxia does not give visa or
         immigration advice. Always confirm current requirements on the linked official
         source and, where appropriate, seek qualified professional advice.
       </p>

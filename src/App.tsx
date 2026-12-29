@@ -184,6 +184,7 @@ const FAQ = lazyWithErrorHandling(() => import("./pages/FAQ"));
 const HelpCenter = lazyWithErrorHandling(() => import("./pages/HelpCenter"));
 const LegalPrivacy = lazyWithErrorHandling(() => import("./pages/LegalPrivacy"));
 const LegalTerms = lazyWithErrorHandling(() => import("./pages/LegalTerms"));
+const LegalAccessibility = lazyWithErrorHandling(() => import("./pages/LegalAccessibility"));
 const Feedback = lazyWithErrorHandling(() => import("./pages/Feedback"));
 const Signup = lazyWithErrorHandling(() => import("./pages/auth/Signup"));
 const VerifyEmail = lazyWithErrorHandling(() => import("./pages/auth/VerifyEmail"));
@@ -644,6 +645,7 @@ const App = () => {
                         <Route path="/help" element={<PublicLayout><HelpCenter /></PublicLayout>} />
                         <Route path="/legal/privacy" element={<PublicLayout><LegalPrivacy /></PublicLayout>} />
                         <Route path="/legal/terms" element={<PublicLayout><LegalTerms /></PublicLayout>} />
+                        <Route path="/accessibility" element={<PublicLayout><LegalAccessibility /></PublicLayout>} />
                         <Route path="/intake-form" element={<PublicLayout><IntakeForm /></PublicLayout>} />
                         <Route path="/study-guides/:slug" element={<PublicLayout><StudyGuide /></PublicLayout>} />
                         <Route path="/destinations/united-kingdom" element={<PublicLayout><StudyUK /></PublicLayout>} />

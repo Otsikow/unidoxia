@@ -137,7 +137,7 @@ export const ScholarshipDetailDialog = ({
                 </Badge>
                 {scholarship.verified ? (
                   <Badge variant="secondary" className="gap-1">
-                    <ShieldCheck className="h-3.5 w-3.5" /> Verified source
+                    <ShieldCheck className="h-3.5 w-3.5" /> Checked source
                   </Badge>
                 ) : null}
               </div>
@@ -228,7 +228,7 @@ export const ScholarshipDetailDialog = ({
                     <span className="font-medium text-foreground">{scholarship.status ?? "Not specified"}</span>
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Last verified:{" "}
+                    Last checked:{" "}
                     <span className="font-medium text-foreground">
                       {scholarship.lastVerified
                         ? format(new Date(scholarship.lastVerified), "PPP")

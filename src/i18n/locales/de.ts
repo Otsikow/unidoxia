@@ -619,12 +619,12 @@ const de = {
                 question:
                   "Wie unterstützt mich UniDoxia bei der Bewerbung an Universitäten?",
                 answer:
-                  "UniDoxia verbindet Sie mit verifizierten Agenten, die Sie in jeder Phase begleiten – von der Hochschulwahl bis zur Dokumenteneinreichung.",
+                  "UniDoxia hilft Ihnen, Universitäten auszuwählen und sich zu bewerben. Unsere Berater prüfen Ihre Qualifikationen, Ihr Budget und Ihre Unterlagen, recherchieren passende Studiengänge und begleiten Sie durch die Zulassung.",
               },
               {
                 question: "Kostet die Nutzung der Plattform etwas?",
                 answer:
-                  "Das Erstellen eines Kontos und das Erkunden von Universitäten ist kostenlos. Agenten können Beratungsgebühren erheben, die vor einer Zusage klar angezeigt werden.",
+                  "Die Registrierung und Ihre erste Beratung sind kostenlos. Optionale kostenpflichtige Leistungen und andere Gebühren werden gesondert erläutert.",
               },
               {
                 question: "Welche Unterlagen brauche ich für die Bewerbung?",
@@ -794,12 +794,12 @@ const de = {
               question:
                 "Wie unterstützt mich UniDoxia bei der Bewerbung an Universitäten?",
               answer:
-                "UniDoxia verbindet Sie mit verifizierten Agenten, die Sie in jeder Phase begleiten – von der Hochschulwahl bis zur Dokumenteneinreichung.",
+                "UniDoxia hilft Ihnen, Universitäten auszuwählen und sich zu bewerben. Unsere Berater prüfen Ihre Qualifikationen, Ihr Budget und Ihre Unterlagen, recherchieren passende Studiengänge und begleiten Sie durch die Zulassung.",
             },
             {
               question: "Kostet die Nutzung der Plattform etwas?",
               answer:
-                "Das Erstellen eines Kontos und das Erkunden von Universitäten ist kostenlos. Agenten können Beratungsgebühren erheben, die vor einer Zusage klar angezeigt werden.",
+                "Die Registrierung und Ihre erste Beratung sind kostenlos. Optionale kostenpflichtige Leistungen und andere Gebühren werden gesondert erläutert.",
             },
             {
               question: "Welche Unterlagen brauche ich für die Bewerbung?",

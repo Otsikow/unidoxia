@@ -109,7 +109,7 @@ export const ScholarshipCard = ({
 
             {scholarship.verified ? (
               <Badge variant="secondary" className="gap-1">
-                <ShieldCheck className="h-3.5 w-3.5" /> Verified
+                <ShieldCheck className="h-3.5 w-3.5" /> Checked
               </Badge>
             ) : null}
             <Button variant="ghost" size="icon" className="h-9 w-9" onClick={handleSave} aria-label={isSaved ? "Remove from saved scholarships" : "Save scholarship"}>

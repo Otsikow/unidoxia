@@ -738,12 +738,12 @@ const pt = {
                 {
                   question: "Como o UniDoxia me ajuda a me candidatar às universidades?",
                   answer:
-                    "O UniDoxia conecta você a agentes verificados que orientam cada etapa — da escolha das universidades ao envio dos documentos.",
+                    "O UniDoxia ajuda você a escolher universidades e a candidatar-se. Os nossos consultores analisam as suas qualificações, orçamento e documentos, pesquisam cursos adequados e orientam-no nas admissões.",
                 },
                 {
                   question: "Usar a plataforma tem custo?",
                   answer:
-                    "Criar uma conta e explorar universidades é gratuito. Agentes podem cobrar taxas de consultoria, exibidas claramente antes de qualquer compromisso.",
+                    "O registo e a sua primeira consulta são gratuitos. Os serviços pagos opcionais e outras taxas são explicados em separado.",
                 },
                 {
                   question: "Quais documentos preciso para me candidatar?",
@@ -910,12 +910,12 @@ const pt = {
             {
               question: "Como o UniDoxia me ajuda a me candidatar às universidades?",
               answer:
-                "O UniDoxia conecta você a agentes verificados que orientam cada etapa – da escolha das universidades ao envio dos documentos.",
+                "O UniDoxia ajuda você a escolher universidades e a candidatar-se. Os nossos consultores analisam as suas qualificações, orçamento e documentos, pesquisam cursos adequados e orientam-no nas admissões.",
             },
             {
               question: "Usar a plataforma tem custo?",
               answer:
-                "Criar uma conta e explorar universidades é gratuito. Agentes podem cobrar taxas de consultoria, exibidas claramente antes de qualquer compromisso.",
+                "O registo e a sua primeira consulta são gratuitos. Os serviços pagos opcionais e outras taxas são explicados em separado.",
             },
             {
               question: "Quais documentos preciso para me candidatar?",

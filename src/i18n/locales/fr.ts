@@ -782,12 +782,12 @@ const fr = {
             {
               question: "Comment UniDoxia m'aide-t-il à postuler dans les universités ?",
               answer:
-                "UniDoxia vous met en relation avec des agents vérifiés qui vous accompagnent à chaque étape – de la sélection des universités à la soumission des documents.",
+                "UniDoxia vous aide à choisir une université et à candidater. Nos conseillers examinent vos qualifications, votre budget et vos documents, recherchent des formations adaptées et vous accompagnent dans les admissions.",
             },
             {
               question: "L'utilisation de la plateforme est-elle payante ?",
               answer:
-                "Créer un compte et explorer les universités est gratuit. Les agents peuvent facturer des honoraires de conseil, clairement indiqués avant tout engagement.",
+                "L'inscription et votre premier entretien sont gratuits. Les services payants facultatifs et les autres frais sont expliqués séparément.",
             },
             {
               question: "Quels documents dois-je fournir pour postuler ?",

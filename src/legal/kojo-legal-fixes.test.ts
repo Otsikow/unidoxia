@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import en from "@/i18n/locales/en";
+import { CONSUMER_REFUND_ANSWER, CHECKOUT_START_WORK_TICK, FAQ_FEE_ANSWER, FAQ_HELP_ANSWER } from "@/legal/refundCopy";
+import { PRICING_FAQ, PAYMENT_TERMS } from "@/types/billing";
+import { VISA_INFORMATION_LONG_DISCLAIMER, VISA_INFORMATION_SHORT_DISCLAIMER } from "@/lib/visaInformationLinks";
+
+const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
+
+describe("Kojo 29 December 2026 legal copy", () => {
+  it("uses the consumer refund answer and removes flat non-refundable claims", () => {
+    expect(PRICING_FAQ.find((item) => item.question === "Are payments refundable?")?.answer).toBe(CONSUMER_REFUND_ANSWER);
+    expect(PAYMENT_TERMS.items).toContain(CONSUMER_REFUND_ANSWER);
+    for (const file of [
+      "src/pages/HelpCenter.tsx",
+      "src/pages/student/Checkout.tsx",
+      "src/pages/LegalTerms.tsx",
+      "src/pages/Pricing.tsx",
+      "src/types/billing.ts",
+    ]) {
+      expect(read(file), file).not.toMatch(/non-refundable/i);
+    }
+    expect(read("src/pages/HelpCenter.tsx")).toContain("CONSUMER_REFUND_ANSWER");
+    expect(read("src/pages/student/Checkout.tsx")).toContain("CHECKOUT_START_WORK_TICK");
+    expect(CHECKOUT_START_WORK_TICK).toBe(
+      "I ask UniDoxia to start work on my application now. I understand that if I cancel within 14 days I will pay for work already done, and that I lose my right to cancel once the service has been fully carried out.",
+    );
+  });
+
+  it("replaces the FAQ verified-agents claim with Kojo's wording", () => {
+    const answers = en.pages.faq.sections.flatMap((section) => section.items.map((item) => item.answer));
+    expect(answers).toContain(FAQ_HELP_ANSWER);
+    expect(answers).toContain(FAQ_FEE_ANSWER);
+    expect(JSON.stringify(en.pages.faq)).not.toMatch(/verified agents/i);
+    expect(read("src/i18n/locales/en.ts")).not.toMatch(/verified agents/i);
+  });
+
+  it("uses the visa disclaimer line and one-month privacy response", () => {
+    expect(VISA_INFORMATION_SHORT_DISCLAIMER).toContain("UniDoxia does not give visa or immigration advice.");
+    expect(VISA_INFORMATION_LONG_DISCLAIMER).toContain("UniDoxia does not give visa or immigration advice.");
+    expect(read("src/pages/About.tsx")).toContain("UniDoxia does not give visa or immigration advice.");
+    expect(read("src/pages/LegalPrivacy.tsx")).toContain("We respond to requests within one month.");
+    expect(read("src/pages/LegalPrivacy.tsx")).not.toMatch(/verified requests/);
+  });
+
+  it("publishes England and Wales terms, the trading name and a cancellation form", () => {
+    const terms = read("src/pages/LegalTerms.tsx");
+    expect(terms).toContain("29 December 2026");
+    expect(terms).toContain("UniDoxia is a trading name of Global Talent Gateway Ltd, company number 16172129.");
+    expect(terms).toContain("These terms are governed by the laws of England and Wales.");
+    expect(terms).toContain("Model cancellation form");
+    expect(terms).toContain("CONSUMER_REFUND_ANSWER");
+  });
+});

@@ -112,7 +112,7 @@ export default function ScholarshipShareLanding() {
               <Alert variant="destructive">
                 <AlertTitle>We couldn't find the official link</AlertTitle>
                 <AlertDescription>
-                  This share link is missing a destination. Ask your advisor to resend it or explore verified scholarships on UniDoxia.
+                  This share link is missing a destination. Ask your advisor to resend it or explore scholarships on UniDoxia.
                 </AlertDescription>
               </Alert>
             )}

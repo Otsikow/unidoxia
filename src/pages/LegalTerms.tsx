@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { SEO } from "@/components/SEO";
+import { CONSUMER_REFUND_ANSWER } from "@/legal/refundCopy";
+import { business } from "@/config/business";
 
 type Section = {
   id: string;
@@ -9,7 +11,7 @@ type Section = {
   summary?: string;
 };
 
-const lastUpdated = 'October 22, 2025';
+const lastUpdated = '29 December 2026';
 
 const highlights = [
   {
@@ -33,7 +35,7 @@ const sections: Section[] = [
     content: (
       <p>
         These Terms of Service (“Terms”) govern your access to and use of UniDoxia (“UniDoxia”, “we”,
-        “us”, or “our”) products, websites, and services (collectively, the “Services”). By accessing or using the
+        “us”, or “our”) products, websites, and services (collectively, the “Services”). UniDoxia is a trading name of Global Talent Gateway Ltd, company number 16172129. By accessing or using the
         Services, you agree to be bound by these Terms and our Privacy Notice.
       </p>
     ),
@@ -97,9 +99,42 @@ const sections: Section[] = [
     content: (
       <p>
         Some parts of the Services may be offered for a fee. Prices and features may change from time to time with
-        reasonable notice where required. Unless otherwise stated, fees are non-refundable except where required by law.
+        reasonable notice where required.
       </p>
     )
+  },
+  {
+    id: 'refunds',
+    title: 'Refunds and cancellation',
+    content: (
+      <div className="space-y-4">
+        <p>{CONSUMER_REFUND_ANSWER}</p>
+        <p>
+          To cancel, email{' '}
+          <a className="text-primary" href="mailto:info@unidoxia.com">
+            info@unidoxia.com
+          </a>{' '}
+          or use the model cancellation form below. You may use this form, but you do not have to.
+        </p>
+        <div className="rounded-lg border bg-muted/30 p-4 text-sm">
+          <p className="font-medium text-foreground">Model cancellation form</p>
+          <p className="mt-2">Complete and return this form only if you wish to withdraw from the contract.</p>
+          <p className="mt-2">
+            To {business.legalName}, trading as {business.name}, {business.registeredOffice}. Email:{' '}
+            {business.email}.
+          </p>
+          <p className="mt-2">
+            I/We [*] hereby give notice that I/We [*] cancel my/our [*] contract of sale of the following goods [*]/for the supply of the following service [*],
+          </p>
+          <p className="mt-2">Ordered on [*]/received on [*],</p>
+          <p className="mt-2">Name of consumer(s),</p>
+          <p className="mt-2">Address of consumer(s),</p>
+          <p className="mt-2">Signature of consumer(s) (only if this form is notified on paper),</p>
+          <p className="mt-2">Date</p>
+          <p className="mt-2">[*] Delete as appropriate.</p>
+        </div>
+      </div>
+    ),
   },
   {
     id: 'changes',
@@ -173,9 +208,7 @@ const sections: Section[] = [
     title: 'Governing Law',
     content: (
       <p>
-        These Terms are governed by the laws of the jurisdiction in which UniDoxia is established, without regard to its
-        conflicts of law principles. Where required, exclusive venue will lie in the competent courts of that
-        jurisdiction.
+        These terms are governed by the laws of England and Wales.
       </p>
     )
   },

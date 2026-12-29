@@ -141,7 +141,7 @@ export default function Blog() {
         },
         {
           title: "Co-marketing launch kit",
-          description: "Align messaging, timelines, and conversion goals with verified agents.",
+          description: "Align messaging, timelines, and conversion goals with UniDoxia advisers.",
           type: "Guide",
           href: "/contact",
           icon: MapPinned,
@@ -152,9 +152,9 @@ export default function Blog() {
 
   const quickLinks = [
     {
-      title: "UniDoxia — Study Abroad Platform",
+      title: "UniDoxia Study Abroad Platform",
       description:
-        "Connecting international students with world-class universities through verified agents and transparent application management.",
+        "Connecting international students with world-class universities through UniDoxia advisers and transparent application management.",
       links: [
         { label: "info@unidoxia.com", href: "mailto:info@unidoxia.com", external: true },
         { label: "Book a discovery call", href: "/contact", external: false },
@@ -203,7 +203,7 @@ export default function Blog() {
             <div className="space-y-3">
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Insights & Guides</h1>
               <p className="text-base sm:text-lg text-muted-foreground">
-                Read our published updates on scholarships, admissions and common application mistakes, plus visa news sourced from official government websites. General information only, not immigration advice. We do not guarantee admission, scholarship or visa outcomes.
+                Read our published updates on scholarships, admissions and common application mistakes, plus visa news sourced from official government websites. General information only. UniDoxia does not give visa or immigration advice. We do not guarantee admission, scholarship or visa outcomes.
               </p>
             </div>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center">
