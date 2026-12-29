@@ -77,7 +77,7 @@ export function scholarshipPage(s) {
   const path = `/scholarships/${encodeURIComponent(s.slug)}`;
   const closed = ['Closed', 'Archived'].includes(s.status);
   const deadlinePassed = /^\d{4}-\d{2}-\d{2}$/.test(s.deadline || '') && s.deadline < new Date().toISOString().slice(0, 10);
-  const status = deadlinePassed && !closed ? 'Deadline needs review' : s.status;
+  const status = deadlinePassed && !closed ? 'Deadline needs review' : (s.status === 'Verified' ? 'Checked' : s.status);
   const fields = [['Status', status], ['Institution', s.institution_name], ['Sponsor', s.sponsor_name], ['Country', s.country], ['Study level', s.study_level], ['Academic year', s.academic_year], ['Deadline', s.deadline], ['Opening date', s.opening_date], ['Funding', s.scholarship_value || s.funding_type], ['Awards available', s.number_of_awards], ['Last checked', s.last_verified_at], ['Eligible applicants', Array.isArray(s.eligible_nationalities) ? s.eligible_nationalities.join(', ') : ''], ['Academic requirements', s.academic_requirements], ['English requirements', s.english_requirements], ['Work experience', s.work_experience_requirements], ['Age requirements', s.age_requirements], ['Important conditions', s.important_conditions]];
   return {
     path, lastmod: s.updated_at, noindex: closed,

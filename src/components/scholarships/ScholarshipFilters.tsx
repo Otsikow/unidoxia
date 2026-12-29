@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { ScholarshipSearchFilters, PublicApplicationStatus } from "@/types/scholarship";
 import { PUBLIC_APPLICATION_STATUSES } from "@/types/scholarship";
+import { publicScholarshipStatusLabel } from "@/lib/publicCheckLabels";
 
 interface ScholarshipFiltersProps {
   filters: ScholarshipSearchFilters;
@@ -229,9 +230,9 @@ export const ScholarshipFilters = ({
                 <Checkbox
                   checked={filters.applicationStatuses.includes(status)}
                   className="mr-2"
-                  aria-label={`Filter by ${status}`}
+                  aria-label={`Filter by ${publicScholarshipStatusLabel(status)}`}
                 />
-                {status}
+                {publicScholarshipStatusLabel(status)}
               </CommandItem>
             ))}
           </CommandGroup>

@@ -329,7 +329,7 @@ const ScholarshipsPage = () => {
           <div className="mb-8 max-w-3xl">
             <h1 className="mb-3 text-3xl font-bold tracking-tight sm:text-4xl">Find Scholarships</h1>
             <p className="text-muted-foreground">
-              Verified funding opportunities for international students worldwide heading to the UK, Canada and USA.
+              Checked funding opportunities for international students worldwide heading to the UK, Canada and USA.
             </p>
           </div>
 

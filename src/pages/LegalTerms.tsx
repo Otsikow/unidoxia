@@ -165,7 +165,7 @@ const sections: Section[] = [
         admissions decisions and does not guarantee specific outcomes, offers, or timelines. The Services are provided on
         an “AS IS” and “AS AVAILABLE” basis without warranties of any kind, whether express, implied, or statutory,
         including without limitation warranties of merchantability, fitness for a particular purpose, and
-        non-infringement.
+        non-infringement. Nothing in these terms affects your statutory rights.
       </p>
     )
   },

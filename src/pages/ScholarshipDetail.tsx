@@ -1,5 +1,6 @@
 "use client";
 import { scholarshipPage } from '@/lib/publicSeo.mjs';
+import { publicScholarshipStatusLabel } from '@/lib/publicCheckLabels';
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
@@ -87,9 +88,9 @@ export default function ScholarshipDetail() {
 
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          {s.status && <Badge variant={isLive && !deadlinePassed ? "default" : "outline"}>{deadlinePassed && !isClosed ? "Deadline needs review" : s.status}</Badge>}
+          {s.status && <Badge variant={isLive && !deadlinePassed ? "default" : "outline"}>{deadlinePassed && !isClosed ? "Deadline needs review" : publicScholarshipStatusLabel(s.status)}</Badge>}
           {s.verification_status === "Fully Verified" && (
-            <Badge variant="secondary" className="gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Verified</Badge>
+            <Badge variant="secondary" className="gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Checked</Badge>
           )}
           {s.funding_type && <Badge variant="outline">{s.funding_type}</Badge>}
           {s.academic_year && <Badge variant="outline">{s.academic_year}</Badge>}

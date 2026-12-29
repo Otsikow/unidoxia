@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import en from "@/i18n/locales/en";
 import { CONSUMER_REFUND_ANSWER, CHECKOUT_START_WORK_TICK, FAQ_FEE_ANSWER, FAQ_HELP_ANSWER } from "@/legal/refundCopy";
-import { PRICING_FAQ, PAYMENT_TERMS } from "@/types/billing";
+import { PRICING_FAQ, PAYMENT_TERMS, getPlanDisplayName } from "@/types/billing";
+import { comparisonDataStatusLabel, publicScholarshipStatusLabel } from "@/lib/publicCheckLabels";
 import { VISA_INFORMATION_LONG_DISCLAIMER, VISA_INFORMATION_SHORT_DISCLAIMER } from "@/lib/visaInformationLinks";
 
 const read = (file: string) => readFileSync(join(process.cwd(), file), "utf8");
@@ -51,5 +52,26 @@ describe("Kojo 29 December 2026 legal copy", () => {
     expect(terms).toContain("These terms are governed by the laws of England and Wales.");
     expect(terms).toContain("Model cancellation form");
     expect(terms).toContain("CONSUMER_REFUND_ANSWER");
+    expect(terms).toContain("Nothing in these terms affects your statutory rights.");
+  });
+
+  it("keeps public check labels free of verified wording", () => {
+    expect(publicScholarshipStatusLabel("Verified")).toBe("Checked");
+    expect(comparisonDataStatusLabel("verified")).toBe("Checked");
+    expect(comparisonDataStatusLabel("unverified")).toBe("Not checked");
+    expect(comparisonDataStatusLabel("needs_review")).toBe("Needs review");
+    expect(comparisonDataStatusLabel("outdated")).toBe("Outdated");
+    expect(comparisonDataStatusLabel(undefined)).toBe("Not checked");
+    expect(read("src/pages/ScholarshipDetail.tsx")).toContain("Checked</Badge>");
+    expect(read("src/pages/ScholarshipDetail.tsx")).not.toMatch(/> Verified</);
+    expect(read("src/pages/ScholarshipShareLanding.tsx")).toContain("Scholarship redirect");
+    expect(read("src/pages/ScholarshipShareLanding.tsx")).not.toMatch(/Verified scholarship redirect/);
+    expect(read("src/pages/Scholarships.tsx")).toContain("Checked funding opportunities");
+    expect(read("src/components/course-discovery/ProgramComparison.tsx")).toContain("comparisonDataStatusLabel");
+    expect(read("public/feed.xml")).not.toMatch(/verified/i);
+    expect(getPlanDisplayName("agent_supported")).toBe("Agent-Supported: Full Guidance (One-Time Payment)");
+    expect(getPlanDisplayName("free")).not.toMatch(/[—–]/);
+    expect(getPlanDisplayName("self_service")).not.toMatch(/[—–]/);
+    expect(getPlanDisplayName("agent_supported")).not.toMatch(/[—–]/);
   });
 });

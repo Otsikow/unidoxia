@@ -59,7 +59,7 @@ export default function ScholarshipShareLanding() {
       <div className="container mx-auto max-w-3xl px-4">
         <div className="text-center space-y-3 mb-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
-            <ShieldCheck className="h-4 w-4" /> Verified scholarship redirect
+            <ShieldCheck className="h-4 w-4" /> Scholarship redirect
           </div>
           <h1 className="text-3xl font-bold text-foreground">Stay on UniDoxia before you go</h1>
           <p className="text-muted-foreground">We guide every student through UniDoxia so you always land on trusted opportunities.</p>

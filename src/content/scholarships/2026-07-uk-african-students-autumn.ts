@@ -74,7 +74,7 @@ export const WEEKLY_PACKAGE: WeeklyScholarshipPackage = {
   ],
   graphic: {
     headline: "4 UK Scholarships to Check Before Autumn 2026",
-    subtitle: "For African international students — verified 16 July 2026",
+    subtitle: "For African international students, checked 16 July 2026",
   },
   hashtags: [
     "#UniDoxia",
@@ -91,9 +91,9 @@ export const WEEKLY_PACKAGE: WeeklyScholarshipPackage = {
     metaTitle:
       "4 UK Scholarships for African Students to Check Before Autumn 2026 | UniDoxia",
     metaDescription:
-      "A verified round-up of four UK scholarships and tuition awards African students should check before autumn 2026, including Chevening, Birmingham, Exeter and Bath Spa.",
+      "A checked round-up of four UK scholarships and tuition awards African students should check before autumn 2026, including Chevening, Birmingham, Exeter and Bath Spa.",
     intro:
-      "If you are an African student planning to study in the United Kingdom, the next few weeks are important. Several UK universities close their 2026/27 scholarship windows before the autumn intake, and the Chevening 2027/28 cycle is about to open. Below is a verified summary of four opportunities to review this week. All details were confirmed against the official pages on 16 July 2026.",
+      "If you are an African student planning to study in the United Kingdom, the next few weeks are important. Several UK universities close their 2026/27 scholarship windows before the autumn intake, and the Chevening 2027/28 cycle is about to open. Below is a checked summary of four opportunities to review this week. All details were confirmed against the official pages on 16 July 2026.",
     sections: [
       {
         heading: "1. Chevening Scholarships 2027/28 (upcoming — not yet open)",
@@ -137,7 +137,7 @@ export const WEEKLY_PACKAGE: WeeklyScholarshipPackage = {
     instagram:
       "🇬🇧 4 UK scholarships to check before autumn 2026 👇\n\n• Chevening 2027/28 (opens 4 Aug)\n• Birmingham High Fliers £5,000 (31 Jul)\n• Exeter Nigeria £10,000 (31 Jul)\n• Bath Spa Africa £2,000–£4,000 (3 Aug)\n\nTap the link in bio for the full guide on UniDoxia.com. Always confirm details on the official website. UniDoxia does not guarantee admission, scholarships or visas.",
     linkedin:
-      "Four UK scholarships African students should review before autumn 2026 — verified on 16 July 2026:\n\n1. Chevening 2027/28: fully funded one-year master's; applications open 4 August 2026 at 11:00 UTC and close 6 October 2026 at 11:00 UTC. Requires at least two years of work experience and a commitment to return home for two years.\n2. University of Birmingham Postgraduate High Fliers: £5,000 tuition discount for eligible African applicants for September 2026 entry; deadline 31 July 2026.\n3. University of Exeter Postgraduate Taught Scholarships (Nigeria): £10,000 first-year tuition discount for 2026/27; September entry deadline 31 July 2026, January 2027 deadline 1 December 2026.\n4. Bath Spa University Africa Regional Scholarship: automatic £2,000 (Bath campuses) or £4,000 (MBA London); course deadline 3 August 2026.\n\nAlways confirm eligibility and benefits on the official provider website. UniDoxia supports African students choosing UK, Canada and USA study destinations — we do not guarantee admission, scholarships or visas.",
+      "Four UK scholarships African students should review before autumn 2026, checked on 16 July 2026:\n\n1. Chevening 2027/28: fully funded one-year master's; applications open 4 August 2026 at 11:00 UTC and close 6 October 2026 at 11:00 UTC. Requires at least two years of work experience and a commitment to return home for two years.\n2. University of Birmingham Postgraduate High Fliers: £5,000 tuition discount for eligible African applicants for September 2026 entry; deadline 31 July 2026.\n3. University of Exeter Postgraduate Taught Scholarships (Nigeria): £10,000 first-year tuition discount for 2026/27; September entry deadline 31 July 2026, January 2027 deadline 1 December 2026.\n4. Bath Spa University Africa Regional Scholarship: automatic £2,000 (Bath campuses) or £4,000 (MBA London); course deadline 3 August 2026.\n\nAlways confirm eligibility and benefits on the official provider website. UniDoxia supports African students choosing UK, Canada and USA study destinations — we do not guarantee admission, scholarships or visas.",
     whatsapp:
       "📌 4 UK scholarships to check before autumn 2026:\n• Chevening 2027/28 – opens 4 Aug, closes 6 Oct\n• Birmingham £5,000 – 31 Jul\n• Exeter (Nigeria) £10,000 – 31 Jul\n• Bath Spa £2,000/£4,000 – 3 Aug\n\nFull details on UniDoxia.com. Confirm everything on the official university page. UniDoxia does not guarantee admission, scholarships or visas.",
   },
@@ -146,9 +146,9 @@ export const WEEKLY_PACKAGE: WeeklyScholarshipPackage = {
   emailNewsletter: {
     subject: "4 UK scholarships to check before autumn 2026",
     preheader:
-      "Verified 16 July 2026 — Chevening, Birmingham, Exeter and Bath Spa.",
+      "Checked 16 July 2026: Chevening, Birmingham, Exeter and Bath Spa.",
     body:
-      "Hello,\n\nThis week we've verified four UK scholarships and tuition awards that African students should review before autumn 2026:\n\n1) Chevening 2027/28 — fully funded master's, applications open 4 August 2026 and close 6 October 2026.\n2) University of Birmingham Postgraduate High Fliers — £5,000 tuition discount, deadline 31 July 2026.\n3) University of Exeter (Nigeria) — £10,000 first-year tuition discount, September entry deadline 31 July 2026.\n4) Bath Spa University Africa Regional — automatic £2,000, or £4,000 for MBA London, course deadline 3 August 2026.\n\nRead the full guide on UniDoxia.com and always confirm the latest details on the official university website. Need help choosing a suitable university, preparing your application or understanding the admission process? Visit UniDoxia.com or contact the UniDoxia team for assistance. UniDoxia does not guarantee admission, scholarships or visas.\n\n— The UniDoxia team",
+      "Hello,\n\nThis week we have checked four UK scholarships and tuition awards that African students should review before autumn 2026:\n\n1) Chevening 2027/28: fully funded master's, applications open 4 August 2026 and close 6 October 2026.\n2) University of Birmingham Postgraduate High Fliers: £5,000 tuition discount, deadline 31 July 2026.\n3) University of Exeter (Nigeria): £10,000 first-year tuition discount, September entry deadline 31 July 2026.\n4) Bath Spa University Africa Regional: automatic £2,000, or £4,000 for MBA London, course deadline 3 August 2026.\n\nRead the full guide on UniDoxia.com and always confirm the latest details on the official university website. Need help choosing a suitable university, preparing your application or understanding the admission process? Visit UniDoxia.com or contact the UniDoxia team for assistance. UniDoxia does not guarantee admission, scholarships or visas.\n\nThe UniDoxia team",
   },
 };
 

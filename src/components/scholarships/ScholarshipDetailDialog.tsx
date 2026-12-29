@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { publicScholarshipStatusLabel } from "@/lib/publicCheckLabels";
 import {
   Dialog,
   DialogContent,
@@ -126,7 +127,7 @@ export const ScholarshipDetailDialog = ({
                     className="gap-1"
                   >
                     <CalendarDays className="h-3.5 w-3.5" />
-                    {scholarship.status}
+                    {publicScholarshipStatusLabel(scholarship.status)}
                   </Badge>
                 ) : null}
                 <Badge variant="outline" className="gap-1">
@@ -225,7 +226,7 @@ export const ScholarshipDetailDialog = ({
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Status:{" "}
-                    <span className="font-medium text-foreground">{scholarship.status ?? "Not specified"}</span>
+                    <span className="font-medium text-foreground">{scholarship.status ? publicScholarshipStatusLabel(scholarship.status) : "Not specified"}</span>
                   </p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     Last checked:{" "}

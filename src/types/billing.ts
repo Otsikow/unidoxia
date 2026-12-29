@@ -142,9 +142,9 @@ export function formatPlanPrice(plan: PricingPlan): string {
 
 export function getPlanDisplayName(planType: StudentPlanType): string {
   const names: Record<StudentPlanType, string> = {
-    free: 'Free — 1 Application Only',
-    self_service: 'Legacy Self-Service — Unlimited Universities',
-    agent_supported: 'Agent-Supported — Full Guidance (One-Time Payment)',
+    free: 'Free: 1 Application Only',
+    self_service: 'Legacy Self-Service: Unlimited Universities',
+    agent_supported: 'Agent-Supported: Full Guidance (One-Time Payment)',
   };
   return names[planType];
 }

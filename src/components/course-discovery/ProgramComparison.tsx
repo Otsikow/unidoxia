@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { favourableFinancialFields, isPubliclyCurrent, type ComparisonOption } from "@/lib/universityComparison";
+import { comparisonDataStatusLabel } from "@/lib/publicCheckLabels";
 import { useAuth } from "@/hooks/useAuth";
 
 interface ProgramComparisonProps {
@@ -37,7 +38,7 @@ export function ProgramComparison({ options, open, onOpenChange, onRemove }: Pro
     { label: "Academic requirements", render: (o) => o.academicSummary ?? "Check official requirements" },
     { label: "Next intake", render: (o) => o.nextIntake ? date(o.nextIntake) : "Not checked" },
     { label: "Application deadline", render: (o) => date(o.applicationDeadline) },
-    { label: "Data status", render: (o) => isPubliclyCurrent(o) ? <Badge className="bg-emerald-600">Checked</Badge> : <Badge variant="outline" className="border-amber-300 text-amber-800">{(o.verificationStatus ?? "unchecked").replace("_", " ")}</Badge> },
+    { label: "Data status", render: (o) => isPubliclyCurrent(o) ? <Badge className="bg-emerald-600">Checked</Badge> : <Badge variant="outline" className="border-amber-300 text-amber-800">{comparisonDataStatusLabel(o.verificationStatus)}</Badge> },
     { label: "Last checked", render: (o) => date(o.lastVerifiedAt) },
   ];
 
