@@ -43,13 +43,13 @@ BEGIN
     v_author_id,
     'international-student-visa-updates-14-august-2026',
     'International Student Visa Updates: Week Ending 14 August 2026',
-    'Key visa and study-policy updates for students considering the UK, USA, Canada, France and Australia, verified from official sources.',
+    'Key visa and study-policy updates for students considering the UK, USA, Canada, France and Australia, checked against official sources.',
     $article$
 <p><strong>Updated 15 August 2026.</strong> International student rules continue to change across major study destinations. This week, UniDoxia has reviewed the most important developments and current requirements that prospective students should understand before paying deposits, submitting visa applications or making travel plans.</p>
 
 <h2>United Kingdom: the student visa brake remains in force</h2>
 <p>The UK government's visa brake continues to affect overseas Student visa applications from nationals of <strong>Afghanistan, Cameroon, Myanmar and Sudan</strong>. The Home Office states that qualifying Student visa applications submitted from outside the UK on or after 26 March 2026 are refused while the brake remains in place. The restriction is based on nationality, so submitting the application from another country does not avoid the rule.</p>
-<p>For UniDoxia's international student community, the most significant impact is on prospective students from <strong>Cameroon and Sudan</strong>. Students in these countries should not make UK university deposit or visa decisions based on outdated social-media information.</p>
+<p>For UniDoxia's international student community, the most significant impact is on prospective students from <strong>Cameroon and Sudan</strong>. Prospective students who are nationals of Cameroon or Sudan should not make UK university deposit or visa decisions based on outdated social-media information.</p>
 <p><a href="https://www.gov.uk/guidance/visa-brake-changes-to-the-uk-visa-system" target="_blank" rel="noopener noreferrer">Check the official UK Home Office visa-brake guidance</a>.</p>
 
 <h2>United Kingdom: universities face tighter sponsor compliance</h2>
@@ -63,8 +63,8 @@ BEGIN
 <p><a href="https://www.federalregister.gov/documents/2026/07/17/2026-14439/establishing-a-fixed-time-period-of-admission-and-an-extension-of-stay-procedure-for-nonimmigrant" target="_blank" rel="noopener noreferrer">Read the U.S. Department of Homeland Security final rule</a>.</p>
 
 <h2>Canada: financial evidence remains a critical part of study-permit applications</h2>
-<p>IRCC requires study-permit applicants to show that they can pay tuition, living expenses and transportation without relying on work in Canada. The current public guidance lists <strong>CAN$22,895</strong> in first-year living expenses for one applicant outside Quebec, excluding tuition and transportation, for applications made on or after 1 September 2025.</p>
-<p>IRCC's public guidance also lists four months of bank statements as one common form of proof, while reminding applicants that additional documents can be required depending on the case and local visa-office instructions. Applicants should be ready to explain the source and availability of their funds rather than focusing only on the closing bank balance.</p>
+<p>IRCC requires study-permit applicants to show that they can pay tuition, living expenses and transportation without relying on work in Canada. IRCC's public guidance lists CAN$23,448 in first-year living expenses for one applicant outside Quebec, excluding tuition and transportation, for applications made on or after 1 September 2026.</p>
+<p>IRCC's public guidance also lists bank statements for the past 6 months as one common form of proof, while reminding applicants that additional documents can be required depending on the case and local visa-office instructions. Applicants should be ready to explain the source and availability of their funds rather than focusing only on the closing bank balance.</p>
 <p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html" target="_blank" rel="noopener noreferrer">Check Canada's official study-permit financial-support guidance</a>.</p>
 
 <h2>France: the higher financial requirement is now in effect</h2>
@@ -86,10 +86,10 @@ BEGIN
 </ul>
 
 <h2>Planning to study abroad?</h2>
-<p>UniDoxia helps prospective international students explore universities and courses and understand the application journey from course selection through the visa-preparation stage.</p>
-<p><strong>Explore your study options with UniDoxia and make decisions using current, verified information.</strong></p>
+<p>UniDoxia helps prospective international students explore universities and courses and prepare their university applications.</p>
+<p><strong>Explore your study options with UniDoxia and check the official guidance before you decide.</strong></p>
 
-<p><em>Disclaimer: This article provides general information and is not legal or immigration advice. Rules, fees, institutional requirements and processing practices can change. Always check the relevant government's official guidance and your institution's requirements before making financial or immigration decisions.</em></p>
+<p><em>Disclaimer: This article provides general information only. UniDoxia does not give visa or immigration advice. Rules, fees, institutional requirements and processing practices can change. Always check the relevant government's official guidance and your institution's requirements before making financial or immigration decisions.</em></p>
     $article$,
     '/blog/2026-08-14-international-student-visa-updates-cover.png',
     ARRAY['Student Visa', 'Study Abroad', 'UK', 'USA', 'Canada', 'France', 'Australia'],
