@@ -2,7 +2,7 @@
 // corrected the underlying article and verified the relevant primary sources.
 export const editorialReview = {
   '4-uk-scholarships-african-students-before-autumn-2026': {
-    title: 'UK Scholarships for African Students: 2026 Archive',
+    title: 'UK Scholarships for International Students: 2026 Archive',
     message: 'This article describes 2026 application windows and is under editorial review. Check each provider for the current round and deadline.',
     source: 'https://www.chevening.org/scholarships/application-timeline/',
     label: 'Chevening application timeline',
